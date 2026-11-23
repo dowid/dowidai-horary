@@ -79,7 +79,7 @@ def page(filename, lang, path=''):
     scripts = f'<script src="/i18n/{lang}.js?v=1" defer></script><script src="/static/i18n.js?v=1" defer></script>'
     environment = escape(os.getenv('VERCEL_ENV', 'development'), quote=True)
     version = escape(os.getenv('VERCEL_GIT_COMMIT_SHA', 'local')[:12], quote=True)
-    scripts += f'<script src="/static/analytics.js?v=1" data-environment="{environment}" data-version="{version}" defer></script>'
+    scripts += f'<script src="/static/analytics.js?v=routes-2" data-environment="{environment}" data-version="{version}" defer></script>'
     # i18n must execute before app and voice scripts.
     html = html.replace('<head>', '<head>'+scripts, 1)
     base = seo.BASE

@@ -7,7 +7,10 @@
   const referrer=(()=>{try{return new URL(document.referrer).origin+'/';}catch{return '';}})();
   let allowed=false,started=false;
   const key='askhorary.analytics';
-  function load(src){const s=document.createElement('script');s.src=src;s.defer=true;document.head.appendChild(s);}
+  // Only public, known routes. Never include question text, query strings or share tokens.
+  const path=new URL(location.href).pathname.replace(/\/$/,'') || '/';
+  const publicRoute=/^\/(ru|en)(\/(about|technical|articles)(\/(what-is-horary|history|methods|evidence))?)?$/.test(path)?path:'/';
+  function load(src,route){const s=document.createElement('script');s.src=src;s.defer=true;if(route)s.dataset.route=route;document.head.appendChild(s);}
   function track(name,details={}){
     if(!live||!allowed||!eventNames.has(name))return;
     const data={language,app_version:config.version,environment:'production',page_location:cleanURL(location.href),page_referrer:referrer,page_title:document.title};
@@ -25,7 +28,7 @@
     window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments);};
     const before=e=>({...e,url:cleanURL(e.url)});
     window.va('beforeSend',before);window.si('beforeSend',before);
-    load('/_vercel/insights/script.js');load('/_vercel/speed-insights/script.js');
+    load('/_vercel/insights/script.js');load('/_vercel/speed-insights/script.js',publicRoute);
     window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments);};
     window.gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
     window.gtag('js',new Date());

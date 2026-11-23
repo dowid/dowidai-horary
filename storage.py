@@ -5,8 +5,14 @@ from psycopg.rows import dict_row
 
 DAILY_LIMIT = 10
 
+def database_url():
+    # Preview must never fall back to the integration's production credentials.
+    if os.environ.get('VERCEL_ENV') == 'preview':
+        return os.environ.get('HORARY_PREVIEW_DATABASE_URL')
+    return os.environ.get('HORARY_DATABASE_URL') or os.environ.get('DATABASE_URL') or os.environ.get('POSTGRES_URL')
+
 def connect():
-    url = os.environ.get('HORARY_DATABASE_URL') or os.environ.get('DATABASE_URL') or os.environ.get('POSTGRES_URL')
+    url = database_url()
     if not url:
         raise RuntimeError('Database is not configured')
     return psycopg.connect(url, row_factory=dict_row, connect_timeout=10)

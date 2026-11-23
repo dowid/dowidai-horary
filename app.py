@@ -158,7 +158,7 @@ class Question(BaseModel):
 
 @app.get('/api/status')
 def status():
-    ready=bool(os.getenv('OPENAI_API_KEY') and (os.getenv('HORARY_DATABASE_URL') or os.getenv('DATABASE_URL') or os.getenv('POSTGRES_URL')) and os.getenv('SESSION_SECRET'))
+    ready=bool(os.getenv('OPENAI_API_KEY') and storage.database_url() and os.getenv('SESSION_SECRET'))
     paused=os.getenv('AI_PAUSED')=='1'
     model = os.getenv('HORARY_AI_MODEL', MODEL).strip()
     return {'ready':ready and not paused and model in MODELS,'paused':paused,'method':'0.1','storage':'private','daily_limit':storage.DAILY_LIMIT,'model':model if model in MODELS else None}

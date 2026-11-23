@@ -67,8 +67,15 @@ AI costs in admin are estimated for currently saved reports only, from input/out
 Primary public domain: https://www.askhorary.app (apex redirects in Vercel). SEO canonical/hreflang URLs use this domain; sitemap.xml lists 16 public RU/EN pages only. Search Console domain property askhorary.app is verified with a DNS TXT record; keep that record. Ask Horary logo is an original SVG; og-card.png is the share preview.
 
 ## Analytics
+Speed Insights labels known public paths (for example `/ru`, `/en/about`, `/ru/articles/methods`) through `data-route`. Routes never contain query strings or share tokens. Historical `Unknown` measurements are not relabeled.
 GA4 account 413537266, property 560879396, stream 16209106021, measurement G-ZH7Z2S8T3L. Vercel Web Analytics Hobby (no custom events) and Speed Insights collect public page metrics. analytics.js loads providers only after opt-in, only VERCEL_ENV=production on askhorary.app/www.askhorary.app. No tracking in admin or previews; preview protection remains enabled. Footer supports changing consent. Preview sessions are excluded, not mixed into production data.
 GA4 closed funnel event order: landing_view → question_started → reading_submitted → reading_completed → share_created. Demo, archived/shared reads do not trigger reading_completed. Additional events: city_selected, demo_viewed, archive_opened, shared_reading_viewed, feedback_sent, chart_downloaded, voice_started, voice_completed, reading_failed. app_version contains deployment commit; language=en/ru; environment=production. Analytics receives no question/answer/city/report ID/share token. Query/hash removed; referrer limited to origin. All events are client observations, can be blocked, and do not equal billing/database counts. Counts cover consenting users only.
+
+## Preview database isolation
+
+Vercel Preview requires the Preview-only Secret `HORARY_PREVIEW_DATABASE_URL`; it never falls back to production/integration connection strings. Production continues to use `HORARY_DATABASE_URL`. The preview database `horary_preview` is empty at provisioning and uses the restricted `horary_preview_app` role, which has no access to production reports. It shares the existing Neon compute, but has separate tables, archives, throttles and budget reservations. Initialize it with `storage.migrate()` using only the preview connection. Never copy production questions into preview.
+
+Environment changes apply to new deployments only. Old immutable preview URLs keep their original code and environment; use the new isolation preview or rebuild old branches before testing them. Production database connection strings/passwords must not be re-enabled for Preview by the Neon integration.
 
 ## Open questions
 
