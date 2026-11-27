@@ -9,7 +9,7 @@
   const key='askhorary.analytics';
   // Only public, known routes. Never include question text, query strings or share tokens.
   const path=new URL(location.href).pathname.replace(/\/$/,'') || '/';
-  const publicRoute=/^\/(ru|en)(\/(about|technical|articles)(\/(what-is-horary|history|methods|evidence))?)?$/.test(path)?path:'/';
+  const publicRoute=/^\/(ru|en)(\/(about|technical|articles)(\/(what-is-horary|history|methods|evidence|horary-question-examples|mercury-retrograde-explained|zodiac-signs-and-constellations))?)?$/.test(path)?path:'/';
   function load(src,route){const s=document.createElement('script');s.src=src;s.defer=true;if(route)s.dataset.route=route;document.head.appendChild(s);}
   function track(name,details={}){
     if(!live||!allowed||!eventNames.has(name))return;

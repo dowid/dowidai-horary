@@ -1,4 +1,5 @@
 import hashlib
+from editorial import ARTICLE_SLUGS
 import hmac
 import json
 import os
@@ -118,7 +119,7 @@ def articles():
 
 @app.get('/articles/{slug}')
 def article(slug:str):
-    if slug not in {'what-is-horary','history','methods','evidence'}:
+    if slug not in ARTICLE_SLUGS:
         raise HTTPException(404, 'Статья не найдена.')
     return HTMLResponse(i18n.page('articles/'+slug+'.html','ru','/articles/'+slug))
 
@@ -363,6 +364,6 @@ def language_page(lang:str,section:str,slug:str=''):
         raise HTTPException(404)
     if section in ('about','technical') and not slug:
         return description_page(section+'.html',lang)
-    if section == 'articles' and slug in ('','what-is-horary','history','methods','evidence'):
+    if section == 'articles' and (not slug or slug in ARTICLE_SLUGS):
         return HTMLResponse(i18n.page('articles/'+(slug or 'index')+'.html',lang,'/articles'+('/'+slug if slug else '')))
     raise HTTPException(404)

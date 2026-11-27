@@ -5,6 +5,7 @@ from pathlib import Path
 from fastapi.testclient import TestClient
 import app as web
 import i18n
+import seo
 
 
 class Text(HTMLParser):
@@ -21,7 +22,7 @@ class Text(HTMLParser):
 
 def test_all_english_pages_and_language_links():
     with TestClient(web.app) as c:
-        for path in ('','/about','/technical','/articles','/articles/what-is-horary','/articles/history','/articles/methods','/articles/evidence'):
+        for path in seo.PATHS:
             r=c.get('/en'+path)
             assert r.status_code==200
             parsed=Text();parsed.feed(r.text)

@@ -2,9 +2,10 @@
 import json
 import re
 from html import escape, unescape
+from editorial import ARTICLE_SLUGS, NEW_SLUGS, PUBLICATION_DATE
 
 BASE = 'https://www.askhorary.app'
-PATHS = ('', '/about', '/technical', '/articles', '/articles/what-is-horary', '/articles/history', '/articles/methods', '/articles/evidence')
+PATHS = ('', '/about', '/technical', '/articles') + tuple('/articles/'+s for s in ARTICLE_SLUGS)
 
 
 def enhance(html, lang, path):
@@ -27,6 +28,9 @@ def enhance(html, lang, path):
     tags += '<meta name="twitter:card" content="summary_large_image">'
     structured = {'@context':'https://schema.org','@type':'WebSite','name':'Ask Horary','url':BASE,'inLanguage':['ru','en']}
     tags += '<script type="application/ld+json">'+json.dumps(structured,ensure_ascii=False).replace('<','\u003c')+'</script>'
+    if path.removeprefix('/articles/') in NEW_SLUGS:
+        article = {'@context':'https://schema.org', '@type':'Article', 'headline':title.removesuffix(' | Ask Horary'), 'description':description, 'inLanguage':lang, 'datePublished':PUBLICATION_DATE, 'mainEntityOfPage':url, 'author':{'@type':'Organization','name':'Ask Horary','url':BASE+'/'+lang+'/about'}, 'publisher':{'@type':'Organization','name':'Ask Horary','url':BASE}}
+        tags += '<script type="application/ld+json">'+json.dumps(article,ensure_ascii=True)+'</script>'
     html = html.replace('</head>',tags+'</head>')
     def brand(match):
         opening = re.sub(r' aria-label="[^"]*"','',match[1])
@@ -40,5 +44,6 @@ def sitemap(languages):
         for path in PATHS:
             links=''.join(f'<xhtml:link rel="alternate" hreflang="{code}" href="{BASE}/{code}{path}"/>' for code in languages)
             links+=f'<xhtml:link rel="alternate" hreflang="x-default" href="{BASE}/en{path}"/>'
-            rows.append(f'<url><loc>{BASE}/{lang}{path}</loc>{links}</url>')
+            modified = f'<lastmod>{PUBLICATION_DATE}</lastmod>' if path.removeprefix('/articles/') in NEW_SLUGS else ''
+            rows.append(f'<url><loc>{BASE}/{lang}{path}</loc>{modified}{links}</url>')
     return '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'+''.join(rows)+'</urlset>'

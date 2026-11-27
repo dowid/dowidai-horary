@@ -1,0 +1,113 @@
+[
+  {
+    "slug": "horary-question-examples",
+    "ru": {
+      "title": "Как задать хорарный вопрос: примеры и частые ошибки",
+      "description": "Как сформулировать один понятный вопрос о работе, отношениях или переезде. Примеры, подготовка к онлайн-разбору и границы метода.",
+      "category": "Практика",
+      "intro": "Для хорарного вопроса не нужна красивая формулировка. Важнее назвать конкретную ситуацию и понять, что именно вас в ней волнует. Ниже не магические правила получения верного ответа, а способ сделать запрос и последующее размышление понятнее.",
+      "sections": [
+        ["Что делает вопрос хорарным", "В хорарной традиции карту связывают с вопросом и моментом его постановки, а не с рождением человека. Дебора Хоулдинг отдельно подчёркивает важность обдуманной формулировки. Это описание практики, а не доказательство точности предсказаний. <a href=\"https://www.skyscript.co.uk/horary_questions.html\">Источник: Хоулдинг о постановке вопросов</a>. В Ask Horary город и время используются для расчёта карты, а текст вопроса помогает выбрать тему объяснения."],
+        ["Три примера: от общей тревоги к конкретной ситуации", "<strong>Работа.</strong> Вместо «Что будет с карьерой?» можно написать: «Я получил предложение перейти в другую команду. Хочу рассмотреть эту перемену в моей работе».<br><br><strong>Отношения.</strong> Вместо «Что он на самом деле чувствует?» попробуйте: «Мы стали реже общаться, и меня тревожит будущее отношений. Хочу посмотреть на эту ситуацию». Карта не даёт доступа к чужим мыслям.<br><br><strong>Переезд.</strong> Вместо «Где мне жить?» конкретнее: «Я рассматриваю переезд в другой город ради учёбы. Меня волнует эта перемена». Бюджет, документы и условия учёбы всё равно нужно проверять отдельно. Это наши примеры формулировок, не обещания определённого результата."],
+        ["Что указать перед онлайн-разбором", "Назовите одну ситуацию, добавьте короткий контекст и выберите город в форме. Имя, адрес, телефон и подробности чужой личной жизни не нужны. В нашем приложении время фиксируется при отправке; это не инструмент для построения произвольной исторической карты. Обязательного выбора темы нет: приложение определяет её по тексту. Если формулировка широкая, объяснение тоже может оказаться общим. <a href=\"/about\">Как устроен разбор</a>."],
+        ["Какие ответы нельзя получить надёжно", "Вопросы «Какой диагноз у меня?», «Какой актив точно вырастет?» и «В какой день произойдёт событие?» требуют других оснований для ответа. Не используйте символический разбор вместо обследования, проверки документов или разговора с человеком. Можно разделить запись на две части: «Что я знаю из фактов» и «О чём меня заставил подумать текст». Так интерпретация не подменит сведения о реальной ситуации."],
+        ["Можно ли задать вопрос бесплатно и без даты рождения?", "Да: в текущей бесплатной бета-версии Ask Horary нужны вопрос и город, дата рождения не требуется. Действует лимит до 10 попыток за 24 часа и общий бюджет сервиса; доступность показана в форме. Разбор создаёт ИИ по рассчитанной карте. Это экспериментальная символическая интерпретация, а не консультация астролога и не подтверждённый прогноз. Для знакомства можно сначала открыть пример на главной странице."]
+      ],
+      "related": "what-is-horary",
+      "related_title": "Что такое хорарная астрология",
+      "cta": "Сформулировать свой вопрос",
+      "takeaway": "Один вопрос, немного контекста и отдельная проверка фактов делают разбор полезнее для размышления. Они не превращают его в достоверное предсказание."
+    },
+    "en": {
+      "title": "How to Ask a Horary Question: Examples and Common Mistakes",
+      "description": "Write a clear horary question about work, relationships or moving. Practical examples, what an online chart needs, and what it cannot tell you.",
+      "category": "Practical guide",
+      "intro": "A horary question does not need special wording. Start with a situation you can describe and the part of it that matters to you. This guide is a way to make a request clearer, not a formula for obtaining an accurate prediction.",
+      "sections": [
+        ["What makes a question horary?", "Horary tradition connects a chart to a question and its timing rather than to a person's birth. Deborah Houlding discusses the importance of thinking carefully about a question before asking it. That describes the tradition; it does not establish predictive accuracy. <a href=\"https://www.skyscript.co.uk/horary_questions.html\">Source: Houlding on framing questions</a>. In Ask Horary, the city and submission time are used to calculate the chart, while your wording helps determine the subject of the explanation."],
+        ["Three examples of clearer questions", "<strong>Work.</strong> Instead of “What will happen to my career?”, try “I have an offer to move to another team and want to reflect on that change at work.”<br><br><strong>Relationships.</strong> Instead of “What does he secretly feel?”, try “We have been speaking less often, and I am concerned about our relationship.” A chart cannot reveal another person's private thoughts.<br><br><strong>Moving.</strong> Instead of “Where should I live?”, try “I am considering moving to another city to study and want to reflect on that change.” You still need to check the costs, paperwork and course details. These are our wording examples, not promises about outcomes."],
+        ["What to enter in an online reading", "Describe one situation, add a little context and choose your city in the form. Leave out names, addresses, phone numbers and other people's private details. Our application records the time when you submit; it is not a form for choosing any historical chart time. There is no mandatory topic selector: the application identifies the subject from your text. Broad wording may produce a broad interpretation. <a href=\"/about\">Read how the application works</a>."],
+        ["What a chart cannot reliably answer", "A diagnosis, a guaranteed investment return or an exact date for a future event requires evidence beyond a symbolic reading. Keep medical care, document checks and conversations with other people separate from the interpretation. A useful reading note has two columns: “What I know from evidence” and “What this text prompted me to consider.” Do not move a statement into the first column simply because it sounds convincing."],
+        ["Can I ask for free without a birth date?", "Yes. The current free Ask Horary beta asks for a question and city, not a birth date. It has a limit of up to 10 attempts per 24 hours and a shared service budget; availability is shown in the form. AI writes an experimental symbolic explanation of the calculated chart. This is not a consultation with an astrologer or a verified forecast. You can start with the example on the home page."]
+      ],
+      "related": "what-is-horary",
+      "related_title": "What is horary astrology?",
+      "cta": "Write your own question",
+      "takeaway": "One situation, a little context and a separate check of the facts make a reading easier to reflect on. They do not make it a reliable prediction."
+    }
+  },
+  {
+    "slug": "mercury-retrograde-explained",
+    "ru": {
+      "title": "Ретроградный Меркурий: что происходит на самом деле",
+      "description": "Почему Меркурий кажется движущимся назад, что означает буква R на карте и почему расчёт движения не доказывает влияние на повседневную жизнь.",
+      "category": "Небо и наука",
+      "intro": "Ретроградный Меркурий не разворачивается на орбите. Меняется его видимое движение для наблюдателя с Земли. Это реальное наблюдаемое явление, но рассказы о сломанной технике и неудачных разговорах относятся уже к другому вопросу: есть ли у такого движения предсказательная сила?",
+      "sections": [
+        ["Почему возникает движение назад", "Земля и Меркурий движутся вокруг Солнца. Из-за изменения их взаимного положения направление на Меркурий смещается относительно далёких звёзд и на некоторое время меняет ход. Важно различать движение планеты в пространстве и её положение на нашем небе. <a href=\"https://starchild.gsfc.nasa.gov/docs/StarChild/questions/question46.html\">NASA объясняет видимое ретроградное движение</a>. Это не остановка и не смена направления орбиты."],
+        ["Что означает R на астрологической карте", "В Ask Horary знак R связан с рассчитанной отрицательной скоростью эклиптической долготы. Координата описывает положение на круге карты; скорость показывает, как она меняется. Такой маркер можно проверить расчётом. А вывод «из-за этого сорвётся встреча» из одной скорости не следует. В программе расчёт положения и текстовое объяснение выполняют разные части системы: Swiss Ephemeris рассчитывает, ИИ интерпретирует переданные данные. <a href=\"/technical\">Техническое описание</a>."],
+        ["Как проверить громкое утверждение", "Предположим, кто-то говорит, что в такие дни чаще теряются посылки. Сначала нужно определить, что считается потерей, какой период сравнивается и сколько отправлений было всего. Затем учитывать обычные причины: праздники, погоду, нагрузку доставки. Несколько запомнившихся случаев не отвечают на эти вопросы. Это пример того, как отличить проверяемую гипотезу от объяснения, придуманного после события; мы не приводим здесь исследование почтовых потерь."],
+        ["Как читать прогноз без лишней тревоги", "Если текст предлагает перепроверить письмо или сохранить резервную копию, можно оценить пользу этого действия независимо от планет. Но откладывать важное решение только из-за буквы R значит придавать маркеру больше смысла, чем подтверждает расчёт. Спросите себя: что изменится в моих действиях и на каких фактах основано это изменение? <a href=\"/articles/evidence\">О доказательствах и границах астрологии</a>."],
+        ["Можно ли увидеть это в нашем приложении?", "Карта момента показывает рассчитанные положения и движение планет. Можно открыть пример на главной странице и посмотреть обозначения, не отправляя личный вопрос. Конкретный пример не обязан содержать ретроградный Меркурий: маркер зависит от времени карты. Наш материал объясняет явление, а не публикует календарь ретроградных периодов."]
+      ],
+      "related": "zodiac-signs-and-constellations",
+      "related_title": "Чем знаки зодиака отличаются от созвездий",
+      "cta": "Посмотреть карту и пример разбора",
+      "takeaway": "Видимое обратное движение можно рассчитать. Влияние этого движения на переписку, технику или отношения требует отдельной проверки."
+    },
+    "en": {
+      "title": "Mercury Retrograde Explained: What Actually Moves Backwards?",
+      "description": "Understand apparent retrograde motion, the R marker on a chart, and why a precise planetary calculation is not evidence of everyday predictions.",
+      "category": "Sky and science",
+      "intro": "Mercury does not turn around in its orbit during a retrograde period. Its apparent motion changes from our viewpoint on Earth. That observable pattern and the claim that it disrupts messages or relationships are two different things to examine.",
+      "sections": [
+        ["Why does Mercury seem to move backwards?", "Earth and Mercury orbit the Sun. As their relative positions change, our line of sight to Mercury shifts against distant stars and temporarily reverses its usual progression. A planet's motion through space and its apparent track in our sky are not the same description. <a href=\"https://starchild.gsfc.nasa.gov/docs/StarChild/questions/question46.html\">NASA explains apparent retrograde motion</a>. The planet does not stop orbiting or reverse its orbit."],
+        ["What does R mean on a chart?", "In Ask Horary, R marks a negative calculated rate of change in ecliptic longitude. Longitude gives a position around the chart; its rate describes how that position changes. The marker is a calculation you can check. It does not by itself establish that a meeting will go wrong. Our application separates the two jobs: Swiss Ephemeris calculates positions, and AI explains the data it receives. <a href=\"/technical\">See the technical description</a>."],
+        ["How would you test a prediction?", "Imagine a claim that parcels are lost more often during retrograde periods. You would need a definition of “lost”, comparison periods and the total number of parcels sent. Holidays, weather and delivery workloads could also matter. A few memorable incidents cannot settle the question. This is an example of turning a story into a testable hypothesis, not a report of a parcel-loss study. The same habit helps when reading claims about technology or communication."],
+        ["Reading a forecast without adding anxiety", "Checking an email or making a backup may be useful on its own merits. Delaying an important decision solely because of an R marker gives that marker more authority than the calculation supports. Ask what action the text suggests and what evidence would justify it. You can use a symbolic reading as a prompt while still keeping practical decisions grounded in your circumstances. <a href=\"/articles/evidence\">Read about evidence and astrology</a>."],
+        ["Can I see it in this application?", "The chart displays calculated planetary positions and motion. Open the example on the home page to explore its labels without submitting a personal question. That example may or may not contain a retrograde Mercury: the marker depends on the chart time. This article explains the phenomenon rather than providing a calendar of retrograde dates."]
+      ],
+      "related": "zodiac-signs-and-constellations",
+      "related_title": "Zodiac signs and constellations are not the same",
+      "cta": "Explore a chart and sample reading",
+      "takeaway": "Apparent backwards motion can be calculated. Claims about its effects on messages, devices or relationships require separate evidence."
+    }
+  },
+  {
+    "slug": "zodiac-signs-and-constellations",
+    "ru": {
+      "title": "Знаки зодиака и созвездия: в чём разница?",
+      "description": "Почему знак на астрологической карте может не совпадать с созвездием на небе. Тропический зодиак, прецессия и вопрос о Змееносце простыми словами.",
+      "category": "Небо и наука",
+      "intro": "На карте написано «Овен», а астрономическая программа показывает другую область неба. Это не обязательно ошибка вычисления: одинаковое название может относиться к разным системам координат. Сначала стоит узнать, что именно показывает каждая программа.",
+      "sections": [
+        ["Двенадцать равных секторов", "В тропическом зодиаке круг разделён на 12 секторов по 30 градусов, а начало отсчёта связано с весенним равноденствием. Названия секторов знакомы по астрологии. Созвездия обозначают области звёздного неба, а не эту равномерную шкалу. <a href=\"https://www.nasa.gov/space-science-and-astrobiology-at-ames/interesting-fact-of-the-month-current/interesting-fact-of-the-month-2020/\">NASA о зодиакальных знаках и астрологии</a>. Поэтому сравнение названия знака с названием созвездия без уточнения системы может запутать."],
+        ["Почему важна прецессия", "Направление земной оси медленно меняется; один цикл занимает около 26 тысяч лет. Это движение называют прецессией. Из-за него привязка равноденствия к звёздному фону меняется. <a href=\"https://science.nasa.gov/learn/basics-of-space-flight/chapter2-1/\">NASA о системах отсчёта и движениях Земли</a>. Тропическая система сохраняет привязку к равноденствию. Она не обещает, что её секторы будут всегда совпадать со звёздными областями с теми же названиями."],
+        ["А как же тринадцатый знак?", "Путь Солнца по небу проходит и через созвездие Змееносца. Но добавить тринадцатый сектор в шкалу из двенадцати равных частей значит изменить саму шкалу, а не просто исправить подпись. <a href=\"https://nightsky.jpl.nasa.gov/media/documents/resources/SolSysStarMaps2.pdf\">Материал NASA Night Sky Network о созвездиях зодиака</a>. Вопрос «Какой знак настоящий?» полезнее заменить вопросом «Какая система используется и для какой задачи?»"],
+        ["Как сравнить две карты без путаницы", "Перед сравнением проверьте дату, часовой пояс, город и систему зодиака. Затем сравнивайте числовые координаты в одной системе, а не только подписи. В Ask Horary используется тропическая шкала. Если другая программа показывает звёздную карту, несовпадение названий ещё не говорит о неисправности расчётного движка. Отдельно различайте знаки и дома: дома относятся к ещё одному делению карты, связанному с местом и временем. <a href=\"/articles/methods\">Как читать основные элементы карты</a>."],
+        ["Что точные координаты говорят о прогнозе", "Хороший расчёт отвечает на вопрос о положении небесного тела в выбранной системе. Он сам по себе не отвечает, получится ли новая работа или что чувствует партнёр. В нашем приложении эти уровни разделены: карта вычисляется, а объяснение предлагает символическое прочтение. Посмотреть расчёт полезно, но оценивать жизненное решение нужно по сведениям о самой ситуации."]
+      ],
+      "related": "mercury-retrograde-explained",
+      "related_title": "Почему Меркурий кажется движущимся назад",
+      "cta": "Посмотреть устройство хорарной карты",
+      "takeaway": "Знак зодиака, созвездие и дом карты обозначают разные вещи. Уточнение системы важнее спора о том, какая подпись «настоящая»."
+    },
+    "en": {
+      "title": "Zodiac Signs vs Constellations: Why They Do Not Always Match",
+      "description": "Understand tropical zodiac signs, constellations, precession and Ophiuchus. A plain-language guide to comparing astrology charts with the night sky.",
+      "category": "Sky and science",
+      "intro": "An astrology chart says “Aries”, while an astronomy app shows a different part of the sky. This is not automatically a calculation error. The same familiar name can refer to different coordinate systems, so first check what each application is displaying.",
+      "sections": [
+        ["Twelve equal sectors", "The tropical zodiac divides a circle into twelve 30-degree sectors, starting from the vernal equinox. Constellations identify regions of the starry sky rather than that evenly divided scale. <a href=\"https://www.nasa.gov/space-science-and-astrobiology-at-ames/interesting-fact-of-the-month-current/interesting-fact-of-the-month-2020/\">NASA discusses zodiac signs and astrology</a>. Comparing a sign name with a constellation name without specifying the system can therefore be misleading."],
+        ["Where precession comes in", "Earth's axis slowly changes direction over a cycle of roughly 26,000 years. This precession changes the relationship between the equinox and the stellar background. <a href=\"https://science.nasa.gov/learn/basics-of-space-flight/chapter2-1/\">NASA on reference systems and Earth's motions</a>. The tropical system keeps its equinox reference; it does not promise that its sectors will always align with the constellations sharing their names."],
+        ["What about a thirteenth sign?", "The Sun's apparent path also crosses the constellation Ophiuchus. But adding a thirteenth sector to a twelve-part scale changes the scale, rather than simply correcting a label. <a href=\"https://nightsky.jpl.nasa.gov/media/documents/resources/SolSysStarMaps2.pdf\">NASA Night Sky Network material on zodiac constellations</a>. Instead of asking which label is “real”, ask which system is being used and what it describes."],
+        ["How to compare two charts", "Check the date, time zone, location and zodiac system before comparing results. Then compare numerical coordinates within the same system, not just labels. Ask Horary uses the tropical scale. If another application displays a star map, different names alone do not show that a calculation engine is broken. Also distinguish signs from houses: houses are another division of the chart, tied to location and time. <a href=\"/articles/methods\">Read about the main chart elements</a>."],
+        ["What precision does and does not establish", "A good calculation tells you where a celestial body is in a specified coordinate system. It does not by itself tell you whether a new job will work out or how a partner feels. Our application keeps those tasks separate: the chart is calculated, while the explanation offers a symbolic reading. Inspecting the calculation can be useful, but a practical decision still needs information about the situation itself."]
+      ],
+      "related": "mercury-retrograde-explained",
+      "related_title": "Why Mercury seems to move backwards",
+      "cta": "Explore how a horary chart works",
+      "takeaway": "A zodiac sign, a constellation and a chart house are different things. Identify the system before deciding that two labels contradict one another."
+    }
+  }
+]

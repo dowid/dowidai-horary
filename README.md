@@ -66,6 +66,10 @@ AI costs in admin are estimated for currently saved reports only, from input/out
 
 Primary public domain: https://www.askhorary.app (apex redirects in Vercel). SEO canonical/hreflang URLs use this domain; sitemap.xml lists 16 public RU/EN pages only. Search Console domain property askhorary.app is verified with a DNS TXT record; keep that record. Ask Horary logo is an original SVG; og-card.png is the share preview.
 
+## Editorial library
+
+New bilingual guides live in `content/search_articles.json`; render them with `python scripts/build_search_articles.py`. The generator updates public article files, library/home cards and English card translations idempotently. Run it after the legacy article builder if rebuilding the full library. `editorial.py` is the route/sitemap registry. New pages include source links, author attribution, publication date and Article metadata; no search rankings or indexing dates are promised. Sitemap now contains 22 RU/EN public URLs. Keep future articles and the public Speed Insights route allowlist in sync.
+
 ## Analytics
 Speed Insights labels known public paths (for example `/ru`, `/en/about`, `/ru/articles/methods`) through `data-route`. Routes never contain query strings or share tokens. Historical `Unknown` measurements are not relabeled.
 GA4 account 413537266, property 560879396, stream 16209106021, measurement G-ZH7Z2S8T3L. Vercel Web Analytics Hobby (no custom events) and Speed Insights collect public page metrics. analytics.js loads providers only after opt-in, only VERCEL_ENV=production on askhorary.app/www.askhorary.app. No tracking in admin or previews; preview protection remains enabled. Footer supports changing consent. Preview sessions are excluded, not mixed into production data.

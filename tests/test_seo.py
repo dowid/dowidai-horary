@@ -4,6 +4,7 @@ from xml.etree import ElementTree as ET
 from fastapi.testclient import TestClient
 import app as web
 import seo
+from editorial import NEW_SLUGS
 
 
 def test_sitemap_and_all_public_metadata():
@@ -11,7 +12,7 @@ def test_sitemap_and_all_public_metadata():
         r=c.get('/sitemap.xml')
         root=ET.fromstring(r.text)
         urls=root.findall('{*}url')
-        assert len(urls)==16
+        assert len(urls)==22
         for entry in urls:
             url=entry.find('{*}loc').text
             assert url.startswith(seo.BASE)
@@ -30,3 +31,25 @@ def test_sitemap_and_all_public_metadata():
         assert c.get('/admin').headers['x-robots-tag']=='noindex, nofollow'
         assert c.get('/static/index.html').headers['x-robots-tag']=='noindex, follow'
         assert c.get('/static/og-card.png').status_code==200
+
+
+def test_new_articles_are_linked_localized_and_structured():
+    with TestClient(web.app) as c:
+        for lang in ('ru', 'en'):
+            listing = c.get(f'/{lang}/articles').text
+            home = c.get(f'/{lang}').text
+            for slug in NEW_SLUGS:
+                path = f'/{lang}/articles/{slug}'
+                assert f'href="{path}"' in listing
+                assert f'href="{path}"' in home
+                text = c.get(path).text
+                schemas = [json.loads(s) for s in re.findall(r'<script type="application/ld\+json">(.*?)</script>', text)]
+                article = next(s for s in schemas if s['@type']=='Article')
+                assert article['inLanguage']==lang
+                assert article['mainEntityOfPage']==seo.BASE+path
+                assert article['headline'] in text
+                assert '2026-11-26' == article['datePublished']
+                assert text.count('<h1>')==1
+                assert 'https://' in text
+                assert 'href="/'+lang+'"' in text
+        assert c.get('/en/articles/not-a-real-article').status_code==404
