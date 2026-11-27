@@ -91,7 +91,7 @@ def wheel(data, city=''):
         text(x,y,f'{i+1:02d}',14,'#62676a');text(x+40,y,degree+' '+SIGNS[sign]+' '+minute,17,COLORS[sign])
     text(40,1140,'R — ретроградное движение · D — прямое. Точки у края круга — точные положения.',13,'#62676a')
     text(40,1163,'Swiss Ephemeris · '+data.get('method','Regiomontanus'),12,'#62676a')
-    text(40,1186,'dowidai-horary.vercel.app · Расчётная карта; достоверность предсказаний не установлена.',12,'#62676a')
+    text(40,1186,'askhorary.app · Расчётная карта; достоверность предсказаний не установлена.',12,'#62676a')
     svg.append('</g></svg>')
     return ''.join(svg)
 

@@ -9,7 +9,7 @@
  "ХОРАР · КАРТА МОМЕНТА":"HORARY · CHART OF THE MOMENT",
  "ПОЛОЖЕНИЯ ПЛАНЕТ":"PLANETARY POSITIONS", "КУСПИДЫ ДОМОВ":"HOUSE CUSPS",
  "R — ретроградное движение · D — прямое. Точки у края круга — точные положения.":"R — retrograde · D — direct. Dots at the edge mark exact positions.",
- "dowidai-horary.vercel.app · Расчётная карта; достоверность предсказаний не установлена.":"dowidai-horary.vercel.app · Calculated chart; predictive validity is not established.",
+ "askhorary.app · Расчётная карта; достоверность предсказаний не установлена.":"askhorary.app · Calculated chart; predictive validity is not established.",
  "ПОЛОЖЕНИЯ ВНУТРИ ЗНАКОВ · 0–30°":"POSITIONS WITHIN SIGNS · 0–30°",
  "Шкала сравнивает градусы внутри разных знаков, а не расстояния между планетами.":"The scale compares degrees within different signs, not distances between planets.",
  "Прошлые события":"Past events", "Будущие события":"Future events", "Дата и время · UTC":"Date and time · UTC", "Событие":"Event", "Положение¹":"Position¹", "Дней²":"Days²",
