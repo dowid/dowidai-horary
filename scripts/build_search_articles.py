@@ -6,6 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ITEMS = json.loads((ROOT / 'content/search_articles.json').read_text(encoding='utf-8'))
+ITEMS += json.loads((ROOT / 'content/december_articles.json').read_text(encoding='utf-8'))
 
 
 def build():
@@ -20,7 +21,8 @@ def build():
             a, slug = item[lang], item['slug']
             toc = '<nav class="reading-toc" aria-label="'+('В этой статье' if ru else 'In this article')+'">'+''.join(f'<a href="#part-{i}">{escape(h)}</a>' for i,(h,_) in enumerate(a['sections']))+'</nav>'
             sections = ''.join(f'<section id="part-{i}"><h2>{escape(h)}</h2><p>{p}</p></section>' for i,(h,p) in enumerate(a['sections']))
-            credit = 'Редакция Ask Horary · 26 ноября 2026' if ru else 'Ask Horary editorial team · November 26, 2026'
+            date = item.get('date')
+            credit = (('Редакция Ask Horary · ' if ru else 'Ask Horary editorial team · ') + date) if date else ('Редакция Ask Horary · 26 ноября 2026' if ru else 'Ask Horary editorial team · November 26, 2026')
             back = 'Все статьи' if ru else 'All articles'
             body = f'<main class="reading-page"><a class="reading-back" href="/articles">← {back}</a><div class="reading-header"><span class="eyebrow">{escape(a["category"])}</span><h1>{escape(a["title"])}</h1><p class="lead">{escape(a["description"])}</p><p class="reading-credit">{credit}</p></div><div class="reading-layout">{toc}<article><p>{escape(a["intro"])}</p>{sections}<aside class="reading-takeaway"><p>{escape(a["takeaway"])}</p></aside><a class="reading-next" href="/"><strong>{escape(a["cta"])} ↗</strong></a><a class="reading-next" href="/articles/{a["related"]}"><span>{"Читать дальше" if ru else "Read next"}</span><strong>{escape(a["related_title"])} ↗</strong></a></article></div></main>'
             html = f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(a["title"])}</title><meta name="description" content="{escape(a["description"],quote=True)}"><link rel="icon" href="/static/icon.svg?v=2"><link rel="stylesheet" href="/static/style.css?v=11"></head><body>{header}{body}{footer}</body></html>'

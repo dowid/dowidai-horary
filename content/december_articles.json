@@ -1,0 +1,76 @@
+[
+  {
+    "slug": "horary-vs-natal", "date": "2026-12-08",
+    "ru": {
+      "title": "Хорарная и натальная карта: в чём разница",
+      "description": "Какие данные нужны для хорарной и натальной карты, почему для вопроса не требуется дата рождения и что показывает Ask Horary.",
+      "category": "С чего начать",
+      "intro": "Две круглые карты могут выглядеть почти одинаково, но отвечать на разные задачи. Разницу задаёт прежде всего момент, для которого построена карта. Это особенно важно, если вы впервые открыли сервис и не понимаете, почему он спрашивает город, но не дату рождения.",
+      "sections": [
+        ["Короткое сравнение", "<strong>Натальная карта</strong> относится к рождению человека: для расчёта используют дату, время и место рождения.<br><br><strong>Хорарная карта</strong> относится к конкретному вопросу. В традиции её связывают с моментом, когда вопрос получен и понят астрологом. Различие описывает <a href=\"https://en.wikipedia.org/wiki/Horary_astrology\">обзор хорарной астрологии</a>. Это описание метода, а не подтверждение достоверности предсказаний."],
+        ["Одна ситуация, два разных запроса", "Вымышленный пример: человек выбирает вечерний курс фотографии. «Какие занятия мне близки?» касается широкого самоописания. «Как я отношусь к переходу от редких снимков к регулярной учёбе?» касается конкретного решения. Символический разбор может стать поводом для размышления о втором вопросе. Но расписание, стоимость и качество преподавания нужно сравнивать по фактам. Это учебная ситуация, а не история клиента или доказанный прогноз."],
+        ["Почему Ask Horary не спрашивает дату рождения", "Приложение строит карту для времени отправки вопроса и выбранного города. Текст помогает определить тему объяснения. Выберите нужный населённый пункт из списка и опишите одну ситуацию. Дата рождения в тексте не переключит приложение в режим натального расчёта. Подробности есть на странице <a href=\"/about\">«Как это работает»</a>."],
+        ["Почему две карты не совпадают", "Начните с исходных данных: даты, времени, часового пояса и города. Если они различаются, вы сравниваете разные моменты или места. Совпадение одного знака не делает карты одинаковыми. В Ask Horary подпись к разбору и подпись карты могут показывать время по-разному: проверяйте метку UTC. При сравнении с другим калькулятором проверьте также систему домов. Наш сервис использует Regiomontanus."],
+        ["Что попробовать первым", "Откройте пример на главной странице, прочитайте подпись времени и найдите таблицу планет. Затем при желании задайте один вопрос без чужих личных данных. Отдельно запишите факты о ситуации и мысли, возникшие после чтения. Так проще оценить пользу текста, не подменяя наблюдения интерпретацией. Подробнее о границах метода: <a href=\"/articles/evidence\">«Астрология и научные данные»</a>."],
+        ["Можно ли получить натальную карту здесь?", "Нет. Текущий Ask Horary предназначен для карты момента вопроса и объяснения ИИ. Он не рассчитывает персональный натальный гороскоп и не сравнивает карты рождения двух людей. Если нужен такой расчёт, сначала уточните тип карты: изменение формулировки вопроса не меняет режим приложения."]
+      ],
+      "related": "how-to-read-horary-chart", "related_title": "Как читать хорарную карту: ориентиры для начинающих",
+      "cta": "Открыть пример и задать вопрос",
+      "takeaway": "Карта рождения относится к рождению, карта вопроса к моменту вопроса. Точность расчёта не доказывает точность толкования."
+    },
+    "en": {
+      "title": "Horary vs Natal Astrology: Which Chart Do You Need?",
+      "description": "Compare horary and natal charts, the information each needs, and why Ask Horary asks for a question and city rather than your birth date.",
+      "category": "Getting started",
+      "intro": "Two circular charts can look almost identical while serving different purposes. Start with the moment each chart represents. That distinction explains why a question service asks for a city but has no birth-date field.",
+      "sections": [
+        ["The short comparison", "<strong>A natal chart</strong> refers to a person's birth and uses its date, time and place.<br><br><strong>A horary chart</strong> refers to a particular question. Traditionally, astrologers connect it to the moment they receive and understand that question. The distinction is described in the <a href=\"https://en.wikipedia.org/wiki/Horary_astrology\">overview of horary astrology</a>. It describes a practice, not evidence that predictions are reliable."],
+        ["One situation, two different requests", "Imagine someone choosing an evening photography course. “What activities suit me?” is a broad request about self-description. “How do I feel about moving from occasional photos to regular study?” concerns a specific decision. A symbolic reading can prompt reflection on the second question. Course fees, scheduling and teaching quality still need a factual comparison. This is an invented teaching example, not a client's story or a verified prediction."],
+        ["Why Ask Horary does not need your birth date", "The application calculates a chart for the time you submit and the city you select. Your words help identify the explanation's subject. Choose the intended city from the suggestions and describe one situation. Adding a birth date to the question does not turn the service into a natal chart calculator. The <a href=\"/about\">How it works page</a> explains the process."],
+        ["Why two charts may differ", "Compare the date, time, time zone and city before comparing symbols. Different inputs describe different moments or locations. One matching sign does not make two charts equivalent. In Ask Horary, the reading heading and chart caption may use different time representations: look for the UTC label. When comparing another calculator, also check its house system. Our service uses Regiomontanus."],
+        ["What to try first", "Open the example on the home page, read the time caption, and find the planet table. If you then ask a question, describe one situation without exposing someone else's private information. Keep separate notes of facts and ideas prompted by the reading. That makes it easier to assess the text without treating interpretation as observation. Our <a href=\"/articles/evidence\">article on astrology and evidence</a> discusses the limits."],
+        ["Can I get a natal chart here?", "No. Ask Horary currently offers a chart of the question moment with an AI explanation. It does not calculate a personal birth horoscope or compare two people's birth charts. If you need either of those, identify the chart type first; rewording a question does not switch the application's calculation mode."]
+      ],
+      "related": "how-to-read-horary-chart", "related_title": "How to read a horary chart: a beginner's guide",
+      "cta": "Explore the example and ask a question",
+      "takeaway": "A birth chart refers to a birth; a question chart refers to a question moment. Accurate calculation does not establish the accuracy of an interpretation."
+    }
+  },
+  {
+    "slug": "how-to-read-horary-chart", "date": "2026-12-08",
+    "ru": {
+      "title": "Как читать хорарную карту: ориентиры для начинающих",
+      "description": "Планеты, знаки, дома, градусы и аспекты простыми словами. Как проверить карту в Ask Horary и понять таблицы прошлых и будущих событий.",
+      "category": "Практика",
+      "intro": "Начните не с попытки угадать ответ, а с чтения самой схемы. Ниже маршрут по карте Ask Horary: как проверить исходные данные, различать обозначения и сохранить карту. Это знакомство с интерфейсом и терминами, а не полный учебник хорарного суждения.",
+      "sections": [
+        ["1. Проверьте момент и место", "Сверьте вопрос, город и время. Таблицы движения планет используют UTC. Время браузера может отличаться на несколько часов и относиться к соседней календарной дате. При сравнении карт приведите время к одному часовому поясу. Не сравнивайте сегодняшнюю карту со вчерашней, ожидая одинаковых положений всех элементов."],
+        ["2. Разделите четыре вида обозначений", "<strong>Планета</strong> обозначена символом: например, ☉ для Солнца и ☽ для Луны. <strong>Знак</strong> уточняет участок зодиакального круга. <strong>Градус</strong> задаёт положение внутри знака. <strong>Дом</strong> имеет номер от 1 до 12 и не совпадает с понятием знака. Если подписи стоят близко, откройте карту крупно или найдите строку планеты в таблице «Как получен разбор». Не нужно определять положение на глаз."],
+        ["3. Найдите показатели вопроса", "В хорарной традиции планеты, представляющие участников или предмет вопроса, называют сигнификаторами. Спрашивающего обычно связывают с управителем знака на границе первого дома; предмет вопроса с управителем соответствующего дома. Луне уделяют отдельное внимание. Это краткое описание подхода из <a href=\"https://www.skyscript.co.uk/horary1a.html\">урока Деборы Хоулдинг</a>. Одна найденная планета ещё не даёт ответа. Прочитайте объяснение выбора показателей и сопоставьте его со смыслом вопроса."],
+        ["4. Прочитайте аспект и орбис", "Аспект описывает угловое соотношение, а орбис отклонение от точного значения. Учебный арифметический пример: 118° отличается от 120° на 2°. Это не данные конкретной карты. В списке Ask Horary указаны название аспекта, орбис и признак сближения или расхождения. Отдельная строка не должна превращаться в автоматическое «да» или «нет»: такое сокращение теряет контекст даже внутри астрологической традиции."],
+        ["5. Отличайте события планет от событий жизни", "В таблицах «Прошлые события» и «Будущие события» перечислены движения небесных тел около момента карты. R и D обозначают переходы к ретроградному и прямому движению. Минус в столбце дней означает время до карты, плюс после неё. Дата в строке не обещает знакомства, переезда или повышения зарплаты в этот день. О видимом обратном движении читайте в статье <a href=\"/articles/mercury-retrograde-explained\">про ретроградный Меркурий</a>."],
+        ["6. Сохраните карту вместе с контекстом", "Кнопки PNG и SVG скачивают карту с приложенными данными движения. Для обсуждения укажите исходный вопрос, город, время с часовым поясом и систему домов, не раскрывая чужих личных данных. Расчёт и текст ИИ являются разными слоями: позиции рассчитывает Swiss Ephemeris, а ИИ пишет объяснение. См. <a href=\"/technical\">техническое описание</a> и <a href=\"https://www.astro.com/swisseph/swephinfo_e.htm\">описание расчётной библиотеки</a>. Экспертная проверка трактовок приложения пока не проведена."]
+      ],
+      "related": "horary-question-examples", "related_title": "Как задать хорарный вопрос: примеры и ошибки",
+      "cta": "Посмотреть пример карты",
+      "takeaway": "Сначала проверьте данные, затем прочитайте обозначения и только после этого интерпретацию. Таблица движения планет не является календарём будущих событий вашей жизни."
+    },
+    "en": {
+      "title": "How to Read a Horary Chart: A Beginner's Guide",
+      "description": "Understand planets, signs, houses, degrees and aspects. A practical guide to the Ask Horary chart and its past and future planetary event tables.",
+      "category": "Practical guide",
+      "intro": "Start by reading the diagram rather than guessing the answer. This guide walks through the Ask Horary chart, its inputs, symbols and export options. It introduces the interface and vocabulary; it is not a complete course in horary judgement.",
+      "sections": [
+        ["1. Check the moment and location", "Check the question, city and timestamp. Our planetary event tables use UTC. Your browser's local time may differ by hours and can fall on a different calendar date. Convert times to the same zone before comparing charts. A chart generated today should not be expected to match every position in one saved yesterday."],
+        ["2. Separate four kinds of label", "A <strong>planet</strong> has a symbol, such as ☉ for the Sun or ☽ for the Moon. A <strong>sign</strong> names a section of the zodiac. A <strong>degree</strong> specifies a position within a sign. A <strong>house</strong> is numbered from 1 to 12 and is not a sign. When wheel labels are crowded, enlarge the chart or look up the planet in the calculation details table instead of guessing from its visual placement."],
+        ["3. Identify the question's significators", "In horary tradition, significators are planets assigned to the people or subject of a question. The person asking is usually associated with the ruler of the sign on the first-house cusp; the subject with the ruler of its relevant house. The Moon also receives attention. This briefly describes the approach in <a href=\"https://www.skyscript.co.uk/horary1a.html\">Deborah Houlding's lesson</a>. Finding one planet does not finish a judgement. Compare the application's explanation of its selections with what your question means."],
+        ["4. Read the aspect and orb", "An aspect describes an angular relationship; its orb is the deviation from the exact angle. For an arithmetic example, 118° differs from 120° by 2°. Those are teaching numbers, not a calculated chart. Ask Horary lists the aspect name, orb, and whether it is applying or separating. Treating one line as an automatic yes or no removes context even within the astrological method."],
+        ["5. Separate planetary events from life events", "The Past events and Future events tables list celestial motion around the chart's moment. R and D indicate transitions to retrograde and direct motion. Negative day values are before the chart; positive ones are after it. A dated row does not promise a meeting, move or salary increase on that day. Our <a href=\"/articles/mercury-retrograde-explained\">Mercury retrograde guide</a> explains apparent backward motion."],
+        ["6. Save the chart with its context", "The PNG and SVG buttons export the chart and accompanying planetary movement information. For a discussion, include the question, city, time zone and house system without publishing other people's private details. Calculation and explanation are separate: Swiss Ephemeris calculates positions, while AI writes the text. See our <a href=\"/technical\">technical description</a> and the <a href=\"https://www.astro.com/swisseph/swephinfo_e.htm\">library's documentation</a>. The application's interpretations have not yet undergone expert validation."]
+      ],
+      "related": "horary-question-examples", "related_title": "How to ask a horary question: examples and mistakes",
+      "cta": "Explore an example chart",
+      "takeaway": "Check the inputs, read the labels, and then consider the interpretation. A planetary event table is not a calendar of future events in your life."
+    }
+  }
+]
