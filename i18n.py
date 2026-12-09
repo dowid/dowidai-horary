@@ -15,6 +15,14 @@ LANGUAGES = {
     'de': {'name': 'Deutsch', 'locale': 'de-DE', 'prompt_language':'немецком'},
     'fr': {'name': 'Français', 'locale': 'fr-FR', 'prompt_language':'французском'},
     'es': {'name': 'Español', 'locale': 'es-ES', 'prompt_language':'испанском'},
+    'pt': {'name': 'Português', 'locale': 'pt-BR', 'prompt_language':'португальском (Бразилия)'},
+    'tr': {'name': 'Türkçe', 'locale': 'tr-TR', 'prompt_language':'турецком'},
+    'it': {'name': 'Italiano', 'locale': 'it-IT', 'prompt_language':'итальянском'},
+    'pl': {'name': 'Polski', 'locale': 'pl-PL', 'prompt_language':'польском'},
+    'uk': {'name': 'Українська', 'locale': 'uk-UA', 'prompt_language':'украинском'},
+    'nl': {'name': 'Nederlands', 'locale': 'nl-NL', 'prompt_language':'нидерландском'},
+    'cs': {'name': 'Čeština', 'locale': 'cs-CZ', 'prompt_language':'чешском'},
+    'ja': {'name': '日本語', 'locale': 'ja-JP', 'prompt_language':'японском'},
 }
 
 
@@ -76,13 +84,14 @@ def page(filename, lang, path=''):
     localized = ROOT / 'static' / lang / filename
     if lang != 'ru' and localized.exists():
         source = localized
-    elif lang in ('de','fr','es') and (ROOT / 'static/en' / filename).exists():
+    elif lang != 'ru' and (ROOT / 'static/en' / filename).exists():
         source = ROOT / 'static/en' / filename
     parser = Page(lang)
     parser.feed(source.read_text(encoding='utf-8'))
     html = ''.join(parser.parts)
     options = ''.join(f'<option value="{code}"'+(' selected' if code == lang else '')+f'>{info["name"]}</option>' for code, info in LANGUAGES.items())
-    switch = '<label class="language-picker"><span class="sr-only">Language / Язык</span><select id="languageSelect" aria-label="Language / Язык">'+options+'</select></label>'
+    picker_label = {'ru':'Язык','en':'Language','de':'Sprache','fr':'Langue','es':'Idioma','pt':'Idioma','tr':'Dil','it':'Lingua','pl':'Język','uk':'Мова','nl':'Taal','cs':'Jazyk','ja':'言語'}[lang]
+    switch = '<label class="language-picker"><span class="sr-only">'+picker_label+'</span><select id="languageSelect" aria-label="'+picker_label+'">'+options+'</select></label>'
     html = html.replace('</nav>', switch+'</nav>', 1)
     # Crawlable links also let visitors change language without JavaScript.
     language_links = ' · '.join(f'<a href="/{code}{path}" lang="{code}" hreflang="{code}">{info["name"]}</a>' for code, info in LANGUAGES.items())
@@ -92,7 +101,7 @@ def page(filename, lang, path=''):
     version = escape(os.getenv('VERCEL_GIT_COMMIT_SHA', 'local')[:12], quote=True)
     articles = escape(json.dumps(seo.ARTICLE_SLUGS), quote=True)
     languages = escape(json.dumps(list(LANGUAGES)), quote=True)
-    scripts += f'<script src="/static/analytics.js?v=languages-5" data-environment="{environment}" data-version="{version}" data-articles="{articles}" data-languages="{languages}" defer></script>'
+    scripts += f'<script src="/static/analytics.js?v=languages-13" data-environment="{environment}" data-version="{version}" data-articles="{articles}" data-languages="{languages}" defer></script>'
     # i18n must execute before app and voice scripts.
     html = html.replace('<head>', '<head>'+scripts, 1)
     base = seo.BASE

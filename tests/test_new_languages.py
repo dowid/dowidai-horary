@@ -6,11 +6,11 @@ from fastapi.testclient import TestClient
 import app as web
 import i18n
 import seo
-from scripts.translate_locales import Copy
+from scripts.translate_locales import Copy, EXTRA
 
 
-@pytest.mark.parametrize('lang,sun', [('de','Sonne'),('fr','Soleil'),('es','Sol')])
-def test_complete_language_journey_and_chart(lang,sun):
+@pytest.mark.parametrize('lang', [x for x in i18n.LANGUAGES if x not in ('ru','en')])
+def test_complete_language_journey_and_chart(lang):
     with TestClient(web.app) as client:
         for path in seo.PATHS:
             r = client.get('/'+lang+path)
@@ -26,15 +26,16 @@ def test_complete_language_journey_and_chart(lang,sun):
         demo = client.get('/api/demo',headers={'X-Horary-Language':lang}).json()
         ru = client.get('/api/demo').json()
         assert demo['data']['language']==lang
-        assert demo['data']['planets'][0]['name']==sun
+        assert demo['data']['planets'][0]['name']==i18n.technical_text('Солнце',lang)
+        assert demo['data']['planets'][0]['name']!='Солнце'
         assert demo['data']['houses']==ru['data']['houses']
-        assert not re.search('[А-Яа-яЁё]',json.dumps(demo['data'],ensure_ascii=False))
+        if lang!='uk': assert not re.search('[А-Яа-яЁё]',json.dumps(demo['data'],ensure_ascii=False))
         error = client.post('/api/readings',json={},headers={'X-Horary-Language':lang})
         assert error.status_code == 422
         assert error.json()['detail']==i18n.translate('Проверьте заполнение формы.',lang)
 
 
-@pytest.mark.parametrize('lang',['de','fr','es'])
+@pytest.mark.parametrize('lang',[x for x in i18n.LANGUAGES if x not in ('ru','en')])
 def test_catalogs_cover_every_public_string_and_preserve_variables(lang):
     messages = i18n.catalog(lang)
     assert set(i18n.catalog('en')) <= set(messages)
@@ -43,4 +44,5 @@ def test_catalogs_cover_every_public_string_and_preserve_variables(lang):
     copy = Copy()
     for path in Path('static/en').rglob('*.html'): copy.feed(path.read_text(encoding='utf-8'))
     assert copy.strings <= set(messages)
+    assert set(EXTRA) <= set(messages)
     assert set(i18n.technical_catalog('en')) <= set(i18n.technical_catalog(lang))

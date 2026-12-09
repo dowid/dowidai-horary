@@ -87,3 +87,5 @@ header,main,footer{width:100%;min-width:0}
 .question-examples{margin:0 0 20px;padding:12px 0}.question-examples .topic-options{margin-top:12px}.example-topic{padding:10px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);font:inherit;font-size:12px}.example-topic:hover{background:var(--sage)}.clarification{background:#eef2e8;border:1px solid #b9c8ae;border-radius:10px;padding:16px;margin-top:16px}.clarification h3{font-size:16px;margin:0 0 8px}.clarification p{font-size:13px;line-height:1.6}
 
 footer{flex-wrap:wrap}.language-links{flex-basis:100%;grid-column:1/-1;font-size:12px;line-height:2}.language-links a{white-space:nowrap}
+
+.intro h1,.reading-header h1,.journal-heading h1{overflow-wrap:anywhere;hyphens:auto}html[lang="ja"] .intro h1{font-style:normal;line-height:1.35;letter-spacing:0}html[lang="ja"] .intro h1 em{font-style:normal}@media(max-width:620px){header nav{flex-wrap:wrap}.intro h1{font-size:clamp(34px,10vw,54px)}}

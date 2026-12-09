@@ -551,5 +551,18 @@
   "How to read a horary chart: a beginner's guide ↗": "Wie man ein Stundenastrologie-Diagramm liest: Ein Anfängerleitfaden ↗",
   "Five languages, one archive.": "Fünf Sprachen, ein Archiv.",
   "Choose English, Russian, German, French or Spanish from the language menu. New readings and voice transcription use that language. Saved answers retain their original language; switching the interface does not rewrite them.": "Wähle Englisch, Russisch, Deutsch, Französisch oder Spanisch im Sprachmenü. Neue Deutungen und die Spracherkennung verwenden diese Sprache. Gespeicherte Antworten behalten ihre ursprüngliche Sprache; ein Sprachwechsel übersetzt sie nicht nachträglich.",
-  ". Interface catalogs, server labels and editorial content are separate from calculations. All five language versions use language-specific canonical and alternate links. Calculations remain identical across languages.": "Oberflächentexte, Beschriftungen und redaktionelle Inhalte sind von den Berechnungen getrennt. Alle fünf Sprachversionen verwenden sprachspezifische kanonische Links und Links zu den anderen Sprachversionen. Die Berechnungen bleiben in allen Sprachen identisch."
+  ". Interface catalogs, server labels and editorial content are separate from calculations. All five language versions use language-specific canonical and alternate links. Calculations remain identical across languages.": "Oberflächentexte, Beschriftungen und redaktionelle Inhalte sind von den Berechnungen getrennt. Alle fünf Sprachversionen verwenden sprachspezifische kanonische Links und Links zu den anderen Sprachversionen. Die Berechnungen bleiben in allen Sprachen identisch.",
+  "Choose your language from the menu. New readings and voice transcription use that language. Saved answers retain their original language; switching the interface does not rewrite them.": "Wähle deine Sprache im Menü. Neue Deutungen und Spracherkennung verwenden diese Sprache. Gespeicherte Antworten behalten ihre Originalsprache; ein Wechsel der Oberfläche ändert sie nicht.",
+  "Your language, one archive.": "Deine Sprache, ein Archiv.",
+  ". Interface catalogs, server labels and editorial content are separate from calculations. All language versions use language-specific canonical and alternate links. Calculations remain identical across languages.": ". Schnittstellenkataloge, Serverbezeichnungen und redaktionelle Inhalte sind von den Berechnungen getrennt. Alle Sprachversionen verwenden sprachspezifische kanonische und alternative Links. Die Berechnungen bleiben über alle Sprachen hinweg identisch.",
+  "Ask Horary — Online Horary Astrology Chart & Interpretation": "Ask Horary — Online Stundenastrologie-Horoskop & Interpretation",
+  "Create a horary astrology chart for your question, city and time. Swiss Ephemeris calculations, AI explanations, and guides to methods and limitations.": "Erstelle ein Stundenastrologie-Horoskop für deine Frage, Stadt und Zeit. Swiss Ephemeris-Berechnungen, KI-Erklärungen und Anleitungen zu Methoden und Grenzen.",
+  "Analytics preferences": "Analyse-Einstellungen",
+  "Allow usage and speed analytics (Google Analytics and Vercel)? Your questions, answers and city are never sent. You can change this choice in the footer.": "Nutzung und Geschwindigkeitsanalysen erlauben (Google Analytics und Vercel)? Deine Fragen, Antworten und Stadt werden niemals gesendet. Du kannst diese Einstellung im Footer ändern.",
+  "Allow": "Erlauben",
+  "Decline": "Ablehnen",
+  "How Google uses data": "Wie Google Daten verwendet",
+  "Test analytics:": "Test der Analysen:",
+  "on": "ein",
+  "off": "aus"
 }

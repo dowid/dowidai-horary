@@ -7,6 +7,7 @@ import pytest
 from fastapi import HTTPException
 from fastapi.testclient import TestClient
 import app as web
+import i18n
 from engine import chart, RULERS
 from topics import TOPICS
 from topic_detection import detect_topic, combined_usage
@@ -24,8 +25,8 @@ def test_unknown_topic_cannot_silently_become_career():
     with pytest.raises(ValueError):
         chart(datetime.now(timezone.utc),40.71,-74.01,'unknown')
 
-@pytest.mark.parametrize('topic', list(TOPICS))
-def test_topic_rules_reach_model_and_answer_can_be_saved(monkeypatch, topic):
+@pytest.mark.parametrize('topic,language', [(topic,'ru') for topic in TOPICS]+[('career',lang) for lang in i18n.LANGUAGES if lang!='ru'])
+def test_topic_rules_reach_model_and_answer_can_be_saved(monkeypatch, topic, language):
     monkeypatch.setattr(web,'owner',lambda request:'test-owner')
     monkeypatch.setattr(web,'status',lambda:{'paused':False,'ready':True})
     monkeypatch.setattr(web,'cities',lambda:{'test':{'name':'Test','latitude':40.71,'longitude':-74.01}})
@@ -43,6 +44,7 @@ def test_topic_rules_reach_model_and_answer_can_be_saved(monkeypatch, topic):
         if json['max_tokens']==300:
             return SimpleNamespace(raise_for_status=lambda:None,json=lambda:{'choices':[{'finish_reason':'stop','message':{'content':__import__('json').dumps({'status':'ok','topic':topic})}}], 'usage':{'prompt_tokens':100,'completion_tokens':10,'total_tokens':110}})
         payload=__import__('json').loads(json['messages'][1]['content'])
+        assert 'на '+i18n.LANGUAGES[language]['prompt_language'] in json['messages'][0]['content']
         assert TOPICS[topic][1]+':' in payload['rules']
         for other,(_,rule,_) in TOPICS.items():
             if other!=topic: assert rule+':' not in payload['rules']
@@ -50,7 +52,8 @@ def test_topic_rules_reach_model_and_answer_can_be_saved(monkeypatch, topic):
         return SimpleNamespace(raise_for_status=lambda:None,json=lambda:{'choices':[{'finish_reason':'stop','message':{'content':__import__('json').dumps(answer)}}]})
     monkeypatch.setattr(web.httpx,'Client',lambda **kwargs:nullcontext(SimpleNamespace(post=post)))
     request=SimpleNamespace(headers={},client=SimpleNamespace(host='test'))
-    result=web.reading(web.Question(question='A question about investments, health and lawsuits',clarifications=turns,city_id='test',consent=True),request)
+    result=web.reading(web.Question(question='A question about investments, health and lawsuits',clarifications=turns,city_id='test',consent=True,language=language),request)
+    assert result['data']['language']==language
     assert result['question']=='A question about investments, health and lawsuits'
     assert result['data']['clarifications']==turns
     assert saved and result['data']['topic_house']==TOPICS[topic][0]

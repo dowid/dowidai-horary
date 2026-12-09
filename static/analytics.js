@@ -42,8 +42,10 @@
   window.HoraryAnalytics={track};
   if(!live)return;
   const english=language==='en';
-  const copy={"de": ["Analyse-Einstellungen", "Nutzungs- und Geschwindigkeitsanalyse durch Google Analytics und Vercel erlauben? Fragen, Antworten und Stadt werden nicht übermittelt. Du kannst deine Auswahl unten auf der Seite ändern.", "Erlauben", "Ablehnen", "So verwendet Google Daten", "Testanalyse: ", "an", "aus"], "fr": ["Paramètres des statistiques", "Autoriser les statistiques de fréquentation et de vitesse (Google Analytics et Vercel) ? Vos questions, réponses et ville ne sont jamais transmises. Vous pouvez modifier ce choix en bas de page.", "Autoriser", "Refuser", "Comment Google utilise les données", "Statistiques de test : ", "activées", "désactivées"], "es": ["Ajustes de analítica", "¿Permites analizar las visitas y la velocidad con Google Analytics y Vercel? Nunca se envían tus preguntas, respuestas ni ciudad. Puedes cambiar esta opción al pie de la página.", "Permitir", "Rechazar", "Cómo utiliza Google los datos", "Analítica de prueba: ", "activada", "desactivada"]};
-  const local=copy[language];
+  const consentSource=['Analytics preferences','Allow usage and speed analytics (Google Analytics and Vercel)? Your questions, answers and city are never sent. You can change this choice in the footer.','Allow','Decline','How Google uses data','Test analytics:','on','off'];
+  const messages=window.HORARY_LOCALE?.messages||{};
+  const local=!['ru','en'].includes(language)?consentSource.map(text=>messages[text]||text):null;
+  if(local)local[5]+=' ';
   function start(){
     if(started)return;started=true;allowed=true;
     window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};

@@ -4,7 +4,7 @@ function run(environment,choice,href='https://www.askhorary.app/en?question=PRIV
  const scripts=[],nodes=[],scriptNodes=[];
  const element=()=>({dataset:{},append(){},setAttribute(){},focus(){},hidden:false});
  const listeners={};
- const doc={currentScript:{dataset:{environment,version:'abc123',articles:JSON.stringify(['methods','how-to-read-horary-chart','horary-vs-natal']),languages:JSON.stringify(['ru','en','de','fr','es'])}},documentElement:{lang:new URL(href).pathname.split('/')[1]},title:'Ask Horary',referrer:'https://example.com/private?secret=1',head:{appendChild:s=>{scripts.push(s.src);scriptNodes.push(s);}},body:{append:n=>nodes.push(n)},createElement:element,querySelector:()=>({append(){}}),getElementById:()=>({}),addEventListener:(name,fn)=>listeners[name]=fn};
+ const doc={currentScript:{dataset:{environment,version:'abc123',articles:JSON.stringify(['methods','how-to-read-horary-chart','horary-vs-natal']),languages:JSON.stringify(['ru','en','de','fr','es','pt','tr','it','pl','uk','nl','cs','ja'])}},documentElement:{lang:new URL(href).pathname.split('/')[1]},title:'Ask Horary',referrer:'https://example.com/private?secret=1',head:{appendChild:s=>{scripts.push(s.src);scriptNodes.push(s);}},body:{append:n=>nodes.push(n)},createElement:element,querySelector:()=>({append(){}}),getElementById:()=>({}),addEventListener:(name,fn)=>listeners[name]=fn};
  const ctx={document:doc,location:{hostname:'www.askhorary.app',origin:'https://www.askhorary.app',href,hash:'',reload(){}},localStorage:{getItem:key=>key.endsWith('.test')?(testMode?'yes':'no'):choice,setItem(){}},sessionStorage:{getItem:key=>store.get(key)||null,setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)},URL,Set,Intl};ctx.window=ctx;vm.runInNewContext(code,ctx);return {ctx,scripts,scriptNodes,listeners};
 }
 test('preview and declined users send nothing',()=>{for(const [env,choice] of [['preview','yes'],['production','no'],['production',null]]){const {ctx,scripts}=run(env,choice);ctx.HoraryAnalytics.track('reading_completed');assert.equal(scripts.length,0);assert.equal(ctx.dataLayer,undefined);}});
@@ -58,7 +58,7 @@ test('test mode labels GA events and avoids Vercel analytics pollution',()=>{
 });
 
  test('new locales retain attribution and language without personal data',()=>{
- for(const lang of ['de','fr','es']){
+ for(const lang of ['de','fr','es','pt','tr','it','pl','uk','nl','cs','ja']){
   const store=new Map(),base='https://www.askhorary.app';
   const article=run('production','yes',base+'/'+lang+'/articles/how-to-read-horary-chart?secret=PRIVATE',store);
   article.listeners.click({target:{closest:()=>({href:base+'/'+lang})}});

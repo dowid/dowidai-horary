@@ -27,7 +27,8 @@ def test_all_english_pages_and_language_links():
             assert r.status_code==200
             parsed=Text();parsed.feed(r.text)
             leftovers=re.findall(r'[А-Яа-яЁё]+',' '.join(parsed.text))
-            assert set(leftovers) <= {'Русский','Язык'}, (path,leftovers)
+            language_names = ' '.join(info['name'] for info in i18n.LANGUAGES.values())+' Язык'
+            assert set(leftovers) <= set(re.findall(r'[А-Яа-яЁё]+',language_names)), (path,leftovers)
             assert 'id="languageSelect"' in r.text
             assert len([l for l in parsed.links if l.get('rel')=='canonical'])==1
             assert '<html lang="en">' in r.text

@@ -341,7 +341,7 @@ def demo(request:Request):
     if lang == 'en':
         question = 'How can I reflect on the prospect of a new job?'
         data['answer'] = {'summary':'This is an example of the format, not a personal prediction. The chart shows planetary positions at a fixed moment.', 'factors':[{'text':'For a question about your own work, we consider the rulers of the first and tenth houses. Their positions are starting points for symbolic reflection, not a verdict on an interview outcome.', 'fact_id':data['significators']['subject'], 'rule_id':'H005'}], 'reflection':'What facts about the job would help you decide independently of the chart?'}
-    if lang in ('de','fr','es'):
+    if lang not in ('ru','en'):
         example = json.loads((ROOT/'locales'/f'demo-{lang}.json').read_text(encoding='utf-8'))
         question = example['question']
         data['answer'] = {'summary':example['summary'], 'factors':[{'text':example['factor'],'fact_id':data['significators']['subject'],'rule_id':'H005'}], 'reflection':example['reflection']}
