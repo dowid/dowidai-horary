@@ -71,9 +71,33 @@
   }
   $('questionsPrev').onclick=()=>loadQuestions(questionsPage-1);
   $('questionsNext').onclick=()=>loadQuestions(questionsPage+1);
+  async function loadArticles(){
+    $('articlePeriod').disabled=true;$('articleRefresh').disabled=true;
+    $('articleTable').hidden=true;$('articleRows').replaceChildren();$('articleReportMeta').textContent='';
+    $('articleReportStatus').textContent='Загружаем статистику статей из Google Analytics…';
+    try{
+      const data=await api('article-analytics?days='+$('articlePeriod').value);
+      if(!data.available){
+        const reasons={not_configured:'Для показа цифр нужно подключить серверный доступ к Google Analytics. Пока данные недоступны, это не означает нулевую посещаемость.',preview_disabled:'В превью данные основной аналитики не загружаются.',access_denied:'Google не предоставил доступ к отчёту. Проверьте права подключения.',quota_exceeded:'Google временно ограничил запросы. Попробуйте позже.'};
+        $('articleReportStatus').textContent=reasons[data.reason]||'Не удалось получить данные Google Analytics. Попробуйте позже.';return;
+      }
+      $('articleReportMeta').textContent=`${data.date_from} — ${data.date_to} · ${data.timezone} · GA4 · получено ${new Date(data.generated_at*1000).toLocaleString('ru-RU')}`;
+      if(data.before_tracking){$('articleReportStatus').textContent='Выбранный период заканчивается до начала отслеживания статей (8 декабря 2026). Данных за него нет.';return;}
+      const warnings={thresholding:'Google может скрывать часть малых выборок.',sampling:'Google применил выборку данных.',data_loss:'Google сообщает об ограничении детализации.'};
+      $('articleReportStatus').textContent=(data.warnings||[]).map(w=>warnings[w]).filter(Boolean).join(' ')||'Показаны события без отметки теста (traffic_mode = live). Ноль означает отсутствие зарегистрированных событий, а не доказанное отсутствие посетителей.';
+      for(const row of data.items){
+        const tr=node('tr',''),title=node('td',''),link=node('a',row.title);link.href=row.path;link.target='_blank';link.rel='noopener noreferrer';title.append(link);
+        tr.append(title,node('td',row.language.toUpperCase()),node('td',count(row.visitors)),node('td',count(row.questions)),node('td',count(row.answers)));$('articleRows').append(tr);
+      }
+      $('articleTable').hidden=false;
+    }catch(e){$('articleReportStatus').textContent=e.message;if(e.status===401)authenticated(false);}
+    finally{$('articlePeriod').disabled=false;$('articleRefresh').disabled=false;}
+  }
+  $('articlePeriod').onchange=loadArticles;
+  $('articleRefresh').onclick=loadArticles;
   async function load(){
     $('adminError').hidden=true;$('refresh').disabled=true;$('reportScope').disabled=true;$('adminStatus').textContent='Загружаем статистику…';
-    try{const data=await api('stats?scope='+scope());render(data);authenticated(true);await loadQuestions();}
+    try{const data=await api('stats?scope='+scope());render(data);authenticated(true);await Promise.all([loadQuestions(),loadArticles()]);}
     catch(e){if(e.status===401)authenticated(false);else{authenticated(false);fail(e);}}
     finally{$('refresh').disabled=false;$('reportScope').disabled=false;$('adminStatus').textContent='';}
   }

@@ -77,6 +77,12 @@ GA4 closed funnel event order: landing_view → question_started → reading_sub
 
 ## Preview database isolation
 
+### Article report in admin
+
+The authenticated `/api/admin/article-analytics?days=7|28|90` reads aggregate GA4 property 560879396 data. Configure `GA4_SERVICE_ACCOUNT_JSON` as a sensitive Production-only Vercel secret, enable the Google Analytics Data API in its Google Cloud project, and give that service account Viewer access to this GA4 property. Never commit the JSON key or expose it to browser code. Preview refuses to query production analytics. Until configured, the panel shows an unavailable state, not zero traffic.
+
+The report uses complete days ending yesterday in the GA4 property timezone, caches successful responses for ten minutes, and filters `traffic_mode=live`. Visitors are `totalUsers` on `article_viewed`; questions and answers are event counts for `reading_submitted` and `reading_completed`. Visitors must not be summed across articles. Attribution uses the last article in the same tab within the existing 30-minute tracking window; this is not a session conversion funnel. Counts include consenting browsers only, may lag up to 48 hours, and do not equal database totals. Article attribution began on 2026-12-08 without historical backfill.
+
 Vercel Preview requires the Preview-only Secret `HORARY_PREVIEW_DATABASE_URL`; it never falls back to production/integration connection strings. Production continues to use `HORARY_DATABASE_URL`. The preview database `horary_preview` is empty at provisioning and uses the restricted `horary_preview_app` role, which has no access to production reports. It shares the existing Neon compute, but has separate tables, archives, throttles and budget reservations. Initialize it with `storage.migrate()` using only the preview connection. Never copy production questions into preview.
 
 Environment changes apply to new deployments only. Old immutable preview URLs keep their original code and environment; use the new isolation preview or rebuild old branches before testing them. Production database connection strings/passwords must not be re-enabled for Preview by the Neon integration.

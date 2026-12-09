@@ -18,6 +18,13 @@ COOKIE = 'horary_admin'
 TTL = 8 * 3600
 
 
+@router.get('/api/admin/article-analytics')
+def article_stats(request: Request, days: Literal['7', '28', '90'] = '28'):
+    require_admin(request)
+    import article_analytics
+    return article_analytics.report(int(days))
+
+
 def signing_key():
     secret = os.getenv('SESSION_SECRET', '')
     password_hash = os.getenv('HORARY_ADMIN_PASSWORD_HASH', '')
