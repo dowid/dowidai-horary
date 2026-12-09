@@ -1,10 +1,11 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
 const code=fs.readFileSync('static/analytics.js','utf8');
-function run(environment,choice,href='https://www.askhorary.app/en?question=PRIVATE#share=SECRET'){
+function run(environment,choice,href='https://www.askhorary.app/en?question=PRIVATE#share=SECRET',store=new Map(),testMode=false){
  const scripts=[],nodes=[],scriptNodes=[];
  const element=()=>({dataset:{},append(){},setAttribute(){},focus(){},hidden:false});
- const doc={currentScript:{dataset:{environment,version:'abc123'}},documentElement:{lang:'en'},title:'Ask Horary',referrer:'https://example.com/private?secret=1',head:{appendChild:s=>{scripts.push(s.src);scriptNodes.push(s);}},body:{append:n=>nodes.push(n)},createElement:element,querySelector:()=>({append(){}}),getElementById:()=>({})};
- const ctx={document:doc,location:{hostname:'www.askhorary.app',origin:'https://www.askhorary.app',href,hash:'',reload(){}},localStorage:{getItem:()=>choice,setItem(){}},URL,Set,Intl};ctx.window=ctx;vm.runInNewContext(code,ctx);return {ctx,scripts,scriptNodes};
+ const listeners={};
+ const doc={currentScript:{dataset:{environment,version:'abc123',articles:JSON.stringify(['methods','how-to-read-horary-chart','horary-vs-natal'])}},documentElement:{lang:'en'},title:'Ask Horary',referrer:'https://example.com/private?secret=1',head:{appendChild:s=>{scripts.push(s.src);scriptNodes.push(s);}},body:{append:n=>nodes.push(n)},createElement:element,querySelector:()=>({append(){}}),getElementById:()=>({}),addEventListener:(name,fn)=>listeners[name]=fn};
+ const ctx={document:doc,location:{hostname:'www.askhorary.app',origin:'https://www.askhorary.app',href,hash:'',reload(){}},localStorage:{getItem:key=>key.endsWith('.test')?(testMode?'yes':'no'):choice,setItem(){}},sessionStorage:{getItem:key=>store.get(key)||null,setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)},URL,Set,Intl};ctx.window=ctx;vm.runInNewContext(code,ctx);return {ctx,scripts,scriptNodes,listeners};
 }
 test('preview and declined users send nothing',()=>{for(const [env,choice] of [['preview','yes'],['production','no'],['production',null]]){const {ctx,scripts}=run(env,choice);ctx.HoraryAnalytics.track('reading_completed');assert.equal(scripts.length,0);assert.equal(ctx.dataLayer,undefined);}});
 test('consented events strip private fields and URL fragments',()=>{const {ctx,scripts}=run('production','yes');assert.equal(scripts.length,3);ctx.HoraryAnalytics.track('reading_completed',{question:'PRIVATE',city:'PRIVATE',duration_ms:25});ctx.HoraryAnalytics.track('secret_unknown',{question:'PRIVATE'});const data=JSON.stringify(ctx.dataLayer);assert(!data.includes('PRIVATE'));assert(!data.includes('SECRET'));assert(!data.includes('secret_unknown'));assert(!data.includes('/private'));assert(data.includes('reading_completed'));assert(data.includes('abc123'));});
@@ -15,4 +16,43 @@ test('speed reports use public routes without private URL values',()=>{
   const speed=scriptNodes.find(s=>s.src.includes('speed-insights'));
   assert.equal(speed.dataset.route,expected);
  }
+});
+
+const events=ctx=>ctx.dataLayer.filter(x=>x[0]==='event').map(x=>({name:x[1],...x[2]}));
+test('article attribution survives navigation and accompanies submitted and completed',()=>{
+ const store=new Map(),base='https://www.askhorary.app';
+ const article=run('production','yes',base+'/en/articles/how-to-read-horary-chart?secret=PRIVATE',store);
+ assert.equal(events(article.ctx).filter(x=>x.name==='article_viewed').length,1);
+ article.listeners.click({target:{closest:()=>({href:base+'/en'})}});
+ assert.equal(events(article.ctx).at(-1).name,'article_question_clicked');
+ const home=run('production','yes',base+'/en',store);
+ for(const name of ['reading_submitted','reading_completed'])home.ctx.HoraryAnalytics.track(name,{question:'PRIVATE',city:'PRIVATE'});
+ for(const e of events(home.ctx))assert.equal(e.article_path,'/en/articles/how-to-read-horary-chart');
+ assert(!JSON.stringify(home.ctx.dataLayer).includes('PRIVATE'));
+ assert.equal(home.scriptNodes.find(s=>s.src.includes('speed-insights')).dataset.route,'/en');
+});
+test('old context expires, other tabs do not inherit it, and another article replaces it',()=>{
+ const key='askhorary.article-context',base='https://www.askhorary.app';
+ const store=new Map([[key,JSON.stringify({path:'/en/articles/methods',seen:Date.now()-31*60*1000})]]);
+ assert.equal(events(run('production','yes',base+'/en',store).ctx)[0].article_path,'(none)');
+ run('production','yes',base+'/en/articles/methods',store);
+ run('production','yes',base+'/ru/articles/horary-vs-natal',store);
+ assert.equal(events(run('production','yes',base+'/en',store).ctx)[0].article_path,'/ru/articles/horary-vs-natal');
+ assert.equal(events(run('production','yes',base+'/en').ctx)[0].article_path,'(none)');
+});
+test('untrusted context cannot leak URLs and declined visitors create no attribution',()=>{
+ const key='askhorary.article-context',base='https://www.askhorary.app';
+ for(const path of ['https://evil.example/en/articles/methods?PRIVATE','/en/articles/PRIVATE','/en/articles/methods?PRIVATE#SECRET']){
+  const store=new Map([[key,JSON.stringify({path,seen:Date.now()})]]);
+  const result=run('production','yes',base+'/en',store);
+  assert(!JSON.stringify(result.ctx.dataLayer).match(/PRIVATE|SECRET|evil/));
+ }
+ const store=new Map();run('production','no',base+'/en/articles/methods',store);assert.equal(store.size,0);
+});
+test('test mode labels GA events and avoids Vercel analytics pollution',()=>{
+ const result=run('production','yes','https://www.askhorary.app/en/articles/horary-vs-natal',new Map(),true);
+ result.ctx.HoraryAnalytics.track('reading_completed');
+ assert.equal(result.scripts.length,1);
+ for(const e of events(result.ctx)){assert.equal(e.traffic_mode,'test');assert.equal(e.debug_mode,true);}
+ const live=run('production','yes');for(const e of events(live.ctx)){assert.equal(e.traffic_mode,'live');assert(!('debug_mode' in e));}
 });
