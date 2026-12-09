@@ -4,6 +4,7 @@ from xml.etree import ElementTree as ET
 from fastapi.testclient import TestClient
 import app as web
 import seo
+import i18n
 from editorial import NEW_SLUGS, ARTICLE_DATES
 
 
@@ -12,11 +13,11 @@ def test_sitemap_and_all_public_metadata():
         r=c.get('/sitemap.xml')
         root=ET.fromstring(r.text)
         urls=root.findall('{*}url')
-        assert len(urls)==26
+        assert len(urls)==len(seo.PATHS)*len(i18n.LANGUAGES)
         for entry in urls:
             url=entry.find('{*}loc').text
             assert url.startswith(seo.BASE)
-            assert len(entry.findall('{*}link'))==3
+            assert len(entry.findall('{*}link'))==len(i18n.LANGUAGES)+1
             response=c.get(url.removeprefix(seo.BASE))
             assert response.status_code==200
             text=response.text
@@ -35,7 +36,7 @@ def test_sitemap_and_all_public_metadata():
 
 def test_new_articles_are_linked_localized_and_structured():
     with TestClient(web.app) as c:
-        for lang in ('ru', 'en'):
+        for lang in i18n.LANGUAGES:
             listing = c.get(f'/{lang}/articles').text
             home = c.get(f'/{lang}').text
             for slug in NEW_SLUGS:

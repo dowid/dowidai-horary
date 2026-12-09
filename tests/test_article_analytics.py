@@ -4,6 +4,8 @@ from fastapi.testclient import TestClient
 import app as web
 import admin
 import article_analytics as analytics
+import i18n
+from editorial import ARTICLE_SLUGS
 
 
 @pytest.fixture(autouse=True)
@@ -45,8 +47,8 @@ def test_report_does_not_confuse_users_with_views_or_event_counts():
     result = analytics.summarize(sample(), 7)
     row = next(r for r in result['items'] if r['path'] == '/en/articles/how-to-read-horary-chart')
     assert (row['visitors'], row['questions'], row['answers']) == (4, 3, 2)
-    assert len(result['items']) == 18
-    assert all(r['path'].startswith(('/en/articles/', '/ru/articles/')) for r in result['items'])
+    assert len(result['items']) == len(ARTICLE_SLUGS)*len(i18n.LANGUAGES)
+    assert all(r['path'].split('/')[1] in i18n.LANGUAGES for r in result['items'])
     assert result['tracking_started'] == '2026-12-08'
     assert 'total_visitors' not in result  # Never sum users across articles.
 
@@ -57,7 +59,7 @@ def test_request_excludes_tests_and_unregistered_article_paths():
     assert filters[0]['filter']['stringFilter']['value'] == 'live'
     assert set(filters[1]['filter']['inListFilter']['values']) == {'article_viewed', 'reading_submitted', 'reading_completed'}
     assert body['dateRanges'] == [{'startDate': '28daysAgo', 'endDate': 'yesterday'}]
-    assert len(filters[2]['filter']['inListFilter']['values']) == 18
+    assert len(filters[2]['filter']['inListFilter']['values']) == len(ARTICLE_SLUGS)*len(i18n.LANGUAGES)
 
 
 def test_missing_access_is_not_zero_and_preview_cannot_read_production(monkeypatch):
@@ -74,7 +76,7 @@ def test_cache_errors_and_data_quality(monkeypatch):
     monkeypatch.setattr(analytics, 'fetch_report', lambda days: calls.append(days) or sample())
     first = analytics.report(28)
     first['items'].clear()
-    assert len(analytics.report(28)['items']) == 18
+    assert len(analytics.report(28)['items']) == len(ARTICLE_SLUGS)*len(i18n.LANGUAGES)
     assert calls == [28]
     raw = sample()
     raw['metadata'].update(subjectToThresholding=True, dataLossFromOtherRow=True, samplingMetadatas=[{}])

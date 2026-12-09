@@ -57,7 +57,7 @@ async def localized_error(request, exc):
 @app.exception_handler(RequestValidationError)
 async def validation_error(request, exc):
     # Never echo submitted passwords or question text through validation errors.
-    message = 'Please check the form fields.' if i18n.language(request) == 'en' else 'Проверьте заполнение формы.'
+    message = i18n.translate('Проверьте заполнение формы.', i18n.language(request))
     return JSONResponse({'detail': message}, status_code=422)
 
 @app.middleware('http')
@@ -341,6 +341,10 @@ def demo(request:Request):
     if lang == 'en':
         question = 'How can I reflect on the prospect of a new job?'
         data['answer'] = {'summary':'This is an example of the format, not a personal prediction. The chart shows planetary positions at a fixed moment.', 'factors':[{'text':'For a question about your own work, we consider the rulers of the first and tenth houses. Their positions are starting points for symbolic reflection, not a verdict on an interview outcome.', 'fact_id':data['significators']['subject'], 'rule_id':'H005'}], 'reflection':'What facts about the job would help you decide independently of the chart?'}
+    if lang in ('de','fr','es'):
+        example = json.loads((ROOT/'locales'/f'demo-{lang}.json').read_text(encoding='utf-8'))
+        question = example['question']
+        data['answer'] = {'summary':example['summary'], 'factors':[{'text':example['factor'],'fact_id':data['significators']['subject'],'rule_id':'H005'}], 'reflection':example['reflection']}
     data['language'] = lang
     return public_report({'id':'demo','question':question,'city':'New York City','data':data},lang)
 

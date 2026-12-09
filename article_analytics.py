@@ -25,6 +25,7 @@ class ReportUnavailable(Exception):
 
 
 def catalog():
+    import i18n
     root = Path(__file__).parent
     titles = {}
     for name in ('search_articles.json', 'december_articles.json'):
@@ -40,8 +41,17 @@ def catalog():
     for slug, names in legacy.items():
         for lang, title in zip(('ru', 'en'), names):
             titles[f'/{lang}/articles/{slug}'] = title
+    for lang in i18n.LANGUAGES:
+        if lang in ('ru','en'):
+            continue
+        for slug in ARTICLE_SLUGS:
+            import re
+            from html import unescape
+            source = (root/'static/en/articles'/f'{slug}.html').read_text(encoding='utf-8')
+            title = unescape(re.search(r'<title>(.*?)</title>', source, re.S)[1])
+            titles[f'/{lang}/articles/{slug}'] = i18n.translate(title,lang)
     return [{'path': f'/{lang}/articles/{slug}', 'title': titles.get(f'/{lang}/articles/{slug}', slug), 'language': lang}
-            for slug in ARTICLE_SLUGS for lang in ('ru', 'en')]
+            for slug in ARTICLE_SLUGS for lang in i18n.LANGUAGES]
 
 
 def request_body(days):

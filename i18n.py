@@ -9,7 +9,13 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).parent
-LANGUAGES = {'ru': {'name': 'Русский', 'locale': 'ru-RU', 'prompt_language':'русском'}, 'en': {'name': 'English', 'locale': 'en-US', 'prompt_language':'английском'}}
+LANGUAGES = {
+    'ru': {'name': 'Русский', 'locale': 'ru-RU', 'prompt_language':'русском'},
+    'en': {'name': 'English', 'locale': 'en-US', 'prompt_language':'английском'},
+    'de': {'name': 'Deutsch', 'locale': 'de-DE', 'prompt_language':'немецком'},
+    'fr': {'name': 'Français', 'locale': 'fr-FR', 'prompt_language':'французском'},
+    'es': {'name': 'Español', 'locale': 'es-ES', 'prompt_language':'испанском'},
+}
 
 
 def language(request):
@@ -44,7 +50,7 @@ class Page(HTMLParser):
             if value is None:
                 out.append(key)
                 continue
-            if key in ('aria-label', 'placeholder', 'title', 'content'):
+            if key in ('aria-label', 'placeholder', 'title', 'alt') or (key == 'content' and dict(attrs).get('name') == 'description'):
                 value = translate(value, self.lang)
             if tag == 'html' and key == 'lang':
                 value = self.lang
@@ -70,24 +76,30 @@ def page(filename, lang, path=''):
     localized = ROOT / 'static' / lang / filename
     if lang != 'ru' and localized.exists():
         source = localized
+    elif lang in ('de','fr','es') and (ROOT / 'static/en' / filename).exists():
+        source = ROOT / 'static/en' / filename
     parser = Page(lang)
     parser.feed(source.read_text(encoding='utf-8'))
     html = ''.join(parser.parts)
     options = ''.join(f'<option value="{code}"'+(' selected' if code == lang else '')+f'>{info["name"]}</option>' for code, info in LANGUAGES.items())
     switch = '<label class="language-picker"><span class="sr-only">Language / Язык</span><select id="languageSelect" aria-label="Language / Язык">'+options+'</select></label>'
     html = html.replace('</nav>', switch+'</nav>', 1)
+    # Crawlable links also let visitors change language without JavaScript.
+    language_links = ' · '.join(f'<a href="/{code}{path}" lang="{code}" hreflang="{code}">{info["name"]}</a>' for code, info in LANGUAGES.items())
+    html = html.replace('</footer>', '<div class="language-links">'+language_links+'</div></footer>', 1)
     scripts = f'<script src="/i18n/{lang}.js?v=1" defer></script><script src="/static/i18n.js?v=1" defer></script>'
     environment = escape(os.getenv('VERCEL_ENV', 'development'), quote=True)
     version = escape(os.getenv('VERCEL_GIT_COMMIT_SHA', 'local')[:12], quote=True)
     articles = escape(json.dumps(seo.ARTICLE_SLUGS), quote=True)
-    scripts += f'<script src="/static/analytics.js?v=article-funnel-4" data-environment="{environment}" data-version="{version}" data-articles="{articles}" defer></script>'
+    languages = escape(json.dumps(list(LANGUAGES)), quote=True)
+    scripts += f'<script src="/static/analytics.js?v=languages-5" data-environment="{environment}" data-version="{version}" data-articles="{articles}" data-languages="{languages}" defer></script>'
     # i18n must execute before app and voice scripts.
     html = html.replace('<head>', '<head>'+scripts, 1)
     base = seo.BASE
     links = ''.join(f'<link rel="alternate" hreflang="{code}" href="{base}/{code}{path}">' for code in LANGUAGES)
     links += f'<link rel="alternate" hreflang="x-default" href="{base}/en{path}">'
     html = html.replace('</head>', f'<link rel="canonical" href="{base}/{lang}{path}">'+links+'</head>')
-    return seo.enhance(html, lang, path)
+    return seo.enhance(html, lang, path, LANGUAGES)
 
 
 @lru_cache(maxsize=16)
