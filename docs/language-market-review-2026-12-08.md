@@ -43,3 +43,23 @@ Pew Research Center в публикации от 21 мая 2025 сообщает
 - [ICAS, Prashna в программе Jyotisha](https://noida.icaschapter.org/course/Jyotisha/Jyotisha%20Visharada)
 
 Утверждения учебных организаций об эффективности астрологии не принимаются здесь за научные доказательства. Эти источники используются только как признаки существующей языковой среды.
+
+
+## Расширение после выпуска DE/FR/ES
+
+По запросу владельца проверены дополнительные языки. Рекомендация следующего выпуска: pt-BR, tr, it, pl, uk. Затем нишевые эксперименты nl, cs, ja. Это приоритет по наличию профильного контента и сложности локализации, а не рейтинг популярности. Переводы DE/FR/ES обошлись примерно в $0.0845 по учёту токенов; это не полная стоимость поддержки языков.
+
+| Язык | Наблюдаемый сигнал | Решение |
+|---|---|---|
+| Португальский | [Estelário](https://www.estelario.com.br/cursos/astrologia-horaria), отдельный курс astrologia horária | Следующий выпуск, начать с pt-BR |
+| Турецкий | [Tuğba Karadayı](https://tugbakaradayi.com/horaryegitimi/), курс Horary / Soru Astrolojisi | Следующий выпуск |
+| Итальянский | [Live Astrology](https://www.liveastrology.it/corso-di-astrologia-oraria/), отдельный курс astrologia oraria; [Almugea](https://www.almugea.it/Corsi/Corso%20di%20Astrologia%20Oraria.html) | Следующий выпуск |
+| Польский | [Курс astrologia horarna](https://sklep-jakowniebie.pl/kursy/astrologia-horarna-podstawy/), профильные материалы Stowarzyszenie Astrologów | Следующий выпуск |
+| Украинский | [Astrohouse](https://astrohouse.in.ua/home/horar), украинская страница курса хорарной астрологии | Следующий выпуск; не подменять украинский русским |
+| Нидерландский | [Astrologiecollege](https://www.astrologiecollege.nl/web/wp-content/uploads/2024/09/Module-301-Opzet-en-werkwijze-Moderne-Uurhoekastrologie-2025.pdf), учебный материал Moderne uurhoekastrologie | Нишевой эксперимент |
+| Чешский | [Vít Kuntoš](https://astrolog-terapeut.cz/kurzy-a-vyuka/), отдельный курс horární astrologie | Нишевой эксперимент |
+| Японский | [Школа Sora](https://uranai-kyoushitsu.com/horary/), отдельный курс ホラリー占星術; [Horary Japan](https://horary-japan.com/) | Нишевой эксперимент с проверкой типографики и терминов носителем |
+
+Китайский, корейский, арабский и другие языки пока не имеют достаточной проверки в этой выборке. Это не утверждение об отсутствии аудитории. Для арабского потребуется интерфейс справа налево. Для индийских языков необходима проверка ожиданий пользователей от Prashna: текущий западный алгоритм нельзя выдавать за ведический.
+
+Каждому выпуску нужны переведённые страницы, формы, карта и сообщения; собственные canonical, взаимные hreflang, sitemap; site_language и article_path в GA4. Спустя 4–8 недель сравнивать индексирование, показы, клики, реальные вопросы и ответы. Больше переводов само по себе не гарантирует продвижения.
