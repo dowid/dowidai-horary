@@ -1,5 +1,6 @@
 (() => {
   const $ = id => document.getElementById(id);
+  const scope = () => $('reportScope').value;
   const count = n => Number(n).toLocaleString('ru-RU');
   const node = (tag, text) => {const el=document.createElement(tag);el.textContent=text;return el;};
   const messages = {'Report not found.':'Разбор удалён или не найден.','Incorrect password.':'Неверный пароль.','Too many sign-in attempts. Wait 15 minutes.':'Слишком много попыток. Подождите 15 минут.','Admin access is not configured.':'Доступ администратора ещё не настроен.','Sign in to view statistics.':'Войдите, чтобы посмотреть статистику.'};
@@ -19,11 +20,11 @@
   function render(data){
     const t=data.totals;
     const costs=data.costs,money=value=>value==null?'Нет данных':new Intl.NumberFormat('ru-RU',{style:'currency',currency:'USD',minimumFractionDigits:4,maximumFractionDigits:6}).format(value);
-    const costValues=[['Все сохранённые разборы',costs.included_reports?costs.estimated_total_usd:null],['Текущий месяц · UTC',costs.included_reports?costs.estimated_month_usd:null],['В среднем на разбор',costs.estimated_average_usd]];
+    const costValues=[['Выбранные разборы',costs.included_reports?costs.estimated_total_usd:null],['Текущий месяц · UTC',costs.included_reports?costs.estimated_month_usd:null],['В среднем на разбор',costs.estimated_average_usd]];
     $('costMetrics').replaceChildren(...costValues.map(([label,value])=>{const card=node('article','');card.className='admin-metric';card.append(node('span',label),node('strong',money(value)));return card;}));
     $('costCoverage').textContent=`Учтено разборов: ${costs.included_reports}. Без данных о токенах или известного тарифа: ${costs.excluded_reports}. Тарифы проверены ${costs.rates_checked}.`;
     $('costModels').replaceChildren(...costs.models.map(row=>{const p=node('p','');p.className='admin-breakdown';p.append(node('span',row.model),node('strong',money(row.estimated_usd)));return p;}));
-    const values=[['За 24 часа',t.last_24h],['За 7 дней',t.last_7d],['Всего сохранено',t.reports],['Браузерных архивов',t.browser_archives],['Публичных ссылок',t.shared],['Полезно / не полезно',count(t.helpful)+' / '+count(t.not_helpful)],['Входных токенов',t.input_tokens],['Выходных токенов',t.output_tokens]];
+    const values=[['За 24 часа',t.last_24h],['За последние 7 × 24 ч',t.last_7d],['Всего сохранено',t.reports],['Архивов браузеров',t.browser_archives],['Публичных ссылок',t.shared],['Полезно / не полезно',count(t.helpful)+' / '+count(t.not_helpful)],['Входных токенов',t.input_tokens],['Выходных токенов',t.output_tokens]];
     $('metrics').replaceChildren(...values.map(([label,value])=>{const card=node('article','');card.className='admin-metric';card.append(node('span',label),node('strong',typeof value==='string'?value:count(value)));return card;}));
     $('updated').textContent='Обновлено: '+new Date(data.generated_at*1000).toLocaleString('ru-RU');
     breakdown('languages',data.languages,{ru:'Русский',en:'English'});breakdown('topics',data.topics,{career:'Работа',relationships:'Отношения',home:'Дом и переезд',study:'Учёба',travel:'Путешествия',friendship:'Друзья'});breakdown('models',data.models);
@@ -39,7 +40,7 @@
     $('questionsPrev').disabled=true;$('questionsNext').disabled=true;
     $('questionsStatus').textContent='Загружаем вопросы…';
     try{
-      const data=await api('questions?page='+page);questionsPage=data.page;
+      const data=await api('questions?page='+page+'&scope='+scope());questionsPage=data.page;
       $('questionsList').replaceChildren();
       for(const row of data.items){
         const card=node('article','');card.className='admin-question';
@@ -58,7 +59,10 @@
             if(answer.reflection)body.append(node('p',answer.reflection));
           }catch(e){body.textContent=e.message;loaded=false;if(e.status===401)authenticated(false);}
         });
-        card.append(title,meta,details);$('questionsList').append(card);
+        const badge=node('span',row.is_test?'Тестовый':'Без отметки теста');badge.className='admin-badge'+(row.is_test?' is-test':'');
+        const toggle=node('button',row.is_test?'Снять отметку теста':'Отметить как тест');toggle.type='button';toggle.className='test-toggle';
+        toggle.onclick=async()=>{toggle.disabled=true;try{await api('questions/'+encodeURIComponent(row.id)+'/test',{is_test:!row.is_test});await load();}catch(e){fail(e);toggle.disabled=false;}};
+        card.append(badge,title,meta,details,toggle);$('questionsList').append(card);
       }
       $('questionsStatus').textContent=data.items.length?'':'Пока нет сохранённых вопросов.';
       $('questionsPage').textContent='Страница '+page;
@@ -68,12 +72,13 @@
   $('questionsPrev').onclick=()=>loadQuestions(questionsPage-1);
   $('questionsNext').onclick=()=>loadQuestions(questionsPage+1);
   async function load(){
-    $('adminError').hidden=true;$('refresh').disabled=true;$('adminStatus').textContent='Загружаем статистику…';
-    try{const data=await api('stats');render(data);authenticated(true);await loadQuestions();}
+    $('adminError').hidden=true;$('refresh').disabled=true;$('reportScope').disabled=true;$('adminStatus').textContent='Загружаем статистику…';
+    try{const data=await api('stats?scope='+scope());render(data);authenticated(true);await loadQuestions();}
     catch(e){if(e.status===401)authenticated(false);else{authenticated(false);fail(e);}}
-    finally{$('refresh').disabled=false;$('adminStatus').textContent='';}
+    finally{$('refresh').disabled=false;$('reportScope').disabled=false;$('adminStatus').textContent='';}
   }
-  $('adminLogin').onsubmit=async e=>{e.preventDefault();$('loginButton').disabled=true;$('adminError').hidden=true;try{await api('login',{password:$('password').value});$('password').value='';await load();}catch(e){fail(e);}finally{$('loginButton').disabled=false;}};
+  $('adminLogin').onsubmit=async e=>{e.preventDefault();$('loginButton').disabled=true;$('adminError').hidden=true;try{await api('login',{username:$('username').value,password:$('password').value});$('password').value='';await load();}catch(e){fail(e);}finally{$('loginButton').disabled=false;}};
   $('logout').onclick=async()=>{try{await api('logout',{});authenticated(false);$('metrics').replaceChildren();$('questionsList').replaceChildren();}catch(e){fail(e);}};
+  $('reportScope').onchange=load;
   $('refresh').onclick=load;load();
 })();

@@ -37,8 +37,8 @@ def summarize(rows):
             'rates_checked': '2026-10-23', 'currency': 'USD', 'basis': 'saved_reports_only'}
 
 
-def saved_report_costs(db):
-    rows = db.execute("""WITH usage AS (
+def saved_report_costs(db, condition='TRUE'):
+    rows = db.execute(f"""WITH usage AS (
         SELECT data->>'model' AS model,
             (created AT TIME ZONE 'UTC') >= date_trunc('month', now() AT TIME ZONE 'UTC') AS this_month,
             coalesce(jsonb_typeof(data->'usage'->'prompt_tokens')='number'
@@ -46,7 +46,7 @@ def saved_report_costs(db):
             greatest(coalesce((data->'usage'->>'prompt_tokens')::bigint,0),0) AS input_tokens,
             greatest(coalesce((data->'usage'->'prompt_tokens_details'->>'cached_tokens')::bigint,0),0) AS cached_tokens,
             greatest(coalesce((data->'usage'->>'completion_tokens')::bigint,0),0) AS output_tokens
-        FROM reports)
+        FROM reports WHERE {condition})
         SELECT model, this_month, has_usage, count(*) AS count,
             sum(input_tokens) AS input_tokens, sum(least(cached_tokens,input_tokens)) AS cached_tokens,
             sum(output_tokens) AS output_tokens FROM usage GROUP BY model,this_month,has_usage""").fetchall()

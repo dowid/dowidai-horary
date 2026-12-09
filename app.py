@@ -293,6 +293,7 @@ def get_report(rid,own):
 
 def public_report(row, lang='ru'):
     data = dict(row['data'], events=timeline(row['data']['time']))
+    data.pop('admin_test', None)
     data = i18n.localize_chart(data,lang)
     base = i18n.localize_svg(wheel(data,row['city']),lang)
     appendix,height,scale = event_sheet(data)

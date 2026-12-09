@@ -85,6 +85,15 @@ def test_admin_aggregates_and_persistent_login_throttle(db_schema,monkeypatch):
         detail=c.get('/api/admin/questions/english')
         assert detail.status_code==200 and detail.json()['city']=='private-city-marker'
         assert detail.headers['cache-control']=='no-store'
+        assert c.post('/api/admin/questions/english/test',json={'is_test':True}).status_code==200
+        for scope,expected_id in [('test','english'),('live','legacy')]:
+            filtered=c.get('/api/admin/stats?scope='+scope).json()
+            assert filtered['totals']['reports']==1
+            assert sum(d['reports'] for d in filtered['daily'])==1
+            assert filtered['costs']['excluded_reports']==1
+            assert [r['id'] for r in c.get('/api/admin/questions?scope='+scope).json()['items']]==[expected_id]
+        assert c.post('/api/admin/questions/english/test',json={'is_test':False}).status_code==200
+        assert c.get('/api/admin/stats?scope=live').json()['totals']['reports']==2
         for _ in range(4):assert c.post('/api/admin/login',json={'password':'bad'}).status_code==401
         assert c.post('/api/admin/login',json={'password':'admin-test'}).status_code==429
 

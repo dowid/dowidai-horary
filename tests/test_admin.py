@@ -32,6 +32,7 @@ def test_login_cookie_forgery_expiry_rotation_logout(credentials,monkeypatch):
     monkeypatch.setenv('VERCEL','1')
     with TestClient(web.app,base_url='https://testserver') as c:
         assert c.post('/api/admin/login',json={'password':'wrong'}).status_code==401
+        assert c.post('/api/admin/login',json={'username':'other','password':'correct-password'}).status_code==401
         r=c.post('/api/admin/login',json={'password':'correct-password'})
         assert r.status_code==200
         cookie=r.headers['set-cookie']
@@ -81,3 +82,23 @@ def test_private_questions_pagination_and_missing_report(credentials, monkeypatc
         assert c.get('/api/admin/questions?page=0').status_code==422
         assert c.get('/api/admin/questions/missing').status_code==404
         assert calls[-1][1]==('missing',)
+
+
+def test_test_label_requires_auth_and_is_reversible(credentials, monkeypatch):
+    calls=[]
+    class DB:
+        def __enter__(self): return self
+        def __exit__(self,*args): pass
+        def execute(self,sql,params): calls.append((sql,params)); return self
+        def fetchone(self): return {'id':'sample'}
+    monkeypatch.setattr(admin.storage,'connect',DB)
+    with TestClient(web.app) as c:
+        assert c.post('/api/admin/questions/sample/test',json={'is_test':True}).status_code==401
+        assert not calls
+        c.cookies.set('horary_admin',admin.session_token())
+        for value in (True, False):
+            response=c.post('/api/admin/questions/sample/test',json={'is_test':value})
+            assert response.status_code==200 and response.json()['is_test'] is value
+            assert calls[-1][1]==(value,'sample')
+        assert c.post('/api/admin/questions/sample/test',json={'is_test':True},headers={'Origin':'https://attacker.example'}).status_code==403
+        assert c.get('/api/admin/stats?scope=invalid').status_code==422

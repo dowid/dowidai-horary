@@ -5,6 +5,7 @@ import os
 import secrets
 import time
 from pathlib import Path
+from typing import Literal
 
 from fastapi import APIRouter, HTTPException, Request, Response, Query
 from fastapi.responses import FileResponse
@@ -58,6 +59,7 @@ def login_allowed(request):
 
 
 class Login(BaseModel):
+    username: str = Field(default='admin', min_length=1, max_length=64)
     password: str = Field(min_length=1, max_length=256)
 
 
@@ -70,7 +72,7 @@ def admin_page():
 def login(body: Login, request: Request, response: Response):
     login_allowed(request)
     supplied = hashlib.sha256(body.password.encode()).hexdigest()
-    if not hmac.compare_digest(supplied, os.environ['HORARY_ADMIN_PASSWORD_HASH']):
+    if not hmac.compare_digest(supplied, os.environ['HORARY_ADMIN_PASSWORD_HASH']) or body.username != 'admin':
         raise HTTPException(401, 'Incorrect password.')
     response.set_cookie(COOKIE, session_token(), httponly=True, secure=bool(os.getenv('VERCEL')), samesite='strict', max_age=TTL, path='/')
     return {'ok': True}
@@ -83,11 +85,12 @@ def logout(response: Response):
 
 
 @router.get('/api/admin/stats')
-def stats(request: Request):
+def stats(request: Request, scope: Literal['all', 'live', 'test'] = 'all'):
     require_admin(request)
+    condition = report_filter(scope)
     with storage.connect() as db:
-        costs = saved_report_costs(db)
-        totals = db.execute("""SELECT count(*) AS reports, count(DISTINCT owner) AS browser_archives,
+        costs = saved_report_costs(db, condition)
+        totals = db.execute(f"""SELECT count(*) AS reports, count(DISTINCT owner) AS browser_archives,
             count(*) FILTER (WHERE created >= now() - interval '24 hours') AS last_24h,
             count(*) FILTER (WHERE created >= now() - interval '7 days') AS last_7d,
             count(*) FILTER (WHERE share IS NOT NULL) AS shared,
@@ -95,29 +98,30 @@ def stats(request: Request):
             count(*) FILTER (WHERE feedback=0) AS not_helpful,
             coalesce(sum((data->'usage'->>'prompt_tokens')::bigint),0) AS input_tokens,
             coalesce(sum((data->'usage'->>'completion_tokens')::bigint),0) AS output_tokens
-            FROM reports""").fetchone()
-        daily = db.execute("""SELECT to_char(d.day,'YYYY-MM-DD') AS day, count(r.id) AS reports
+            FROM reports WHERE {condition}""").fetchone()
+        daily = db.execute(f"""SELECT to_char(d.day,'YYYY-MM-DD') AS day, count(r.id) AS reports
             FROM generate_series((now() AT TIME ZONE 'UTC')::date - 29,
                 (now() AT TIME ZONE 'UTC')::date, interval '1 day') d(day)
-            LEFT JOIN reports r ON (r.created AT TIME ZONE 'UTC')::date = d.day::date
+            LEFT JOIN (SELECT * FROM reports WHERE {condition}) r ON (r.created AT TIME ZONE 'UTC')::date = d.day::date
             GROUP BY d.day ORDER BY d.day""").fetchall()
-        languages = db.execute("SELECT coalesce(data->>'language','ru') AS label, count(*) AS count FROM reports GROUP BY 1 ORDER BY 2 DESC").fetchall()
-        topics = db.execute('SELECT topic AS label,count(*) AS count FROM reports GROUP BY 1 ORDER BY 2 DESC').fetchall()
-        models = db.execute("SELECT coalesce(data->>'model','unknown') AS label,count(*) AS count FROM reports GROUP BY 1 ORDER BY 2 DESC").fetchall()
+        languages = db.execute(f"SELECT coalesce(data->>'language','ru') AS label, count(*) AS count FROM reports WHERE {condition} GROUP BY 1 ORDER BY 2 DESC").fetchall()
+        topics = db.execute(f'SELECT topic AS label,count(*) AS count FROM reports WHERE {condition} GROUP BY 1 ORDER BY 2 DESC').fetchall()
+        models = db.execute(f"SELECT coalesce(data->>'model','unknown') AS label,count(*) AS count FROM reports WHERE {condition} GROUP BY 1 ORDER BY 2 DESC").fetchall()
         quota = db.execute("SELECT to_char(now() AT TIME ZONE 'UTC','YYYY-MM') AS month, coalesce((SELECT reservations FROM quota WHERE month=to_char(now() AT TIME ZONE 'UTC','YYYY-MM')),0) AS reservations").fetchone()
-    return {'costs': costs, 'totals': totals, 'daily': daily, 'languages': languages, 'topics': topics,
+    return {'scope': scope, 'costs': costs, 'totals': totals, 'daily': daily, 'languages': languages, 'topics': topics,
             'models': models, 'quota': {**quota, 'limit': 380, 'reserve_per_call': 0.05},
             'generated_at': int(time.time())}
 
 
 @router.get('/api/admin/questions')
-def questions(request: Request, page: int = Query(1, ge=1, le=100000)):
+def questions(request: Request, page: int = Query(1, ge=1, le=100000), scope: Literal['all', 'live', 'test'] = 'all'):
     require_admin(request)
     with storage.connect() as db:
-        rows = db.execute("""SELECT id, created, question, city, topic,
+        rows = db.execute(f"""SELECT id, created, question, city, topic,
+            {TEST_EXPRESSION} AS is_test,
             coalesce(data->>'language','ru') AS language,
             coalesce(data->>'model','unknown') AS model
-            FROM reports ORDER BY created DESC, id DESC LIMIT 21 OFFSET %s""",
+            FROM reports WHERE {report_filter(scope)} ORDER BY created DESC, id DESC LIMIT 21 OFFSET %s""",
             ((page - 1) * 20,)).fetchall()
     return {'items': rows[:20], 'page': page, 'has_more': len(rows) > 20}
 
@@ -131,3 +135,25 @@ def question_detail(report_id: str, request: Request):
     if row is None:
         raise HTTPException(404, 'Report not found.')
     return row
+
+
+# Owner-only, reversible label. Never infer test status from text or location.
+TEST_EXPRESSION = "coalesce(data->'admin_test' = 'true'::jsonb, false)"
+
+
+def report_filter(scope):
+    return {'all': 'TRUE', 'live': f'NOT ({TEST_EXPRESSION})', 'test': TEST_EXPRESSION}[scope]
+
+
+class TestLabel(BaseModel):
+    is_test: bool
+
+
+@router.post('/api/admin/questions/{report_id}/test')
+def label_test(report_id: str, body: TestLabel, request: Request):
+    require_admin(request)
+    with storage.connect() as db:
+        row = db.execute("UPDATE reports SET data=jsonb_set(data, '{admin_test}', to_jsonb(%s::boolean), true) WHERE id=%s RETURNING id", (body.is_test, report_id)).fetchone()
+    if row is None:
+        raise HTTPException(404, 'Report not found.')
+    return {'ok': True, 'is_test': body.is_test}
