@@ -15,7 +15,7 @@ load_dotenv(Path(__file__).parent / '.env.local')
 import geonamescache
 import httpx
 from fastapi import FastAPI, Request, Response, HTTPException
-from fastapi.responses import FileResponse, JSONResponse, HTMLResponse
+from fastapi.responses import FileResponse, JSONResponse, HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from psycopg.types.json import Jsonb
@@ -89,7 +89,10 @@ def owner(request):
 
 @app.get('/')
 def home(request:Request):
-    return localized_home(request, 'ru')
+    # A Location without a fragment preserves old /#share=... links in browsers.
+    # Keep campaign parameters; the localized page establishes the archive cookie.
+    query = request.url.query
+    return RedirectResponse('/ru' + ('?' + query if query else ''), status_code=308)
 
 def localized_home(request, lang):
     response=HTMLResponse(i18n.page('index.html',lang), headers={'Cache-Control':'no-store'})

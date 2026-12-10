@@ -2,7 +2,7 @@
 import json
 import re
 from html import escape, unescape
-from editorial import ARTICLE_SLUGS, NEW_SLUGS, ARTICLE_DATES
+from editorial import ARTICLE_SLUGS, NEW_SLUGS, ARTICLE_DATES, ARTICLE_UPDATES
 
 BASE = 'https://www.askhorary.app'
 PATHS = ('', '/about', '/technical', '/articles') + tuple('/articles/'+s for s in ARTICLE_SLUGS)
@@ -37,8 +37,12 @@ def enhance(html, lang, path, languages=('ru','en')):
     tags += '<meta name="twitter:card" content="summary_large_image">'
     structured = {'@context':'https://schema.org','@type':'WebSite','name':'Ask Horary','url':BASE,'inLanguage':list(languages)}
     tags += '<script type="application/ld+json">'+json.dumps(structured,ensure_ascii=False).replace('<','\u003c')+'</script>'
-    if path.removeprefix('/articles/') in NEW_SLUGS:
-        article = {'@context':'https://schema.org', '@type':'Article', 'headline':title.removesuffix(' | Ask Horary'), 'description':description, 'inLanguage':lang, 'datePublished':ARTICLE_DATES[path.removeprefix('/articles/')], 'mainEntityOfPage':url, 'author':{'@type':'Organization','name':'Ask Horary','url':BASE+'/'+lang+'/about'}, 'publisher':{'@type':'Organization','name':'Ask Horary','url':BASE}}
+    slug = path.removeprefix('/articles/')
+    if slug in NEW_SLUGS or (lang, slug) in ARTICLE_UPDATES:
+        article = {'@context':'https://schema.org', '@type':'Article', 'headline':title.removesuffix(' | Ask Horary'), 'description':description, 'inLanguage':lang, 'datePublished':ARTICLE_DATES.get(slug, '2026-10-23'), 'mainEntityOfPage':url, 'author':{'@type':'Organization','name':'Ask Horary','url':BASE+'/'+lang+'/about'}, 'publisher':{'@type':'Organization','name':'Ask Horary','url':BASE}}
+        if (lang, slug) in ARTICLE_UPDATES:
+            article['dateModified'] = ARTICLE_UPDATES[(lang, slug)]
+            article['image'] = BASE+'/static/articles/demo-career-chart.svg'
         tags += '<script type="application/ld+json">'+json.dumps(article,ensure_ascii=True)+'</script>'
     html = html.replace('</head>',tags+'</head>')
     def brand(match):
@@ -53,6 +57,7 @@ def sitemap(languages):
         for path in PATHS:
             links=''.join(f'<xhtml:link rel="alternate" hreflang="{code}" href="{BASE}/{code}{path}"/>' for code in languages)
             links+=f'<xhtml:link rel="alternate" hreflang="x-default" href="{BASE}/en{path}"/>'
-            modified = f'<lastmod>{ARTICLE_DATES[path.removeprefix("/articles/")]}</lastmod>' if path.removeprefix('/articles/') in NEW_SLUGS else ''
+            date = ARTICLE_UPDATES.get((lang,path.removeprefix('/articles/')), ARTICLE_DATES.get(path.removeprefix('/articles/')))
+            modified = f'<lastmod>{date}</lastmod>' if date else ''
             rows.append(f'<url><loc>{BASE}/{lang}{path}</loc>{modified}{links}</url>')
     return '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'+''.join(rows)+'</urlset>'

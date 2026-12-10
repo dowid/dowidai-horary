@@ -8,6 +8,39 @@ import i18n
 from editorial import NEW_SLUGS, ARTICLE_DATES
 
 
+def test_root_redirect_preserves_campaign_and_existing_archive():
+    with TestClient(web.app) as c:
+        c.cookies.set('horary_owner', 'a'*64)
+        r = c.get('/?utm_source=example&utm_campaign=a%20b', follow_redirects=False)
+        assert r.status_code == 308
+        assert r.headers['location'] == '/ru?utm_source=example&utm_campaign=a%20b'
+        assert '#' not in r.headers['location']  # browsers inherit the original share fragment
+        r = c.get(r.headers['location'])
+        assert r.status_code == 200
+        assert 'set-cookie' not in r.headers
+        assert c.cookies.get('horary_owner') == 'a'*64
+    with TestClient(web.app) as c:
+        assert c.get('/').cookies.get('horary_owner')
+
+
+def test_worked_examples_and_locale_specific_modification_dates():
+    with TestClient(web.app) as c:
+        for slug in ('methods', 'what-is-horary'):
+            html = c.get('/ru/articles/'+slug).text
+            assert html.count('id="worked-example"') == 1
+            assert 'href="/ru#questionForm"' in html
+            assert '/static/articles/demo-career-chart.svg' in html
+            schemas = [json.loads(s) for s in re.findall(r'<script type="application/ld\+json">(.*?)</script>',html)]
+            article = next(s for s in schemas if s['@type']=='Article')
+            assert article['dateModified'] == '2026-12-09'
+            assert article['datePublished'] == '2026-10-23'
+            assert 'id="worked-example"' not in c.get('/en/articles/'+slug).text
+        sitemap = ET.fromstring(c.get('/sitemap.xml').text)
+        rows = {r.find('{*}loc').text:r for r in sitemap}
+        assert rows[seo.BASE+'/ru/articles/methods'].find('{*}lastmod').text == '2026-12-09'
+        assert rows[seo.BASE+'/en/articles/methods'].find('{*}lastmod') is None
+
+
 def test_sitemap_and_all_public_metadata():
     with TestClient(web.app) as c:
         r=c.get('/sitemap.xml')

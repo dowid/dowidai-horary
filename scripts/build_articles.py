@@ -1,6 +1,7 @@
 """Build the small, source-linked editorial library (no model calls)."""
 from pathlib import Path
 from html import escape
+from enrich_articles import enrich
 
 ROOT=Path(__file__).resolve().parents[1]
 ARTICLES=[
@@ -69,3 +70,4 @@ for filename in ('about.html','technical.html'):
     p=ROOT/'static'/filename;s=p.read_text(encoding='utf-8')
     if 'Статьи о хораре</a>' in s: continue
     s=s.replace('<nav class="about-toc" aria-label="Об описании сервиса">','<nav class="about-toc" aria-label="Об описании сервиса"><a href="/articles">Статьи о хораре</a>');p.write_text(s,encoding='utf-8')
+enrich()
