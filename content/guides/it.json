@@ -1,0 +1,155 @@
+{
+  "home": "Carta di astrologia oraria gratuita con interpretazione IA",
+  "description": "Fai una domanda, scegli la tua città e ottieni una carta oraria con una spiegazione AI. Non serve data di nascita né registrazione. Gratis durante la beta, con limiti di utilizzo.",
+  "free": "Beta gratuita · Nessun account richiesto · Limiti di utilizzo applicati",
+  "topics": "Cosa vuoi esplorare?",
+  "guides": "Guide pratiche",
+  "ask": "Fai la tua domanda",
+  "example": "Esempio funzionante",
+  "chart": "New York, 23 ottobre 2026 alle 12:00 UTC. Una carta fissa per tutti gli esercizi. Tocca per ingrandire.",
+  "limit": "Posizioni planetarie verificabili. I significati astrologici sono simbolici e non hanno precisione predittiva garantita.",
+  "next": "Prova questo dopo",
+  "method": "Case, pianeti e aspetti nell’astrologia oraria",
+  "read": "Come leggere una carta oraria passo dopo passo",
+  "source": "Calcoli della carta",
+  "intro": "Ho fatto un secondo colloquio. Riceverò un’offerta per questo lavoro?",
+  "excerpt": "Marte rappresenta chi fa la domanda. Il Sole rappresenta il lavoro. Giove è nella casa della carriera, ma il segno al suo confine indica quale pianeta la governa. Cosa ha effettivamente promesso il datore di lavoro?",
+  "labels": [
+    "Domanda",
+    "Carta",
+    "Interpretazione",
+    "Provala",
+    "Domande per argomento"
+  ],
+  "pages": [
+    [
+      "Calcolatore gratuito di carte orarie",
+      "Inserisci la tua domanda e la città. Ask Horary usa l’ora di invio per calcolare una carta con posizioni planetarie, case e aspetti.",
+      "L’appartamento che ho visto diventerà la mia prossima casa?",
+      "Quale orario devo usare?",
+      "Il tempo parte quando invii. Scegli la città da cui fai la domanda. Non serve l’ora di nascita. Per confrontare due calcoli, verifica prima UTC, coordinate e sistema delle case.",
+      "In questa carta la prima casa inizia a 7°47′ Scorpione. Cerca lo stesso grado vicino all’ASC. Una città diversa può spostare questo confine anche se l’orologio segna la stessa ora UTC."
+    ],
+    [
+      "Interpretazione AI della carta oraria",
+      "Ricevi una spiegazione in linguaggio semplice insieme alla tua carta. Confronta ogni affermazione con la carta prima di decidere quanto sia utile.",
+      "Cosa dovrei considerare prima di accettare il nuovo ruolo?",
+      "Cosa fa esattamente l’AI?",
+      "Swiss Ephemeris calcola le posizioni. L’app seleziona i fattori della carta e l’AI li spiega. Un controllo utile è scegliere un pianeta e trovare il suo segno e casa nella tabella.",
+      "Giove è in Leone nella casa 10. Questa è un’osservazione della carta. Chiamarlo segno di opportunità è un’interpretazione. Prendi con cautela ogni affermazione che un datore chiamerà domani."
+    ],
+    [
+      "Carta oraria per relazioni",
+      "Chiedi di una relazione specifica. Vedi come la prima e la settima casa esplorano una conversazione o un possibile incontro.",
+      "Riusciremo a parlare di nuovo questo mese con il mio ex?",
+      "Cosa può dire una carta su un partner?",
+      "L’astrologia oraria tradizionale assegna pianeti diversi alle due persone. Usa questa distinzione per separare ciò che vuoi da ciò che l’altra persona ha effettivamente detto. Una carta non rivela pensieri privati.",
+      "Scorpione sorge e Toro è opposto. Marte e Venere rappresentano le due parti in questo esercizio. La domanda utile è se entrambi hanno accettato di parlare."
+    ],
+    [
+      "Carta oraria per la carriera",
+      "Esplora una candidatura, un colloquio o una promozione. Segui i fattori della carta associati a te e al ruolo.",
+      "Riceverò un’offerta dopo il colloquio finale?",
+      "Di quale lavoro stai chiedendo?",
+      "Nomina un ruolo specifico e la prossima decisione. Ottenere un colloquio, ricevere un’offerta e apprezzare il lavoro sono tre domande diverse.",
+      "Il Leone inizia la casa 10, quindi il Sole rappresenta il ruolo. Marte rappresenta il candidato. Prima di interpretare, verifica la data che il responsabile ha dato per una risposta."
+    ],
+    [
+      "Astrologia oraria per oggetti smarriti",
+      "Esplora un esempio tradizionale di oggetto perso e costruisci un piano pratico di ricerca. L'app offre una lettura generale e non può localizzare oggetti.",
+      "Ho lasciato le chiavi in appartamento dopo la passeggiata?",
+      "Da dove dovrei iniziare a cercare?",
+      "Annota l’ultimo posto dove avevi sicuramente l’oggetto. Segui le tre azioni successive, controllando superfici e tasche che hai usato. Parti da prove che puoi verificare.",
+      "In questo esempio didattico la casa 2 inizia in Sagittario. Il suo signore Giove appare in casa 10. Una borsa da lavoro è un possibile promemoria da controllare, mai una posizione individuata dall’app."
+    ],
+    [
+      "Domande sì o no in astrologia oraria",
+      "Trasforma un dubbio ampio in una domanda con esito chiaro e scadenza. Ricevi una lettura simbolica senza un sì o no garantito.",
+      "La mia iscrizione al corso sarà confermata entro venerdì?",
+      "Cosa conterebbe come un sì?",
+      "Definisci un evento osservabile. Un’email di conferma è diversa dal pagamento accettato. Decidi in anticipo cosa farai se non arriva nessun messaggio.",
+      "Per un corso universitario, esamina la casa 9. In questa carta Marte è in quella casa. Offre un motivo per riflettere sulle tue azioni. Solo l’università può confermare il tuo posto."
+    ]
+  ],
+  "articles": [
+    [
+      "Il mio ex tornerà? Un esempio di oraria per relazioni",
+      "Un messaggio dopo tre mesi di silenzio può sollevare due domande insieme. Parleremo di nuovo? Vogliamo entrambi ricostruire la relazione? Qui esaminiamo la prima.",
+      "Inizia con due persone",
+      "Trova l’ASC a sinistra della carta e segui la linea orizzontale fino al DSC. I punti opposti hanno lo stesso grado, 7°47′, in Scorpione e Toro. Nella tradizione questo assegna Marte a chi domanda e Venere all’ex partner.",
+      "Leggi le due righe separatamente",
+      "Marte è a 14°14′ Leone in casa 9. Venere è a 1°09′ Scorpione in casa 12. La R accanto a Venere indica moto retrogrado apparente. È facile interpretare il moto retrogrado come un ritorno della persona. Questo salto trasforma una descrizione di moto in un’affermazione sulle intenzioni.",
+      "Annota un segno di interesse reciproco osservabile, come una risposta che propone un incontro. Se qualcuno ha chiesto spazio, rispetta quel limite."
+    ],
+    [
+      "Otterrò il lavoro? Lettura di una carta da colloquio",
+      "Immagina un colloquio finale di venerdì. Il reclutatore si aspetta una decisione la settimana successiva. Apri la carta e vedi Giove nella decima casa. È abbastanza per aspettarsi un’offerta?",
+      "Trova il governatore del lavoro",
+      "Inizia dalla linea MC. Cade a 15°27′ Leone. Il Sole governa il Leone, quindi rappresenta il lavoro. Giove a 23°13′ Leone occupa quella casa. Occupare una casa e governarla sono ruoli diversi.",
+      "Un confine da verificare",
+      "Marte a 14°14′ Leone cade a 1°13′ prima dell’inizio della decima casa. La tabella lo mette in casa 9 per geometria. Alcuni leggono i pianeti vicini al confine come appartenenti alla casa successiva. È utile chiedere quale convenzione usa la lettura.",
+      "Separa la candidatura dall’offerta. Registra la data prevista per la risposta e pianifica un follow-up. Una carta non può confermare una decisione di assunzione. Tieni aperte altre candidature."
+    ],
+    [
+      "Chiavi perse e la seconda casa: un esercizio orario",
+      "Hai aperto la porta, portato la spesa in cucina e cambiato giacca. Al mattino le chiavi sono sparite. Ricostruisci il percorso prima di aprire la carta.",
+      "Segui l’oggetto",
+      "Un esercizio tradizionale assegna gli oggetti personali alla casa 2. Il suo confine qui è 3°27′ Sagittario. Trova Giove, governatore del Sagittario, a 23°13′ Leone in casa 10. È un esercizio manuale. Ask Horary offre solo una lettura generale per oggetti smarriti.",
+      "Metti alla prova un indizio invece di darlo per scontato",
+      "La casa 10 è spesso associata al lavoro. Potresti aver spostato le chiavi nella borsa da lavoro? Controlla ogni scomparto una volta. Una borsa vuota esclude quell’ipotesi. Non serve controllare più volte solo per un simbolo.",
+      "Fai una lista a tre colonne di luoghi, azioni e posti controllati. Cerca porta, borse della spesa, fodera della giacca e cesto della biancheria in ordine. Chiedi a chi ha aiutato a disfare cosa ricorda."
+    ],
+    [
+      "25 esempi di domande orarie da adattare",
+      "Una domanda utile descrive una decisione o evento. Sostituisci parole vaghe come presto con una scadenza che conta per te. Gli esempi sono fittizi. Scegline uno e cambia i dettagli.",
+      "Da un’idea a una domanda",
+      "Ad esempio, chiedere se un’offerta arriverà questa settimana ti dà un modo per verificare l’esito. Nella carta esempio, il Sole governa la casa della carriera. Cambiare argomento a un partner cambia il governatore in Venere, anche con lo stesso cielo.",
+      "Cinque gruppi da cinque",
+      "Scegli la formulazione più vicina. Se la bozza include due esiti uniti da e, tieni quello da affrontare prima.",
+      "Prima di inviare, rimuovi nomi completi e dettagli identificativi. Mantieni la domanda abbastanza specifica da riconoscere una risposta."
+    ],
+    [
+      "Come interpretare una carta oraria da solo gratuitamente",
+      "Leggi una carta due volte. La prima volta copri l’interpretazione e annota solo ciò che puoi verificare. La seconda confronta le note con la spiegazione.",
+      "Prima lettura: fai un breve resoconto",
+      "Controlla New York e 12:00 UTC nell’esempio. Trova la prima casa a 7°47′ Scorpione. Scrivi Marte, il suo governatore tradizionale. Trova Marte a 14°14′ Leone in casa 9. Ora puoi verificare una frase sulla persona che domanda senza interpretare tutta la ruota.",
+      "Seconda lettura: verifica un’affermazione",
+      "Supponi che una lettura dica che Marte governa la casa 10 perché è vicino a MC. Controlla il segno a MC. È Leone, quindi il Sole governa quella casa. La sola vicinanza non cambia il governo. Questo controllo semplice individua errori plausibili.",
+      "Disegna tre colonne intitolate osservazione, convenzione e interpretazione. Metti ogni frase in una colonna. Se un esito previsto non ha supporto indipendente, lascialo come domanda aperta."
+    ]
+  ],
+  "questions": [
+    "Riusciremo a concordare un momento per parlare questa settimana?",
+    "Ci incontreremo di persona prima delle vacanze?",
+    "Il mio partner accetterà di convivere quest’anno?",
+    "Riprenderemo i contatti prima del mio viaggio?",
+    "Risolveremo il nostro disaccordo sul trasloco?",
+    "Riuscirò al secondo colloquio?",
+    "Avrò notizie dal reclutatore questa settimana?",
+    "L’azienda rinnoverà il mio contratto a giugno?",
+    "La mia richiesta di trasferimento sarà accettata?",
+    "Sarò a capo del prossimo progetto?",
+    "Il proprietario accetterà la mia domanda?",
+    "Riceverò le chiavi entro lunedì?",
+    "Le riparazioni saranno finite prima del trasloco?",
+    "Il mio contratto di locazione sarà rinnovato quest’estate?",
+    "Troverò un inquilino prima di luglio?",
+    "Sarò ammesso al corso?",
+    "L’università accetterà i miei crediti?",
+    "Otterrò un posto nella classe serale?",
+    "La mia proposta di tesi sarà approvata in questo semestre?",
+    "Il workshop si terrà come previsto?",
+    "Il mio treno arriverà prima della riunione?",
+    "La mia prenotazione sarà confermata oggi?",
+    "Viaggeremo insieme a maggio?",
+    "Il mio bagaglio arriverà prima della partenza?",
+    "Potrò cambiare la data di ritorno?"
+  ],
+  "groups": [
+    "Relazioni",
+    "Lavoro",
+    "Casa",
+    "Studio",
+    "Viaggi"
+  ]
+}

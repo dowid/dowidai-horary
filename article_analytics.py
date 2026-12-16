@@ -41,10 +41,16 @@ def catalog():
     for slug, names in legacy.items():
         for lang, title in zip(('ru', 'en'), names):
             titles[f'/{lang}/articles/{slug}'] = title
+    from guides import copy_for, LESSONS
     for lang in i18n.LANGUAGES:
-        if lang in ('ru','en'):
-            continue
+        copy = copy_for(lang)
+        for i, slug in enumerate(LESSONS):
+            titles[f'/{lang}/articles/{slug}'] = copy['articles'][i][0]
+        titles[f'/{lang}/articles/methods'] = copy['method']
+        titles[f'/{lang}/articles/how-to-read-horary-chart'] = copy['read']
         for slug in ARTICLE_SLUGS:
+            if f'/{lang}/articles/{slug}' in titles:
+                continue
             import re
             from html import unescape
             source = (root/'static/en/articles'/f'{slug}.html').read_text(encoding='utf-8')

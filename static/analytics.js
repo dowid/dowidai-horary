@@ -10,6 +10,7 @@
   const key='askhorary.analytics';
   const testKey='askhorary.analytics.test';
   let testMode=false;try{testMode=localStorage.getItem(testKey)==='yes';}catch{}
+  const tools=JSON.parse(config.tools||'[]');
   const articles=new Set(JSON.parse(config.articles||'[]'));
   const articlePath=value=>{try{const u=new URL(value,location.origin),parts=u.pathname.replace(/\/$/,'').split('/');return u.origin===location.origin&&languages.includes(parts[1])&&parts[2]==='articles'&&parts.length===4&&articles.has(parts[3])?u.pathname.replace(/\/$/,''):'';}catch{return '';}};
   const currentArticle=articlePath(location.href);
@@ -28,7 +29,7 @@
   // Only public, known routes. Never include question text, query strings or share tokens.
   const path=new URL(location.href).pathname.replace(/\/$/,'') || '/';
   const routeParts=path.split('/').filter(Boolean);
-  const publicRoute=currentArticle||(languages.includes(routeParts[0])&&(routeParts.length===1||(routeParts.length===2&&['about','technical','articles'].includes(routeParts[1])))?path:'/');
+  const publicRoute=currentArticle||(languages.includes(routeParts[0])&&(routeParts.length===1||(routeParts.length===2&&['about','technical','articles',...tools].includes(routeParts[1])))?path:'/');
   function load(src,route){const s=document.createElement('script');s.src=src;s.defer=true;if(route)s.dataset.route=route;document.head.appendChild(s);}
   function track(name,details={}){
     if(!live||!allowed||!eventNames.has(name))return;
@@ -64,7 +65,7 @@
   }
   document.addEventListener('click',e=>{
     const link=e.target.closest('a[href]');if(!currentArticle||!link)return;
-    try{const u=new URL(link.href,location.origin);if(u.origin===location.origin&&languages.some(code=>u.pathname==='/'+code||u.pathname==='/'+code+'/'))track('article_question_clicked');}catch{}
+    try{const u=new URL(link.href,location.origin);if(u.origin===location.origin&&languages.some(code=>u.pathname==='/'+code||u.pathname==='/'+code+'/'||tools.some(slug=>u.pathname==='/'+code+'/'+slug)))track('article_question_clicked');}catch{}
   });
   const panel=document.createElement('section');panel.className='analytics-consent';panel.setAttribute('aria-label',local?local[0]:(english?'Analytics preferences':'Настройки аналитики'));
   const message=document.createElement('p');message.textContent=local?local[1]:english?'Allow usage and speed analytics (Google Analytics and Vercel)? Your questions, answers and city are never sent. You can change this choice in the footer.':'Разрешить аналитику посещений и скорости (Google Analytics и Vercel)? Вопросы, ответы и город не передаются. Выбор можно изменить внизу страницы.';

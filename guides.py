@@ -1,0 +1,103 @@
+"""Localized search pages and lessons. Only editorial copy, never visitor data."""
+import json
+import re
+from functools import lru_cache
+from html import escape as e
+from pathlib import Path
+from editorial import TOOLS, LESSONS
+
+ROOT = Path(__file__).parent
+# Lesson -> related interactive form. Five example groups use a common form.
+RELATED = (2, 3, 4, 0, 1)
+
+
+@lru_cache(maxsize=13)
+def copy_for(lang):
+    return json.loads((ROOT / 'content' / 'guides' / (lang + '.json')).read_text(encoding='utf-8-sig'))
+
+
+def links(lang, data, tools=False):
+    items = data['pages' if tools else 'articles']
+    routes = TOOLS if tools else LESSONS
+    prefix = '/' + lang + ('/' if tools else '/articles/')
+    cards = ''.join(f'<a href="{prefix}{slug}"><span>{i+1:02}</span>{e(item[0])}<b aria-hidden="true">↗</b></a>'
+                    for i, (slug, item) in enumerate(zip(routes, items)))
+    title = data['topics' if tools else 'guides']
+    return f'<section class="guide-links"><h2>{e(title)}</h2><div>{cards}</div></section>'
+
+
+def figure(lang, data):
+    url = f'/examples/{lang}/chart.svg'
+    return (f'<figure class="guide-chart"><a href="{url}" target="_blank" rel="noopener">'
+            f'<img src="{url}" alt="{e(data["labels"][1])}" width="1000" height="1200" loading="lazy"></a>'
+            f'<figcaption>{e(data["chart"])}<br><a href="/{lang}/technical">{e(data["source"])} ↗</a></figcaption></figure>')
+
+
+def lesson(lang, data, i):
+    title, lead, first, body, second, detail, action = map(e, data['articles'][i])
+    tool = RELATED[i]
+    questions = ''
+    if i == 3:
+        for k, name in enumerate(data['groups']):
+            rows = ''.join(f'<li><a href="/{lang}#sample-{j+1}">{e(data["questions"][j])} ↗</a></li>'
+                           for j in range(5*k, 5*k+5))
+            questions += f'<h3>{e(name)}</h3><ol start="{5*k+1}">{rows}</ol>'
+    return f'''<main class="lesson"><article>
+    <a href="/{lang}/articles">← {e(data['guides'])}</a>
+    <h1>{title}</h1><p class="lesson-lead">{lead}</p>
+    <div class="lesson-grid"><div><h2>{first}</h2><p>{body}</p>
+    <h2>{second}</h2><p>{detail}</p>{questions}
+    <aside><h2>{e(data['next'])}</h2><p>{action}</p></aside>
+    <p class="lesson-note">{e(data['limit'])}</p>
+    <a class="guide-action" href="/{lang}#questionForm">{e(data['ask'])} ↗</a>
+    <p><a href="/{lang}/{TOOLS[tool]}">{e(data['pages'][tool][0])} →</a></p>
+    </div>{figure(lang, data)}</div></article></main>'''
+
+
+def apply(html, lang, path):
+    data = copy_for(lang)
+    slug = path.split('/')[-1]
+    title = description = None
+    if slug in LESSONS:
+        i = LESSONS.index(slug)
+        title, description = data['articles'][i][:2]
+        html = re.sub(r'<main\b.*?</main>', lambda _: lesson(lang, data, i), html, count=1, flags=re.S)
+    elif not path or slug in TOOLS:
+        i = TOOLS.index(slug) if slug else None
+        title, description = data['home'], data['description']
+        sample, excerpt = data['intro'], data['excerpt']
+        extra = ''
+        if i is not None:
+            title, description, sample, heading, explanation, excerpt = data['pages'][i]
+            extra = f'<h2>{e(heading)}</h2><p>{e(explanation)}</p>'
+        hero = f'<h1>{e(title)}</h1><p class="lead">{e(description)}</p><p class="guide-free">{e(data["free"])}</p>'
+        html = re.sub(r'<h1>.*?<button id="demoBtn"', lambda _: hero+'<button id="demoBtn"', html, count=1, flags=re.S)
+        jump = f'<a class="mobile-ask" href="#question">{e(data["ask"])} ↓</a>'
+        html = html.replace('<button id="demoBtn"', jump+'<button id="demoBtn"', 1)
+        picks = [sample] if i is not None else [data['pages'][j][2] for j in (2,3,0)]
+        choices = ''.join(f'<button type="button" class="guide-pick">{e(q)}</button>' for q in picks)
+        html = html.replace('<details class="question-examples">', '<div class="guide-picks">'+choices+'</div><details class="question-examples">', 1)
+        if i is None:
+            html = html.replace('</main>', '<template id="sample-list">'+''.join(f'<span>{e(q)}</span>' for q in data['questions'])+'</template></main>', 1)
+        html = html.replace('</head>', '<script src="/static/guides.js" defer></script></head>')
+        block = f'''<div class="guide-wrap"><section class="walkthrough">
+        <div>{extra}<span class="eyebrow">{e(data['example'])}</span>
+        <h2>{e(sample)}</h2><p>{e(excerpt)}</p><p class="lesson-note">{e(data['limit'])}</p>
+        <a href="#questionForm">{e(data['ask'])} ↑</a></div>{figure(lang, data)}</section>
+        {links(lang,data,True)}{links(lang,data)}</div>'''
+        html = html.replace('<section class="how"', block+'<section class="how"', 1)
+    elif path == '/articles':
+        html = html.replace('<div class="journal-grid">',links(lang,data)+links(lang,data,True)+'<div class="journal-grid">',1)
+    elif slug in ('methods','how-to-read-horary-chart'):
+        title = data['method' if slug=='methods' else 'read']
+        html = re.sub(r'<h1>.*?</h1>', lambda _: '<h1>'+e(title)+'</h1>', html, count=1, flags=re.S)
+        target = 'how-to-read-horary-chart' if slug=='methods' else LESSONS[4]
+        label = data['read'] if slug=='methods' else data['articles'][4][0]
+        html = html.replace('</main>',f'<p><a href="/{lang}/articles/{target}">{e(label)} →</a></p></main>',1)
+    else:
+        return html
+    if title:
+        html = re.sub('<title>.*?</title>',lambda _: '<title>'+e(title)+'</title>', html, count=1)
+    if description:
+        html = re.sub('<meta name="description" content="[^"]*">',lambda _: '<meta name="description" content="'+e(description)+'">',html,count=1)
+    return html.replace('</head>','<link rel="stylesheet" href="/static/guides.css"></head>')

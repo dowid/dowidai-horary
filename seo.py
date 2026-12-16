@@ -2,34 +2,20 @@
 import json
 import re
 from html import escape, unescape
-from editorial import ARTICLE_SLUGS, NEW_SLUGS, ARTICLE_DATES, ARTICLE_UPDATES
+from editorial import TOOLS, ARTICLE_SLUGS, NEW_SLUGS, ARTICLE_DATES, ARTICLE_UPDATES
 
 BASE = 'https://www.askhorary.app'
-PATHS = ('', '/about', '/technical', '/articles') + tuple('/articles/'+s for s in ARTICLE_SLUGS)
+PATHS = ('', '/about', '/technical', '/articles') + tuple('/articles/'+s for s in ARTICLE_SLUGS) + tuple('/' + slug for slug in TOOLS)
 
 
 def enhance(html, lang, path, languages=('ru','en')):
-    if not path:
-        title = 'Ask Horary — хорарная карта онлайн и объяснение вопроса' if lang == 'ru' else 'Ask Horary — Online Horary Astrology Chart & Interpretation'
-        description = ('Постройте хорарную карту по вопросу, городу и времени. Расчёт Swiss Ephemeris, объяснение ИИ и статьи о методах и ограничениях астрологии.' if lang == 'ru' else 'Create a horary astrology chart for your question, city and time. Swiss Ephemeris calculations, AI explanations, and guides to methods and limitations.')
-        localized = {
-            'de': ('Ask Horary: Stundenastrologie und Fragehoroskop online', 'Erstelle ein Fragehoroskop mit Frage, Ort und Zeitpunkt. Berechnungen mit Swiss Ephemeris, KI-Erklärungen und verständliche Artikel über Methoden und Grenzen.'),
-            'fr': ('Ask Horary : thème d’astrologie horaire en ligne', 'Créez un thème horaire à partir de votre question, de votre ville et du moment. Calculs Swiss Ephemeris, explications par IA et articles sur les méthodes et leurs limites.'),
-            'es': ('Ask Horary: carta de astrología horaria en línea', 'Crea una carta horaria con tu pregunta, ciudad y momento. Cálculos de Swiss Ephemeris, explicaciones con IA y artículos sobre los métodos y sus límites.'),
-        }
-        if lang not in ('ru','en'):
-            import i18n
-            title, description = localized.get(lang, (i18n.translate(title,lang), i18n.translate(description,lang)))
-        html = re.sub(r'<title>.*?</title>', '<title>'+escape(title)+'</title>', html, flags=re.S)
-        html = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="'+escape(description, quote=True)+'">', html)
-    else:
-        match = re.search(r'<title>(.*?)</title>', html, re.S)
-        title = unescape(match[1]) + ' | Ask Horary'
-        html = re.sub(r'<title>.*?</title>', '<title>'+escape(title)+'</title>', html, flags=re.S)
-        match = re.search(r'<meta name="description" content="([^"]*)">', html)
-        description = unescape(match[1]) if match else title
-        if not match:
-            html = html.replace('</head>','<meta name="description" content="'+escape(description,quote=True)+'"></head>')
+    match = re.search(r'<title>(.*?)</title>', html, re.S)
+    title = unescape(match[1]) + ' | Ask Horary'
+    html = re.sub(r'<title>.*?</title>', '<title>'+escape(title)+'</title>', html, flags=re.S)
+    match = re.search(r'<meta name="description" content="([^"]*)">', html)
+    description = unescape(match[1]) if match else title
+    if not match:
+        html = html.replace('</head>','<meta name="description" content="'+escape(description,quote=True)+'"></head>')
     url = BASE + '/' + lang + path
     locale = languages[lang]['locale'].replace('-','_') if isinstance(languages,dict) else {'ru':'ru_RU','en':'en_US'}[lang]
     metadata = {'og:title':title, 'og:description':description, 'og:url':url, 'og:type':'website', 'og:site_name':'Ask Horary', 'og:locale':locale, 'og:image':BASE+'/static/og-card.png', 'og:image:width':'1200', 'og:image:height':'630', 'og:image:alt':title}

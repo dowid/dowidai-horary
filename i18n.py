@@ -2,6 +2,7 @@
 import copy
 import os
 import seo
+import guides
 import json
 from functools import lru_cache
 from html import escape
@@ -80,6 +81,8 @@ class Page(HTMLParser):
 
 
 def page(filename, lang, path=''):
+    if path.split('/')[-1] in guides.LESSONS:
+        filename = 'articles/methods.html'
     source = ROOT / 'static' / filename
     localized = ROOT / 'static' / lang / filename
     if lang != 'ru' and localized.exists():
@@ -89,6 +92,7 @@ def page(filename, lang, path=''):
     parser = Page(lang)
     parser.feed(source.read_text(encoding='utf-8'))
     html = ''.join(parser.parts)
+    html = guides.apply(html, lang, path)
     options = ''.join(f'<option value="{code}"'+(' selected' if code == lang else '')+f'>{info["name"]}</option>' for code, info in LANGUAGES.items())
     picker_label = {'ru':'Язык','en':'Language','de':'Sprache','fr':'Langue','es':'Idioma','pt':'Idioma','tr':'Dil','it':'Lingua','pl':'Język','uk':'Мова','nl':'Taal','cs':'Jazyk','ja':'言語'}[lang]
     switch = '<label class="language-picker"><span class="sr-only">'+picker_label+'</span><select id="languageSelect" aria-label="'+picker_label+'">'+options+'</select></label>'
@@ -101,7 +105,7 @@ def page(filename, lang, path=''):
     version = escape(os.getenv('VERCEL_GIT_COMMIT_SHA', 'local')[:12], quote=True)
     articles = escape(json.dumps(seo.ARTICLE_SLUGS), quote=True)
     languages = escape(json.dumps(list(LANGUAGES)), quote=True)
-    scripts += f'<script src="/static/analytics.js?v=languages-13" data-environment="{environment}" data-version="{version}" data-articles="{articles}" data-languages="{languages}" defer></script>'
+    scripts += f'<script src="/static/analytics.js?v=guides-1" data-environment="{environment}" data-version="{version}" data-tools="{escape(json.dumps(guides.TOOLS), quote=True)}" data-articles="{articles}" data-languages="{languages}" defer></script>'
     # i18n must execute before app and voice scripts.
     html = html.replace('<head>', '<head>'+scripts, 1)
     base = seo.BASE

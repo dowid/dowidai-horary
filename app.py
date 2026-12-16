@@ -1,5 +1,5 @@
 import hashlib
-from editorial import ARTICLE_SLUGS
+from editorial import ARTICLE_SLUGS, TOOLS
 import hmac
 import json
 import os
@@ -79,6 +79,8 @@ async def protection(request:Request, call_next):
         response.headers['X-Robots-Tag']='noindex, nofollow'
     if request.url.path.startswith('/static/') and request.url.path.endswith('.html'):
         response.headers['X-Robots-Tag']='noindex, follow'
+    if os.getenv('VERCEL_ENV') == 'preview':
+        response.headers['X-Robots-Tag']='noindex, nofollow'
     return response
 
 def owner(request):
@@ -94,8 +96,8 @@ def home(request:Request):
     query = request.url.query
     return RedirectResponse('/ru' + ('?' + query if query else ''), status_code=308)
 
-def localized_home(request, lang):
-    response=HTMLResponse(i18n.page('index.html',lang), headers={'Cache-Control':'no-store'})
+def localized_home(request, lang, path=''):
+    response=HTMLResponse(i18n.page('index.html',lang,path), headers={'Cache-Control':'no-store'})
     if len(request.cookies.get('horary_owner',''))!=64:
         response.set_cookie('horary_owner',secrets.token_hex(32),httponly=True,secure=bool(os.environ.get('VERCEL')),samesite='strict',max_age=31536000)
     return response
@@ -358,6 +360,14 @@ def locale_script(lang:str):
     content = {'language':lang, 'locale':i18n.LANGUAGES[lang]['locale'], 'languages':list(i18n.LANGUAGES), 'messages':i18n.catalog(lang)}
     return Response('window.HORARY_LOCALE='+json.dumps(content,ensure_ascii=True)+';', media_type='application/javascript')
 
+@app.get('/examples/{lang}/chart.svg')
+def example_chart(lang:str):
+    if lang not in i18n.LANGUAGES:
+        raise HTTPException(404)
+    svg = (ROOT/'static/articles/demo-career-chart.svg').read_text(encoding='utf-8')
+    svg = svg.replace('Нью-Йорк · учебный пример', 'New York')
+    return Response(i18n.localize_svg(svg,lang), media_type='image/svg+xml')
+
 @app.get('/{lang}')
 @app.get('/{lang}/')
 def language_home(lang:str,request:Request):
@@ -367,9 +377,11 @@ def language_home(lang:str,request:Request):
 
 @app.get('/{lang}/{section}')
 @app.get('/{lang}/{section}/{slug}')
-def language_page(lang:str,section:str,slug:str=''):
+def language_page(request:Request,lang:str,section:str,slug:str=''):
     if lang not in i18n.LANGUAGES:
         raise HTTPException(404)
+    if section in TOOLS and not slug:
+        return localized_home(request, lang, '/'+section)
     if section in ('about','technical') and not slug:
         return description_page(section+'.html',lang)
     if section == 'articles' and (not slug or slug in ARTICLE_SLUGS):

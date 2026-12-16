@@ -1,0 +1,155 @@
+{
+  "home": "Free horary astrology chart with AI interpretation",
+  "description": "Ask a question, choose your city and get a horary chart with an AI explanation. No birth date or registration required. Free during beta, subject to usage limits.",
+  "free": "Free beta · No account needed · Usage limits apply",
+  "topics": "What would you like to explore?",
+  "guides": "Practical guides",
+  "ask": "Ask your own question",
+  "example": "Worked example",
+  "chart": "New York, 23 October 2026 at 12:00 UTC. One fixed chart for all the exercises. Tap to enlarge.",
+  "limit": "Planetary positions can be checked. Astrological meanings are symbolic and have no established predictive accuracy.",
+  "next": "Try this next",
+  "method": "Houses, planets and aspects in horary astrology",
+  "read": "How to read a horary chart step by step",
+  "source": "Chart calculations",
+  "intro": "I had a second interview. Will I get an offer for this job?",
+  "excerpt": "Mars represents the person asking. The Sun represents the job. Jupiter is in the career house, but the sign on its boundary tells us which planet rules it. What has the employer actually promised?",
+  "labels": [
+    "Question",
+    "Chart",
+    "Interpretation",
+    "Try it",
+    "Questions by topic"
+  ],
+  "pages": [
+    [
+      "Free horary chart calculator",
+      "Enter your question and city. Ask Horary uses the time of submission to calculate a chart with planetary positions, houses and aspects.",
+      "Will the apartment I viewed become my next home?",
+      "Which time should I use?",
+      "The clock starts when you submit. Pick the city where you are asking. No birth time is needed. To compare two calculations, check UTC, coordinates and the house system first.",
+      "In this chart the first house starts at 7°47′ Scorpio. Look for the same degree beside ASC. A different city can move this boundary even when the clock reads the same UTC time."
+    ],
+    [
+      "AI horary chart interpretation",
+      "Get a plain-language explanation alongside your chart. Compare each statement with the chart before deciding how useful it is.",
+      "What should I consider before accepting the new role?",
+      "What does the AI actually do?",
+      "Swiss Ephemeris calculates the positions. The app selects chart factors and the AI explains them. A useful check is to pick one planet and find its sign and house in the table.",
+      "Jupiter is in Leo in house 10. That is a chart observation. Calling it a sign of opportunity is an interpretation. Treat any claim that an employer will call tomorrow with caution."
+    ],
+    [
+      "Relationship horary chart",
+      "Ask about a specific relationship. See how the first and seventh houses are used to explore a conversation or a possible reunion.",
+      "Will my former partner and I speak again this month?",
+      "What can a chart tell me about a partner?",
+      "Traditional horary assigns different planets to the two people. Use that distinction to separate what you want from what the other person has actually said. A chart cannot reveal private thoughts.",
+      "Scorpio rises and Taurus sits opposite. Mars and Venus represent the two sides in this exercise. The useful question is whether both people have agreed to talk."
+    ],
+    [
+      "Career horary chart",
+      "Explore one application, interview or promotion. Follow the chart factors associated with you and the role.",
+      "Will I receive an offer after my final interview?",
+      "Which job are you asking about?",
+      "Name a particular role and the next decision. Getting an interview, receiving an offer and enjoying the work are three different questions.",
+      "Leo begins house 10, so the Sun represents the role. Mars represents the applicant. Before interpreting either, check the date the hiring manager gave for a reply."
+    ],
+    [
+      "Horary astrology for lost items",
+      "Explore a traditional lost-item example and build a practical search plan. The app offers a general reading and cannot locate objects.",
+      "Did I leave my keys in the apartment after my walk?",
+      "Where should I start looking?",
+      "Write down the last place you certainly had the item. Trace the next three actions, checking the surfaces and pockets you used. Start with evidence you can verify.",
+      "In this teaching example house 2 begins in Sagittarius. Its ruler Jupiter appears in house 10. A work bag is one possible reminder to check, never a location detected by the app."
+    ],
+    [
+      "Yes or no questions in horary astrology",
+      "Turn a broad concern into one question with a clear outcome and time frame. Get a symbolic reading without a guaranteed yes or no.",
+      "Will my course registration be confirmed by Friday?",
+      "What would count as a yes?",
+      "Define an observable event. An email confirming registration is different from payment being accepted. Decide in advance what you will do if no message comes.",
+      "For a university course, examine house 9. In this chart Mars is in that house. It offers a reason to reflect on your own actions. Only the university can confirm your place."
+    ]
+  ],
+  "articles": [
+    [
+      "Will my ex come back? A relationship horary example",
+      "A message after three months of silence can raise two questions at once. Will we speak again? Do we both want to rebuild the relationship? Here we examine the first.",
+      "Start with two people",
+      "Find ASC on the left of the chart and follow the horizontal line across to DSC. The opposite points have the same degree, 7°47′, in Scorpio and Taurus. In traditional rulership that gives us Mars for the person asking and Venus for the former partner.",
+      "Read the two rows separately",
+      "Mars is at 14°14′ Leo in house 9. Venus is at 1°09′ Scorpio in house 12. The R beside Venus means apparent retrograde motion. It is tempting to read backwards motion as a person coming back. That leap turns a description of motion into a claim about someone’s intentions.",
+      "Write down one sign of mutual interest you could actually observe, such as a reply proposing a time to meet. If someone has asked for space, respect that boundary."
+    ],
+    [
+      "Will I get the job? Reading an interview chart",
+      "Imagine a final interview on Friday. The recruiter expects a decision next week. You open the chart and see Jupiter in the tenth house. Is that enough to expect an offer?",
+      "Find the ruler of the job",
+      "Start at the line marked MC. It falls at 15°27′ Leo. The Sun rules Leo, so the Sun represents the job. Jupiter at 23°13′ Leo occupies that house. Occupying a house and ruling it are different roles.",
+      "A boundary worth checking",
+      "Mars at 14°14′ Leo falls just 1°13′ before the tenth house starts. The table puts it in house 9 by geometry. Some readers interpret planets near a boundary in the following house. This is a good place to ask what convention a reading uses.",
+      "Separate the application from the offer. Record the expected reply date and plan a follow-up. A chart cannot confirm a hiring decision. Keep other applications open."
+    ],
+    [
+      "Lost keys and the second house: a horary exercise",
+      "You unlocked the front door, carried groceries into the kitchen and changed your jacket. By morning your keys were gone. Reconstruct the route before opening a chart.",
+      "Follow the object",
+      "One traditional exercise assigns personal belongings to house 2. Its boundary here is 3°27′ Sagittarius. Find Jupiter, the ruler of Sagittarius, at 23°13′ Leo in house 10. This is a manual exercise. Ask Horary currently gives lost items a general reading.",
+      "Test a clue instead of assuming it",
+      "House 10 is often associated with work. Could you have moved the keys to your work bag? Check every compartment once. An empty bag rules out that particular idea. There is no reason to keep checking it just because of a symbol.",
+      "Make a three-column list of places, actions and checked spots. Search the door, shopping bags, jacket lining and laundry basket in order. Ask whoever helped unpack what they remember."
+    ],
+    [
+      "25 horary question examples you can adapt",
+      "A useful question describes one decision or event. Replace vague words like soon with a deadline that matters to you. The examples below are fictional. Pick one and change the details.",
+      "From an idea to a question",
+      "For example, asking whether a job offer will arrive this week gives you a way to check the outcome. In the example chart, the Sun rules the career house. Switching the topic to a partner changes the ruler to Venus, even with exactly the same sky.",
+      "Five groups of five",
+      "Choose the closest wording. If your draft includes two outcomes joined by and, keep the one you need to address first.",
+      "Before submitting, remove full names and identifying details. Keep the question specific enough that you would recognise an answer."
+    ],
+    [
+      "How to interpret a horary chart yourself for free",
+      "Read one chart twice. The first time, cover the interpretation and note only what you can verify. The second time, compare those notes with the explanation.",
+      "First pass: make a short record",
+      "Check New York and 12:00 UTC in the example. Find the first house at 7°47′ Scorpio. Write down Mars, its traditional ruler. Locate Mars at 14°14′ Leo in house 9. You can now check a sentence about the person asking without interpreting the whole wheel.",
+      "Second pass: audit a claim",
+      "Suppose a reading says Mars rules house 10 because it is close to MC. Check the sign at MC. It is Leo, so the Sun rules that house. Proximity alone does not change rulership. This simple check catches a plausible sounding mistake.",
+      "Draw three columns headed observation, convention and interpretation. Place each sentence in a column. If a predicted outcome has no independent support, leave it as an open question."
+    ]
+  ],
+  "questions": [
+    "Will we agree on a time to talk this week?",
+    "Will we meet in person before the holidays?",
+    "Will my partner agree to move in together this year?",
+    "Will we resume contact before my trip?",
+    "Will we settle our disagreement about the move?",
+    "Will I reach the second interview?",
+    "Will I hear from the recruiter this week?",
+    "Will the company renew my contract in June?",
+    "Will my application for a transfer be accepted?",
+    "Will I lead the next project?",
+    "Will the landlord accept my application?",
+    "Will I receive the keys by Monday?",
+    "Will the repairs be finished before I move?",
+    "Will my lease be extended this summer?",
+    "Will I find a tenant before July?",
+    "Will I be admitted to the course?",
+    "Will the university accept my credits?",
+    "Will I get a place in the evening class?",
+    "Will my thesis proposal be approved this term?",
+    "Will the workshop take place as planned?",
+    "Will my train arrive before the meeting?",
+    "Will my booking be confirmed today?",
+    "Will we travel together in May?",
+    "Will my luggage arrive before I leave town?",
+    "Will I be able to change my return date?"
+  ],
+  "groups": [
+    "Relationships",
+    "Work",
+    "Home",
+    "Study",
+    "Travel"
+  ]
+}

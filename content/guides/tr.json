@@ -1,0 +1,155 @@
+{
+  "home": "Yapay zekâ yorumuyla ücretsiz soru astrolojisi haritası",
+  "description": "Bir soru sorun, şehrinizi seçin ve AI açıklamalı bir soru astrolojisi haritası alın. Doğum tarihi veya kayıt gerekmez. Beta süresince ücretsizdir, kullanım sınırlarına tabidir.",
+  "free": "Ücretsiz beta · Hesap gerekmez · Kullanım sınırları geçerlidir",
+  "topics": "Neyi keşfetmek istersiniz?",
+  "guides": "Pratik rehberler",
+  "ask": "Kendi sorunuzu sorun",
+  "example": "Çalışan örnek",
+  "chart": "New York, 23 Ekim 2026, 12:00 UTC. Tüm egzersizler için tek sabit harita. Büyütmek için dokunun.",
+  "limit": "Gezegen konumları kontrol edilebilir. Astrolojik anlamlar semboliktir ve kesin öngörü doğruluğu yoktur.",
+  "next": "Sonrakini deneyin",
+  "method": "Soru astrolojisinde evler, gezegenler ve açılar",
+  "read": "Bir soru astrolojisi haritası nasıl adım adım okunur",
+  "source": "Harita hesaplamaları",
+  "intro": "İkinci bir mülakata girdim. Bu iş için teklif alacak mıyım?",
+  "excerpt": "Mars soruyu soran kişiyi temsil eder. Güneş işi temsil eder. Jüpiter kariyer evindedir, ancak sınırdaki burç hangi gezegenin yönettiğini gösterir. İşveren gerçekten ne vaat etti?",
+  "labels": [
+    "Soru",
+    "Harita",
+    "Yorum",
+    "Deneyin",
+    "Konuya göre sorular"
+  ],
+  "pages": [
+    [
+      "Ücretsiz soru astrolojisi haritası hesaplayıcısı",
+      "Sorunuzu ve şehrinizi girin. Ask Horary, gönderim zamanını kullanarak gezegen konumları, evler ve açılarla bir harita hesaplar.",
+      "İncelediğim daire bir sonraki evim olacak mı?",
+      "Hangi zamanı kullanmalıyım?",
+      "Saat gönderdiğinizde başlar. Soru sorduğunuz şehri seçin. Doğum zamanı gerekmez. İki hesaplamayı karşılaştırmak için önce UTC, koordinatlar ve ev sistemi kontrol edin.",
+      "Bu haritada birinci ev 7°47′ Akrep’te başlar. ASC yanında aynı dereceyi arayın. Farklı bir şehir bu sınırı UTC saati aynı olsa bile değiştirebilir."
+    ],
+    [
+      "AI ile soru astrolojisi haritası yorumu",
+      "Haritanızın yanında sade bir dilde açıklama alın. Her ifadeyi harita ile karşılaştırarak ne kadar faydalı olduğunu değerlendirin.",
+      "Yeni rolü kabul etmeden önce nelere dikkat etmeliyim?",
+      "AI aslında ne yapıyor?",
+      "Swiss Ephemeris konumları hesaplar. Uygulama harita faktörlerini seçer ve AI bunları açıklar. Faydalı bir kontrol için bir gezegen seçip tablodaki burç ve evini bulun.",
+      "Jüpiter Aslan burcunda ve 10. evde. Bu harita gözlemidir. Fırsat işareti demek yorumdur. İşverenin yarın arayacağı iddiasına temkinli yaklaşın."
+    ],
+    [
+      "İlişki soru astrolojisi haritası",
+      "Belirli bir ilişki hakkında sorun. Birinci ve yedinci evlerin konuşmayı veya olası bir buluşmayı nasıl gösterdiğini görün.",
+      "Eski partnerimle bu ay tekrar konuşacak mıyız?",
+      "Bir partner hakkında harita ne anlatabilir?",
+      "Geleneksel soru astrolojisi iki kişiye farklı gezegenler atar. İstediğiniz ile diğer kişinin gerçekten söylediklerini ayırmak için bunu kullanın. Harita özel düşünceleri gösteremez.",
+      "Akrep yükseliyor ve Boğa karşıda. Mars ve Venüs bu egzersizde iki tarafı temsil eder. Faydalı soru, her iki tarafın konuşmaya razı olup olmadığıdır."
+    ],
+    [
+      "Kariyer soru astrolojisi haritası",
+      "Bir başvuru, mülakat veya terfi hakkında keşif yapın. Siz ve rol ile ilgili harita faktörlerini takip edin.",
+      "Son mülakattan sonra teklif alacak mıyım?",
+      "Hangi iş için soruyorsunuz?",
+      "Belirli bir rol ve sonraki kararı belirtin. Mülakat almak, teklif almak ve işi sevmek üç farklı sorudur.",
+      "Aslan 10. evi başlatır, bu yüzden Güneş rolü temsil eder. Mars başvuranı temsil eder. Yorumlamadan önce işe alım yöneticisinin verdiği yanıt tarihini kontrol edin."
+    ],
+    [
+      "Kayıp eşyalar için soru astrolojisi",
+      "Geleneksel bir kayıp eşya örneğini keşfedin ve pratik bir arama planı oluşturun. Uygulama genel bir okuma sunar, nesne yerini gösteremez.",
+      "Yürüyüşten sonra anahtarlarımı dairede bıraktım mı?",
+      "Nereden aramaya başlamalıyım?",
+      "Eşyayı kesin olarak en son nerede bulundurduğunuzu yazın. Sonraki üç hareketi izleyin, kullandığınız yüzeyleri ve cepleri kontrol edin. Kanıtlanabilir yerden başlayın.",
+      "Bu örnekte 2. ev Yay’da başlar. Yöneticisi Jüpiter 10. evde Aslan’da. Bu manuel bir egzersizdir. Ask Horary şu anda kayıp eşyalar için genel okuma verir."
+    ],
+    [
+      "Evet veya hayır soruları için soru astrolojisi",
+      "Geniş bir konuyu net sonuç ve zaman çerçevesi olan tek bir soruya dönüştürün. Kesin evet veya hayır garantisi olmadan sembolik okuma alın.",
+      "Kurs kaydım Cuma’ya kadar onaylanacak mı?",
+      "Evet sayılacak ne olur?",
+      "Gözlemlenebilir bir olayı tanımlayın. Kayıt onayı e-postası ödeme kabulünden farklıdır. Mesaj gelmezse ne yapacağınızı önceden belirleyin.",
+      "Üniversite kursu için 9. evi inceleyin. Bu haritada Mars o evde. Kendi eylemlerinizi düşünmeniz için bir neden sunar. Yeriniz sadece üniversite tarafından onaylanabilir."
+    ]
+  ],
+  "articles": [
+    [
+      "Eski sevgilim geri dönecek mi? İlişki soru astrolojisi örneği",
+      "Üç ay sessizlikten sonra gelen bir mesaj iki soruyu aynı anda gündeme getirebilir. Tekrar konuşacak mıyız? İlişkiyi yeniden kurmak istiyor muyuz? Burada ilkini inceliyoruz.",
+      "İki kişiyle başlayın",
+      "Haritanın solundaki ASC’yi bulun ve yatay çizgiyi DSC’ye kadar takip edin. Karşı noktalar aynı dereceye, 7°47′, Akrep ve Boğa’da sahiptir. Geleneksel yönetime göre bu, soran kişi için Mars ve eski partner için Venüs demektir.",
+      "İki satırı ayrı okuyun",
+      "Mars 14°14′ Aslan’da 9. evde. Venüs 1°09′ Akrep’te 12. evde. Venüs yanındaki R görünür gerileme hareketini gösterir. Geri hareketi birinin geri döneceği şeklinde okumak cazip olabilir. Bu sıçrama hareket tanımını niyet iddiasına çevirir.",
+      "Gerçekten gözlemleyebileceğiniz karşılıklı ilgi işaretini yazın, örneğin buluşma zamanı öneren bir yanıt. Biri alan istediyse, o sınırı saygıyla karşılayın."
+    ],
+    [
+      "İşi alacak mıyım? Mülakat haritası okuması",
+      "Cuma günü son mülakat hayal edin. İşveren gelecek hafta karar bekliyor. Haritayı açtığınızda Jüpiter 10. evde. Bu teklif beklemek için yeterli mi?",
+      "İşi yöneten gezegeni bulun",
+      "MC işaretli çizgiden başlayın. 15°27′ Aslan’da. Güneş Aslan’ı yönetir, bu yüzden Güneş işi temsil eder. Jüpiter 23°13′ Aslan’da o evde. Evde olmak ve yönetmek farklıdır.",
+      "Kontrol edilmesi gereken sınır",
+      "Mars 14°14′ Aslan’da 10. ev başlangıcından sadece 1°13′ önce. Geometrik olarak tablo onu 9. evde gösteriyor. Bazı yorumcular sınırdaki gezegenleri sonraki evde sayar. Okumanın hangi geleneği kullandığını sorun.",
+      "Başvuruyu tekliften ayırın. Beklenen yanıt tarihini kaydedin ve takip planlayın. Harita işe alım kararını onaylayamaz. Diğer başvuruları açık tutun."
+    ],
+    [
+      "Kayıp anahtarlar ve 2. ev: bir soru astrolojisi egzersizi",
+      "Kapıyı açtınız, market alışverişini mutfağa taşıdınız ve ceket değiştirdiniz. Sabah anahtarlarınız kaybolmuştu. Harita açmadan önce rotayı yeniden kurun.",
+      "Eşyayı takip edin",
+      "Geleneksel bir egzersiz kişisel eşyaları 2. eve atar. Burada sınır 3°27′ Yay’da. Yay’ın yöneticisi Jüpiter 23°13′ Aslan’da 10. evde. Bu manuel bir egzersizdir. Ask Horary şu anda kayıp eşyalar için genel okuma verir.",
+      "Varsaymak yerine ipucunu test edin",
+      "10. ev genellikle işle ilişkilidir. Anahtarları iş çantanıza koymuş olabilir misiniz? Her bölmeyi bir kez kontrol edin. Boş çanta o fikri dışlar. Sadece sembol yüzünden tekrar tekrar kontrol etmeye gerek yoktur.",
+      "Yerler, hareketler ve kontrol edilen noktalar için üç sütunlu liste yapın. Kapı, alışveriş torbaları, ceket astarı ve çamaşır sepetini sırayla arayın. Yardım edenlere ne hatırladıklarını sorun."
+    ],
+    [
+      "Uyarlayabileceğiniz 25 soru astrolojisi soru örneği",
+      "Yararlı bir soru tek bir karar veya olayı tanımlar. Yakında gibi belirsiz kelimeleri sizin için önemli bir son tarihle değiştirin. Aşağıdaki örnekler kurgusaldır. Birini seçip detayları değiştirin.",
+      "Bir fikirden soruya",
+      "Örneğin, bu hafta iş teklifi alıp almayacağınızı sormak sonucu kontrol etmenizi sağlar. Örnek haritada Güneş kariyer evini yönetir. Konuyu partnere çevirmek yöneticiyi Venüs yapar, gökyüzü aynı olsa bile.",
+      "Beş grupta beşer tane",
+      "En yakın ifadeyi seçin. Taslağınızda iki sonuç ve ile bağlanmışsa önce ele almanız gerekeni tutun.",
+      "Göndermeden önce tam isimleri ve tanımlayıcı detayları çıkarın. Soruyu cevabı tanıyacağınız kadar spesifik tutun."
+    ],
+    [
+      "Soru astrolojisi haritasını ücretsiz kendiniz nasıl yorumlarsınız",
+      "Bir haritayı iki kez okuyun. İlk seferde yorumu kapatın ve sadece doğrulayabileceğiniz notları alın. İkinci seferde notları açıklama ile karşılaştırın.",
+      "İlk tur: kısa not alın",
+      "Örnekte New York ve 12:00 UTC’yi kontrol edin. Birinci ev 7°47′ Akrep’te. Mars’ı, geleneksel yöneticisini yazın. Mars 14°14′ Aslan’da 9. evde. Artık tüm çarkı yorumlamadan soran kişiyle ilgili bir cümleyi kontrol edebilirsiniz.",
+      "İkinci tur: iddiayı denetleyin",
+      "Bir okuma Mars’ın 10. evi yönettiğini çünkü MC’ye yakın olduğunu söylesin. MC’deki burcu kontrol edin. Aslan, yani Güneş o evi yönetir. Yakınlık tek başına yöneticiyi değiştirmez. Bu basit kontrol mantıklı görünen hatayı yakalar.",
+      "Gözlem, gelenek ve yorum başlıklı üç sütun çizin. Her cümleyi bir sütuna koyun. Tahmin edilen sonuç bağımsız destek yoksa açık soru olarak bırakın."
+    ]
+  ],
+  "questions": [
+    "Bu hafta konuşmak için bir zaman üzerinde anlaşacak mıyız?",
+    "Tatil öncesi yüz yüze görüşecek miyiz?",
+    "Partnerim bu yıl birlikte yaşamaya razı olacak mı?",
+    "Seyahatimden önce iletişimi yeniden kuracak mıyız?",
+    "Taşınma konusundaki anlaşmazlığımızı çözecek miyiz?",
+    "İkinci mülakata ulaşacak mıyım?",
+    "Bu hafta işverenle iletişim kuracak mıyım?",
+    "Şirket sözleşmemi Haziran’da yenileyecek mi?",
+    "Nakil başvurum kabul edilecek mi?",
+    "Bir sonraki projeye liderlik edecek miyim?",
+    "Ev sahibi başvurumu kabul edecek mi?",
+    "Anahtarları Pazartesi’ye kadar alacak mıyım?",
+    "Taşınmadan önce tamiratlar bitecek mi?",
+    "Kira sözleşmem bu yaz uzatılacak mı?",
+    "Temmuz’dan önce kiracı bulacak mıyım?",
+    "Kursa kabul edilecek miyim?",
+    "Üniversite kredilerimi kabul edecek mi?",
+    "Akşam sınıfında yer alacak mıyım?",
+    "Tez önerim bu dönemde onaylanacak mı?",
+    "Atölye planlandığı gibi yapılacak mı?",
+    "Trenim toplantıdan önce varacak mı?",
+    "Rezervasyonum bugün onaylanacak mı?",
+    "Mayıs’ta birlikte seyahat edecek miyiz?",
+    "Bagajım şehirden ayrılmadan önce gelecek mi?",
+    "Dönüş tarihimi değiştirebilecek miyim?"
+  ],
+  "groups": [
+    "İlişkiler",
+    "İş",
+    "Ev",
+    "Eğitim",
+    "Seyahat"
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "home": "Darmowy horoskop horarny z interpretacją AI",
+  "description": "Zadaj pytanie, wybierz swoje miasto i otrzymaj horarny wykres z wyjaśnieniem AI. Nie jest wymagany data urodzenia ani rejestracja. Darmowe w fazie beta, z ograniczeniami użytkowania.",
+  "free": "Darmowa beta · Bez konta · Obowiązują limity użytkowania",
+  "topics": "Co chciałbyś zbadać?",
+  "guides": "Praktyczne przewodniki",
+  "ask": "Zadaj własne pytanie",
+  "example": "Przykład działania",
+  "chart": "Nowy Jork, 23 października 2026, godz. 12:00 UTC. Jeden stały wykres dla wszystkich ćwiczeń. Dotknij, aby powiększyć.",
+  "limit": "Można sprawdzić pozycje planet. Znaczenia astrologiczne są symboliczne i nie mają ustalonej dokładności prognostycznej.",
+  "next": "Spróbuj następnego",
+  "method": "Domy, planety i aspekty w astrologii horarnej",
+  "read": "Jak krok po kroku czytać horarny wykres",
+  "source": "Obliczenia wykresu",
+  "intro": "Miałem drugą rozmowę kwalifikacyjną. Czy dostanę ofertę tej pracy?",
+  "excerpt": "Mars reprezentuje pytającego. Słońce reprezentuje pracę. Jowisz jest w domu kariery, ale znak na jego granicy mówi, która planeta nim rządzi. Co właściwie obiecał pracodawca?",
+  "labels": [
+    "Pytanie",
+    "Wykres",
+    "Interpretacja",
+    "Wypróbuj",
+    "Pytania według tematu"
+  ],
+  "pages": [
+    [
+      "Darmowy kalkulator horarnego wykresu",
+      "Wpisz swoje pytanie i miasto. Ask Horary używa czasu zgłoszenia do obliczenia wykresu z pozycjami planet, domami i aspektami.",
+      "Czy mieszkanie, które oglądałem, stanie się moim następnym domem?",
+      "Jakiego czasu powinienem użyć?",
+      "Zegar zaczyna działać w momencie zgłoszenia. Wybierz miasto, w którym zadajesz pytanie. Nie jest potrzebna godzina urodzenia. Aby porównać dwa obliczenia, najpierw sprawdź UTC, współrzędne i system domów.",
+      "W tym wykresie pierwszy dom zaczyna się na 7°47′ Skorpiona. Szukaj tego samego stopnia obok ASC. Inne miasto może przesunąć tę granicę, nawet jeśli zegar pokazuje ten sam czas UTC."
+    ],
+    [
+      "Interpretacja horarnego wykresu AI",
+      "Otrzymaj wyjaśnienie w prostym języku wraz z wykresem. Porównaj każde stwierdzenie z wykresem, zanim zdecydujesz, jak bardzo jest przydatne.",
+      "Co powinienem rozważyć przed przyjęciem nowej roli?",
+      "Co właściwie robi AI?",
+      "Swiss Ephemeris oblicza pozycje. Aplikacja wybiera czynniki wykresu, a AI je wyjaśnia. Przydatne jest wybranie jednej planety i znalezienie jej znaku i domu w tabeli.",
+      "Jowisz jest w Lwie w domu 10. To obserwacja wykresu. Nazwanie tego znakiem szansy to interpretacja. Traktuj z ostrożnością każde twierdzenie, że pracodawca zadzwoni jutro."
+    ],
+    [
+      "Horarny wykres relacji",
+      "Zadaj pytanie o konkretną relację. Zobacz, jak pierwszy i siódmy dom służą do badania rozmowy lub możliwego spotkania.",
+      "Czy mój były partner i ja porozmawiamy ponownie w tym miesiącu?",
+      "Co wykres może powiedzieć o partnerze?",
+      "Tradycyjna astrologia horarna przypisuje różne planety dwóm osobom. Użyj tego rozróżnienia, aby oddzielić to, czego chcesz, od tego, co druga osoba naprawdę powiedziała. Wykres nie ujawnia prywatnych myśli.",
+      "Na wschodzie Skorpion, a na przeciwległym punkcie Byk. Mars i Wenus reprezentują dwie strony w tym ćwiczeniu. Przydatne pytanie brzmi, czy obie osoby zgodziły się na rozmowę."
+    ],
+    [
+      "Horarny wykres kariery",
+      "Zbadaj jedno zgłoszenie, rozmowę kwalifikacyjną lub awans. Śledź czynniki wykresu związane z tobą i rolą.",
+      "Czy otrzymam ofertę po ostatniej rozmowie?",
+      "O jaką pracę pytasz?",
+      "Podaj konkretną rolę i następny krok decyzji. Uzyskanie rozmowy, otrzymanie oferty i cieszenie się pracą to trzy różne pytania.",
+      "Lew zaczyna dom 10, więc Słońce reprezentuje rolę. Mars reprezentuje kandydata. Przed interpretacją sprawdź datę odpowiedzi podaną przez menedżera rekrutacji."
+    ],
+    [
+      "Astrologia horarna dla zgubionych przedmiotów",
+      "Przeanalizuj tradycyjny przykład zgubionego przedmiotu i stwórz praktyczny plan poszukiwań. Aplikacja oferuje ogólne odczyty i nie lokalizuje przedmiotów.",
+      "Czy zostawiłem klucze w mieszkaniu po spacerze?",
+      "Od czego zacząć poszukiwania?",
+      "Zapisz ostatnie miejsce, gdzie na pewno miałeś przedmiot. Prześledź trzy kolejne czynności, sprawdzając powierzchnie i kieszenie. Zacznij od dowodów, które możesz zweryfikować.",
+      "W tym przykładzie edukacyjnym dom 2 zaczyna się w Strzelcu. Jego władca Jowisz pojawia się w domu 10. To ćwiczenie manualne. Ask Horary obecnie daje ogólne odczyty zgubionych przedmiotów."
+    ],
+    [
+      "Pytania tak lub nie w astrologii horarnej",
+      "Przekształć szeroką kwestię w jedno pytanie z jasnym wynikiem i ramami czasowymi. Otrzymaj symboliczny odczyt bez gwarancji tak lub nie.",
+      "Czy moja rejestracja na kurs zostanie potwierdzona do piątku?",
+      "Co będzie oznaczać tak?",
+      "Zdefiniuj obserwowalne zdarzenie. E-mail potwierdzający rejestrację różni się od zaakceptowania płatności. Zdecyduj wcześniej, co zrobisz, jeśli nie nadejdzie żadna wiadomość.",
+      "Dla kursu uniwersyteckiego zbadaj dom 9. W tym wykresie Mars jest w tym domu. To powód do refleksji nad własnymi działaniami. Tylko uczelnia może potwierdzić miejsce."
+    ]
+  ],
+  "articles": [
+    [
+      "Czy mój były wróci? Przykład horarnej relacji",
+      "Wiadomość po trzech miesiącach ciszy może wzbudzić dwa pytania naraz. Czy znów porozmawiamy? Czy oboje chcemy odbudować związek? Tutaj badamy pierwsze.",
+      "Zacznij od dwóch osób",
+      "Znajdź ASC po lewej stronie wykresu i podążaj linią poziomą do DSC. Przeciwległe punkty mają ten sam stopień, 7°47′, w Skorpionie i Byku. W tradycyjnym rządzeniu daje to Marsa dla pytającego i Wenus dla byłego partnera.",
+      "Czytaj dwa wiersze osobno",
+      "Mars jest na 14°14′ Lwa w domu 9. Wenus jest na 1°09′ Skorpiona w domu 12. R obok Wenus oznacza pozorny ruch wsteczny. Łatwo odczytać ruch wsteczny jako powrót osoby. Ten skok zmienia opis ruchu w twierdzenie o czyichś zamiarach.",
+      "Zapisz jeden znak wzajemnego zainteresowania, który możesz faktycznie zaobserwować, np. odpowiedź z propozycją spotkania. Jeśli ktoś prosił o przestrzeń, uszanuj tę granicę."
+    ],
+    [
+      "Czy dostanę pracę? Odczyt wykresu rozmowy kwalifikacyjnej",
+      "Wyobraź sobie ostatnią rozmowę w piątek. Rekruter oczekuje decyzji w przyszłym tygodniu. Otwierasz wykres i widzisz Jowisza w dziesiątym domu. Czy to wystarczy, by spodziewać się oferty?",
+      "Znajdź władcę pracy",
+      "Zacznij od linii MC. Znajduje się na 15°27′ Lwa. Słońce rządzi Lwem, więc Słońce reprezentuje pracę. Jowisz na 23°13′ Lwa zajmuje ten dom. Zajmowanie domu i rządzenie nim to różne role.",
+      "Granica warta sprawdzenia",
+      "Mars na 14°14′ Lwa jest zaledwie 1°13′ przed początkiem domu 10. Tabela umieszcza go w domu 9 według geometrii. Niektórzy interpretują planety blisko granicy jako należące do następnego domu. To dobre miejsce, by zapytać, jaką konwencję stosuje odczyt.",
+      "Oddziel zgłoszenie od oferty. Zanotuj oczekiwaną datę odpowiedzi i zaplanuj follow-up. Wykres nie potwierdza decyzji o zatrudnieniu. Trzymaj inne aplikacje otwarte."
+    ],
+    [
+      "Zgubione klucze i drugi dom: ćwiczenie horarne",
+      "Otworzyłeś drzwi, zaniosłeś zakupy do kuchni i zmieniłeś kurtkę. Rano klucze zniknęły. Odtwórz trasę przed otwarciem wykresu.",
+      "Śledź przedmiot",
+      "Jedno tradycyjne ćwiczenie przypisuje rzeczy osobiste do domu 2. Jego granica to 3°27′ Strzelca. Znajdź Jowisza, władcę Strzelca, na 23°13′ Lwa w domu 10. To ćwiczenie manualne. Ask Horary obecnie daje ogólne odczyty zgubionych przedmiotów.",
+      "Sprawdź wskazówkę zamiast zakładać",
+      "Dom 10 często kojarzy się z pracą. Czy mogłeś przenieść klucze do torby na pracę? Sprawdź każdy przedziałek raz. Pusta torba wyklucza ten pomysł. Nie ma powodu, by sprawdzać ją wielokrotnie tylko z powodu symbolu.",
+      "Zrób listę w trzech kolumnach: miejsca, czynności i sprawdzone miejsca. Szukaj kolejno przy drzwiach, torbach na zakupy, podszewce kurtki i koszu na pranie. Zapytaj osoby, które pomagały rozpakowywać, co pamiętają."
+    ],
+    [
+      "25 przykładów pytań horarnych, które możesz dostosować",
+      "Przydatne pytanie opisuje jedną decyzję lub zdarzenie. Zastąp niejasne słowa, takie jak wkrótce, terminem ważnym dla ciebie. Poniższe przykłady są fikcyjne. Wybierz jedno i zmień szczegóły.",
+      "Od pomysłu do pytania",
+      "Na przykład pytanie, czy oferta pracy nadejdzie w tym tygodniu, daje sposób na sprawdzenie wyniku. W przykładowym wykresie Słońce rządzi domem kariery. Zmiana tematu na partnera zmienia władcę na Wenus, nawet przy dokładnie tym samym niebie.",
+      "Pięć grup po pięć",
+      "Wybierz najbliższe sformułowanie. Jeśli twój szkic zawiera dwa wyniki połączone 'i', zachowaj ten, który musisz rozwiązać najpierw.",
+      "Przed wysłaniem usuń pełne imiona i dane identyfikacyjne. Utrzymaj pytanie na tyle konkretne, by rozpoznać odpowiedź."
+    ],
+    [
+      "Jak samodzielnie interpretować horarny wykres za darmo",
+      "Przeczytaj wykres dwa razy. Za pierwszym razem zakryj interpretację i zanotuj tylko to, co możesz zweryfikować. Za drugim razem porównaj notatki z wyjaśnieniem.",
+      "Pierwsze podejście: zrób krótki zapis",
+      "Sprawdź Nowy Jork i 12:00 UTC w przykładzie. Znajdź pierwszy dom na 7°47′ Skorpiona. Zapisz Marsa, jego tradycyjnego władcę. Znajdź Marsa na 14°14′ Lwa w domu 9. Teraz możesz sprawdzić zdanie o pytającym bez interpretowania całego koła.",
+      "Drugie podejście: sprawdź twierdzenie",
+      "Załóżmy, że odczyt mówi, iż Mars rządzi domem 10, bo jest blisko MC. Sprawdź znak przy MC. To Lew, więc Słońce rządzi tym domem. Sama bliskość nie zmienia władztwa. Ta prosta kontrola wychwytuje błędy brzmiące wiarygodnie.",
+      "Narysuj trzy kolumny zatytułowane obserwacja, konwencja i interpretacja. Umieść każde zdanie w kolumnie. Jeśli przewidywany wynik nie ma niezależnego potwierdzenia, pozostaw go jako otwarte pytanie."
+    ]
+  ],
+  "questions": [
+    "Czy ustalimy czas rozmowy w tym tygodniu?",
+    "Czy spotkamy się osobiście przed świętami?",
+    "Czy mój partner zgodzi się zamieszkać razem w tym roku?",
+    "Czy wznowimy kontakt przed moją podróżą?",
+    "Czy rozwiążemy naszą niezgodę dotyczącą przeprowadzki?",
+    "Czy dotrę do drugiej rozmowy?",
+    "Czy usłyszę od rekrutera w tym tygodniu?",
+    "Czy firma przedłuży mój kontrakt w czerwcu?",
+    "Czy moja prośba o przeniesienie zostanie zaakceptowana?",
+    "Czy poprowadzę następny projekt?",
+    "Czy właściciel zaakceptuje moją aplikację?",
+    "Czy otrzymam klucze do poniedziałku?",
+    "Czy naprawy zostaną zakończone przed przeprowadzką?",
+    "Czy mój najem zostanie przedłużony tego lata?",
+    "Czy znajdę najemcę przed lipcem?",
+    "Czy zostanę przyjęty na kurs?",
+    "Czy uczelnia zaakceptuje moje zaliczenia?",
+    "Czy dostanę miejsce na zajęcia wieczorowe?",
+    "Czy mój temat pracy dyplomowej zostanie zatwierdzony w tym semestrze?",
+    "Czy warsztat odbędzie się zgodnie z planem?",
+    "Czy mój pociąg przyjedzie przed spotkaniem?",
+    "Czy moja rezerwacja zostanie dziś potwierdzona?",
+    "Czy pojedziemy razem w maju?",
+    "Czy mój bagaż dotrze przed wyjazdem z miasta?",
+    "Czy będę mógł zmienić datę powrotu?"
+  ],
+  "groups": [
+    "Relacje",
+    "Praca",
+    "Dom",
+    "Nauka",
+    "Podróże"
+  ]
+}

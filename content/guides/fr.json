@@ -1,0 +1,155 @@
+{
+  "home": "Carte d’astrologie horaire gratuite avec interprétation par IA",
+  "description": "Posez une question, choisissez votre ville et obtenez une carte horaire avec une explication par IA. Aucune date de naissance ni inscription requise. Gratuit pendant la phase bêta, soumis à des limites d’utilisation.",
+  "free": "Bêta gratuite · Pas de compte nécessaire · Limites d’utilisation appliquées",
+  "topics": "Que souhaitez-vous explorer ?",
+  "guides": "Guides pratiques",
+  "ask": "Posez votre propre question",
+  "example": "Exemple concret",
+  "chart": "New York, 23 octobre 2026 à 12:00 UTC. Une carte fixe pour tous les exercices. Touchez pour agrandir.",
+  "limit": "Les positions planétaires peuvent être vérifiées. Les significations astrologiques sont symboliques et n’ont pas de précision prédictive établie.",
+  "next": "Essayez ceci ensuite",
+  "method": "Maisons, planètes et aspects en astrologie horaire",
+  "read": "Comment lire une carte horaire étape par étape",
+  "source": "Calculs de la carte",
+  "intro": "J’ai passé un second entretien. Vais-je recevoir une offre pour ce poste ?",
+  "excerpt": "Mars représente la personne qui pose la question. Le Soleil représente le poste. Jupiter est dans la maison de la carrière, mais le signe à sa frontière indique quelle planète la gouverne. Qu’a réellement promis l’employeur ?",
+  "labels": [
+    "Question",
+    "Carte",
+    "Interprétation",
+    "Essayez",
+    "Questions par thème"
+  ],
+  "pages": [
+    [
+      "Calculateur gratuit de carte horaire",
+      "Entrez votre question et votre ville. Ask Horary utilise l’heure de soumission pour calculer une carte avec les positions planétaires, les maisons et les aspects.",
+      "L’appartement que j’ai visité deviendra-t-il mon prochain domicile ?",
+      "Quelle heure dois-je utiliser ?",
+      "Le chronomètre démarre à la soumission. Choisissez la ville où vous posez la question. Aucune heure de naissance nécessaire. Pour comparer deux calculs, vérifiez d’abord UTC, les coordonnées et le système de maisons.",
+      "Dans cette carte, la première maison commence à 7°47′ Scorpion. Cherchez le même degré à côté de l’ASC. Une autre ville peut déplacer cette frontière même si l’horloge indique la même heure UTC."
+    ],
+    [
+      "Interprétation IA de la carte horaire",
+      "Obtenez une explication claire en langage simple avec votre carte. Comparez chaque affirmation avec la carte avant de juger de son utilité.",
+      "Que dois-je considérer avant d’accepter ce nouveau poste ?",
+      "Que fait réellement l’IA ?",
+      "Swiss Ephemeris calcule les positions. L’application sélectionne les facteurs de la carte et l’IA les explique. Un contrôle utile est de choisir une planète et de trouver son signe et sa maison dans le tableau.",
+      "Jupiter est en Lion en maison 10. C’est une observation de la carte. Dire que c’est un signe d’opportunité est une interprétation. Prenez avec prudence toute affirmation selon laquelle un employeur appellera demain."
+    ],
+    [
+      "Carte horaire relationnelle",
+      "Posez une question sur une relation spécifique. Voyez comment les première et septième maisons servent à explorer une conversation ou une possible réconciliation.",
+      "Mon ex et moi parlerons-nous à nouveau ce mois-ci ?",
+      "Que peut révéler une carte sur un partenaire ?",
+      "L’astrologie horaire traditionnelle attribue différentes planètes aux deux personnes. Utilisez cette distinction pour séparer ce que vous voulez de ce que l’autre personne a réellement dit. Une carte ne peut pas révéler les pensées privées.",
+      "Le Scorpion est à l’Ascendant et le Taureau est en face. Mars et Vénus représentent les deux parties dans cet exercice. La question utile est de savoir si les deux ont accepté de parler."
+    ],
+    [
+      "Carte horaire carrière",
+      "Explorez une candidature, un entretien ou une promotion. Suivez les facteurs de la carte associés à vous et au poste.",
+      "Vais-je recevoir une offre après mon dernier entretien ?",
+      "De quel poste s’agit-il ?",
+      "Nommez un poste précis et la prochaine décision. Obtenir un entretien, recevoir une offre et apprécier le travail sont trois questions différentes.",
+      "Le Lion commence la maison 10, donc le Soleil représente le poste. Mars représente le candidat. Avant d’interpréter l’un ou l’autre, vérifiez la date donnée par le responsable du recrutement pour une réponse."
+    ],
+    [
+      "Astrologie horaire pour objets perdus",
+      "Explorez un exemple traditionnel d’objet perdu et construisez un plan de recherche pratique. L’application offre une lecture générale et ne peut pas localiser les objets.",
+      "Ai-je laissé mes clés dans l’appartement après ma promenade ?",
+      "Par où commencer la recherche ?",
+      "Notez le dernier endroit où vous aviez certainement l’objet. Retracez les trois actions suivantes, en vérifiant les surfaces et poches utilisées. Commencez par des preuves vérifiables.",
+      "Dans cet exemple pédagogique, la maison 2 commence en Sagittaire. Son maître Jupiter apparaît en maison 10. Un sac de travail est un rappel possible à vérifier, jamais un lieu détecté par l’application."
+    ],
+    [
+      "Questions oui/non en astrologie horaire",
+      "Transformez une préoccupation large en une question claire avec un résultat et un délai précis. Obtenez une lecture symbolique sans oui ou non garanti.",
+      "Mon inscription au cours sera-t-elle confirmée d’ici vendredi ?",
+      "Qu’est-ce qui compterait comme un oui ?",
+      "Définissez un événement observable. Un email confirmant l’inscription n’est pas la même chose qu’un paiement accepté. Décidez à l’avance ce que vous ferez si aucun message n’arrive.",
+      "Pour un cours universitaire, examinez la maison 9. Dans cette carte, Mars est dans cette maison. Cela invite à réfléchir à vos propres actions. Seule l’université peut confirmer votre place."
+    ]
+  ],
+  "articles": [
+    [
+      "Mon ex reviendra-t-il ? Exemple d’horoscope relationnel",
+      "Un message après trois mois de silence peut soulever deux questions à la fois. Allons-nous reparler ? Voulons-nous tous les deux reconstruire la relation ? Ici, nous examinons la première.",
+      "Commencez avec deux personnes",
+      "Trouvez l’ASC à gauche de la carte et suivez la ligne horizontale jusqu’au DSC. Les points opposés ont le même degré, 7°47′, en Scorpion et Taureau. Dans la gouvernance traditionnelle, cela donne Mars pour la personne qui pose la question et Vénus pour l’ex-partenaire.",
+      "Lisez les deux lignes séparément",
+      "Mars est à 14°14′ Lion en maison 9. Vénus est à 1°09′ Scorpion en maison 12. Le R à côté de Vénus signifie un mouvement apparent rétrograde. Il est tentant de lire ce mouvement à rebours comme un retour de la personne. Ce saut transforme une description de mouvement en une affirmation sur les intentions.",
+      "Notez un signe d’intérêt mutuel que vous pouvez réellement observer, comme une réponse proposant un rendez-vous. Si quelqu’un a demandé de l’espace, respectez cette limite."
+    ],
+    [
+      "Obtiendrai-je le poste ? Lecture d’une carte d’entretien",
+      "Imaginez un dernier entretien vendredi. Le recruteur attend une décision la semaine suivante. Vous ouvrez la carte et voyez Jupiter dans la dixième maison. Est-ce suffisant pour espérer une offre ?",
+      "Trouvez le maître du poste",
+      "Commencez à la ligne marquée MC. Elle tombe à 15°27′ Lion. Le Soleil gouverne le Lion, donc le Soleil représente le poste. Jupiter à 23°13′ Lion occupe cette maison. Occuper une maison et la gouverner sont des rôles différents.",
+      "Une frontière à vérifier",
+      "Mars à 14°14′ Lion tombe juste 1°13′ avant le début de la dixième maison. Le tableau le place en maison 9 par géométrie. Certains lecteurs interprètent les planètes proches d’une frontière dans la maison suivante. C’est un bon moment pour demander quelle convention est utilisée.",
+      "Séparez la candidature de l’offre. Notez la date de réponse attendue et planifiez un suivi. Une carte ne peut pas confirmer une décision d’embauche. Gardez d’autres candidatures ouvertes."
+    ],
+    [
+      "Clés perdues et maison 2 : un exercice horaire",
+      "Vous avez déverrouillé la porte d’entrée, porté les courses dans la cuisine et changé de veste. Au matin, vos clés ont disparu. Reconstituez le trajet avant d’ouvrir une carte.",
+      "Suivez l’objet",
+      "Un exercice traditionnel assigne les effets personnels à la maison 2. Sa frontière ici est 3°27′ Sagittaire. Trouvez Jupiter, maître du Sagittaire, à 23°13′ Lion en maison 10. C’est un exercice manuel. Ask Horary donne actuellement une lecture générale pour les objets perdus.",
+      "Testez un indice au lieu de le supposer",
+      "La maison 10 est souvent associée au travail. Auriez-vous pu déplacer les clés dans votre sac de travail ? Vérifiez chaque compartiment une fois. Un sac vide exclut cette idée. Il n’y a pas de raison de continuer à vérifier juste à cause d’un symbole.",
+      "Faites une liste en trois colonnes des lieux, actions et endroits vérifiés. Cherchez la porte, les sacs de courses, la doublure de la veste et le panier à linge dans cet ordre. Demandez à ceux qui ont aidé à déballer ce dont ils se souviennent."
+    ],
+    [
+      "25 exemples de questions horaires à adapter",
+      "Une question utile décrit une décision ou un événement unique. Remplacez les mots vagues comme bientôt par une échéance qui compte pour vous. Les exemples ci-dessous sont fictifs. Choisissez-en un et modifiez les détails.",
+      "D’une idée à une question",
+      "Par exemple, demander si une offre d’emploi arrivera cette semaine vous donne un moyen de vérifier le résultat. Dans la carte d’exemple, le Soleil gouverne la maison de la carrière. Changer le sujet pour un partenaire change le maître en Vénus, même avec exactement le même ciel.",
+      "Cinq groupes de cinq",
+      "Choisissez la formulation la plus proche. Si votre brouillon inclut deux résultats liés par et, gardez celui que vous devez traiter en premier.",
+      "Avant de soumettre, retirez les noms complets et détails identifiants. Gardez la question assez précise pour reconnaître une réponse."
+    ],
+    [
+      "Comment interpréter vous-même une carte horaire gratuitement",
+      "Lisez une carte deux fois. La première fois, couvrez l’interprétation et notez seulement ce que vous pouvez vérifier. La deuxième fois, comparez ces notes avec l’explication.",
+      "Premier passage : faites un court relevé",
+      "Vérifiez New York et 12:00 UTC dans l’exemple. Trouvez la première maison à 7°47′ Scorpion. Notez Mars, son maître traditionnel. Localisez Mars à 14°14′ Lion en maison 9. Vous pouvez maintenant vérifier une phrase sur la personne qui pose la question sans interpréter toute la roue.",
+      "Deuxième passage : vérifiez une affirmation",
+      "Supposez qu’une lecture dit que Mars gouverne la maison 10 parce qu’il est proche du MC. Vérifiez le signe au MC. C’est le Lion, donc le Soleil gouverne cette maison. La proximité seule ne change pas la gouvernance. Cette vérification simple détecte une erreur plausible.",
+      "Tracez trois colonnes intitulées observation, convention et interprétation. Placez chaque phrase dans une colonne. Si un résultat prédit n’a pas de support indépendant, laissez-le comme une question ouverte."
+    ]
+  ],
+  "questions": [
+    "Trouverons-nous un moment pour parler cette semaine ?",
+    "Nous verrons-nous en personne avant les vacances ?",
+    "Mon partenaire acceptera-t-il qu’on emménage ensemble cette année ?",
+    "Reprendrons-nous contact avant mon voyage ?",
+    "Résoudrons-nous notre désaccord sur le déménagement ?",
+    "Atteindrai-je le second entretien ?",
+    "Aurais-je des nouvelles du recruteur cette semaine ?",
+    "L’entreprise renouvellera-t-elle mon contrat en juin ?",
+    "Ma demande de mutation sera-t-elle acceptée ?",
+    "Dirigerai-je le prochain projet ?",
+    "Le propriétaire acceptera-t-il ma candidature ?",
+    "Recevrai-je les clés d’ici lundi ?",
+    "Les réparations seront-elles terminées avant mon déménagement ?",
+    "Mon bail sera-t-il prolongé cet été ?",
+    "Trouverai-je un locataire avant juillet ?",
+    "Serai-je admis au cours ?",
+    "L’université acceptera-t-elle mes crédits ?",
+    "Obtiendrai-je une place en cours du soir ?",
+    "Ma proposition de thèse sera-t-elle approuvée ce semestre ?",
+    "L’atelier aura-t-il lieu comme prévu ?",
+    "Mon train arrivera-t-il avant la réunion ?",
+    "Ma réservation sera-t-elle confirmée aujourd’hui ?",
+    "Voyagerons-nous ensemble en mai ?",
+    "Mes bagages arriveront-ils avant mon départ de la ville ?",
+    "Pourrai-je changer la date de mon retour ?"
+  ],
+  "groups": [
+    "Relations",
+    "Travail",
+    "Logement",
+    "Études",
+    "Voyage"
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "home": "Gratis uurhoekastrologie kaart met AI-interpretatie",
+  "description": "Stel een vraag, kies je stad en ontvang een uurhoekkaart met een AI-uitleg. Geen geboortedatum of registratie nodig. Gratis tijdens beta, met gebruikslimieten.",
+  "free": "Gratis beta · Geen account nodig · Gebruikslimieten van toepassing",
+  "topics": "Wat wil je onderzoeken?",
+  "guides": "Praktische handleidingen",
+  "ask": "Stel je eigen vraag",
+  "example": "Uitgewerkt voorbeeld",
+  "chart": "New York, 23 oktober 2026 om 12:00 UTC. Eén vaste kaart voor alle oefeningen. Tik om te vergroten.",
+  "limit": "Planetenposities kunnen worden gecontroleerd. Astrologische betekenissen zijn symbolisch en hebben geen bewezen voorspellende nauwkeurigheid.",
+  "next": "Probeer dit daarna",
+  "method": "Huizen, planeten en aspecten in uurhoekastrologie",
+  "read": "Hoe lees je een uurhoekkaart stap voor stap",
+  "source": "Kaartberekeningen",
+  "intro": "Ik had een tweede sollicitatiegesprek. Krijg ik een aanbod voor deze baan?",
+  "excerpt": "Mars vertegenwoordigt de vrager. De Zon staat voor de baan. Jupiter staat in het carrièrehuis, maar het teken op de grens vertelt welke planeet het regeert. Wat heeft de werkgever eigenlijk beloofd?",
+  "labels": [
+    "Vraag",
+    "Kaart",
+    "Interpretatie",
+    "Probeer het",
+    "Vragen per onderwerp"
+  ],
+  "pages": [
+    [
+      "Gratis uurhoekkaart calculator",
+      "Voer je vraag en stad in. Ask Horary gebruikt het tijdstip van inzending om een kaart te berekenen met planetenposities, huizen en aspecten.",
+      "Wordt het appartement dat ik bezichtigde mijn volgende thuis?",
+      "Welke tijd moet ik gebruiken?",
+      "De klok start bij inzending. Kies de stad waar je de vraag stelt. Geen geboortetijd nodig. Om twee berekeningen te vergelijken, controleer eerst UTC, coördinaten en het huizensysteem.",
+      "In deze kaart begint het eerste huis op 7°47′ Schorpioen. Zoek dezelfde graad naast ASC. Een andere stad kan deze grens verplaatsen, zelfs als de klok dezelfde UTC-tijd aangeeft."
+    ],
+    [
+      "AI-interpretatie van uurhoekkaart",
+      "Ontvang een begrijpelijke uitleg naast je kaart. Vergelijk elke uitspraak met de kaart voordat je beslist hoe bruikbaar deze is.",
+      "Waar moet ik aan denken voordat ik de nieuwe functie accepteer?",
+      "Wat doet de AI eigenlijk?",
+      "Swiss Ephemeris berekent de posities. De app selecteert kaartfactoren en de AI legt ze uit. Een nuttige controle is om één planeet te kiezen en het teken en huis in de tabel te vinden.",
+      "Jupiter staat in Leeuw in huis 10. Dat is een observatie van de kaart. Het een teken van kans noemen is een interpretatie. Wees voorzichtig met beweringen dat een werkgever morgen belt."
+    ],
+    [
+      "Relatie uurhoekkaart",
+      "Vraag over een specifieke relatie. Zie hoe het eerste en zevende huis worden gebruikt om een gesprek of mogelijke hereniging te onderzoeken.",
+      "Zullen mijn ex en ik deze maand weer praten?",
+      "Wat kan een kaart over een partner vertellen?",
+      "Traditionele uurhoekastrologie wijst verschillende planeten toe aan de twee personen. Gebruik dat onderscheid om te scheiden wat jij wilt van wat de ander daadwerkelijk heeft gezegd. Een kaart kan geen privégedachten onthullen.",
+      "Schorpioen rijst op en Stier zit tegenover. Mars en Venus vertegenwoordigen de twee kanten in deze oefening. De nuttige vraag is of beide personen hebben ingestemd om te praten."
+    ],
+    [
+      "Carrière uurhoekkaart",
+      "Onderzoek een sollicitatie, interview of promotie. Volg de kaartfactoren die bij jou en de functie horen.",
+      "Krijg ik een aanbod na mijn laatste sollicitatiegesprek?",
+      "Over welke baan vraag je?",
+      "Noem een specifieke functie en de volgende beslissing. Een interview krijgen, een aanbod ontvangen en plezier hebben in het werk zijn drie verschillende vragen.",
+      "Leeuw begint huis 10, dus de Zon vertegenwoordigt de functie. Mars vertegenwoordigt de sollicitant. Controleer voor interpretatie de datum die de hiring manager gaf voor een antwoord."
+    ],
+    [
+      "Uurhoekastrologie voor verloren voorwerpen",
+      "Bekijk een traditioneel voorbeeld van verloren voorwerpen en maak een praktisch zoekplan. De app biedt een algemene lezing en kan geen objecten lokaliseren.",
+      "Heb ik mijn sleutels in het appartement laten liggen na mijn wandeling?",
+      "Waar moet ik beginnen met zoeken?",
+      "Schrijf de laatste plek op waar je het voorwerp zeker had. Volg de volgende drie acties en controleer de oppervlakken en zakken die je gebruikte. Begin met bewijs dat je kunt verifiëren.",
+      "In dit lesvoorbeeld begint huis 2 in Boogschutter. De heerser Jupiter verschijnt in huis 10. Dit is een handmatige oefening. Ask Horary geeft momenteel een algemene lezing voor verloren voorwerpen."
+    ],
+    [
+      "Ja of nee vragen in uurhoekastrologie",
+      "Maak van een brede zorg één vraag met een duidelijk resultaat en tijdsbestek. Krijg een symbolische lezing zonder gegarandeerd ja of nee.",
+      "Wordt mijn cursusinschrijving bevestigd voor vrijdag?",
+      "Wat telt als een ja?",
+      "Definieer een observeerbare gebeurtenis. Een e-mail die inschrijving bevestigt is anders dan betaling die is geaccepteerd. Bepaal vooraf wat je doet als er geen bericht komt.",
+      "Voor een universitaire cursus bekijk je huis 9. In deze kaart staat Mars in dat huis. Het geeft een reden om je eigen acties te overwegen. Alleen de universiteit kan je plek bevestigen."
+    ]
+  ],
+  "articles": [
+    [
+      "Komt mijn ex terug? Een relatie uurhoekvoorbeeld",
+      "Een bericht na drie maanden stilte kan twee vragen tegelijk oproepen. Zullen we weer praten? Willen we allebei de relatie herstellen? Hier onderzoeken we de eerste.",
+      "Begin met twee personen",
+      "Vind ASC links op de kaart en volg de horizontale lijn naar DSC. De tegenoverliggende punten hebben dezelfde graad, 7°47′, in Schorpioen en Stier. In traditionele heerschappij geeft dat Mars voor de vrager en Venus voor de ex-partner.",
+      "Lees de twee rijen apart",
+      "Mars staat op 14°14′ Leeuw in huis 9. Venus staat op 1°09′ Schorpioen in huis 12. De R naast Venus betekent schijnbare retrograde beweging. Het is verleidelijk om achteruitgang te lezen als iemand die terugkomt. Die sprong verandert een bewegingsbeschrijving in een bewering over intenties.",
+      "Noteer één teken van wederzijdse interesse die je daadwerkelijk kunt waarnemen, zoals een antwoord met een voorstel om af te spreken. Als iemand om ruimte heeft gevraagd, respecteer die grens."
+    ],
+    [
+      "Krijg ik de baan? Een interviewkaart lezen",
+      "Stel je een laatste sollicitatiegesprek voor op vrijdag. De recruiter verwacht volgende week een beslissing. Je opent de kaart en ziet Jupiter in het tiende huis. Is dat genoeg om een aanbod te verwachten?",
+      "Vind de heerser van de baan",
+      "Begin bij de lijn gemarkeerd MC. Die valt op 15°27′ Leeuw. De Zon regeert Leeuw, dus de Zon staat voor de baan. Jupiter op 23°13′ Leeuw staat in dat huis. Een huis bezetten en het regeren zijn verschillende rollen.",
+      "Een grens om te controleren",
+      "Mars op 14°14′ Leeuw valt net 1°13′ voor het tiende huis begint. De tabel plaatst het geometrisch in huis 9. Sommige lezers interpreteren planeten dicht bij een grens in het volgende huis. Dit is een goed moment om te vragen welke conventie een lezing gebruikt.",
+      "Scheiding tussen sollicitatie en aanbod. Noteer de verwachte antwoorddatum en plan een vervolg. Een kaart kan een aanstellingsbeslissing niet bevestigen. Houd andere sollicitaties open."
+    ],
+    [
+      "Verloren sleutels en het tweede huis: een uurhookoefening",
+      "Je opende de voordeur, bracht boodschappen naar de keuken en verwisselde je jas. ’s Ochtends waren je sleutels weg. Reconstrueer de route voordat je een kaart opent.",
+      "Volg het voorwerp",
+      "Een traditionele oefening wijst persoonlijke bezittingen toe aan huis 2. De grens is hier 3°27′ Boogschutter. Vind Jupiter, de heerser van Boogschutter, op 23°13′ Leeuw in huis 10. Dit is een handmatige oefening. Ask Horary geeft momenteel een algemene lezing voor verloren voorwerpen.",
+      "Test een aanwijzing in plaats van het aan te nemen",
+      "Huis 10 wordt vaak geassocieerd met werk. Zou je de sleutels in je werk tas kunnen hebben gelegd? Controleer elk vakje één keer. Een lege tas sluit dat idee uit. Er is geen reden om het steeds opnieuw te controleren alleen vanwege een symbool.",
+      "Maak een lijst met drie kolommen: plaatsen, acties en gecontroleerde plekken. Zoek de deur, boodschappentassen, jasvoering en wasmand in die volgorde. Vraag aan wie hielp uitpakken wat ze zich herinneren."
+    ],
+    [
+      "25 voorbeelden van uurhoekvragen die je kunt aanpassen",
+      "Een nuttige vraag beschrijft één beslissing of gebeurtenis. Vervang vage woorden als binnenkort door een deadline die voor jou telt. De voorbeelden hieronder zijn fictief. Kies er één en pas de details aan.",
+      "Van idee naar vraag",
+      "Bijvoorbeeld vragen of een baan deze week wordt aangeboden geeft je een manier om het resultaat te controleren. In de voorbeeldkaart regeert de Zon het carrièrehuis. Het onderwerp veranderen naar een partner verandert de heerser in Venus, zelfs met exact dezelfde hemel.",
+      "Vijf groepen van vijf",
+      "Kies de dichtstbijzijnde formulering. Als je concept twee uitkomsten met en verbindt, houd dan degene die je eerst moet aanpakken.",
+      "Verwijder voor inzending volledige namen en herkenbare details. Houd de vraag specifiek genoeg om een antwoord te herkennen."
+    ],
+    [
+      "Hoe interpreteer je zelf gratis een uurhoekkaart",
+      "Lees een kaart twee keer. De eerste keer dek je de interpretatie af en noteer je alleen wat je kunt verifiëren. De tweede keer vergelijk je die notities met de uitleg.",
+      "Eerste ronde: maak een korte aantekening",
+      "Controleer New York en 12:00 UTC in het voorbeeld. Vind het eerste huis op 7°47′ Schorpioen. Schrijf Mars op, de traditionele heerser. Vind Mars op 14°14′ Leeuw in huis 9. Je kunt nu een zin over de vrager controleren zonder het hele wiel te interpreteren.",
+      "Tweede ronde: controleer een bewering",
+      "Stel dat een lezing zegt dat Mars huis 10 regeert omdat het dicht bij MC staat. Controleer het teken bij MC. Het is Leeuw, dus de Zon regeert dat huis. Alleen nabijheid verandert de heerschappij niet. Deze simpele controle vangt een plausibele fout.",
+      "Teken drie kolommen met de koppen observatie, conventie en interpretatie. Plaats elke zin in een kolom. Als een voorspelde uitkomst geen onafhankelijke steun heeft, laat het dan als open vraag staan."
+    ]
+  ],
+  "questions": [
+    "Zullen we het eens worden over een tijd om deze week te praten?",
+    "Zullen we elkaar persoonlijk ontmoeten voor de feestdagen?",
+    "Zal mijn partner instemmen om dit jaar samen te gaan wonen?",
+    "Zullen we het contact hervatten voor mijn reis?",
+    "Zullen we onze onenigheid over de verhuizing oplossen?",
+    "Bereik ik het tweede sollicitatiegesprek?",
+    "Hoor ik deze week iets van de recruiter?",
+    "Verlengt het bedrijf mijn contract in juni?",
+    "Wordt mijn verzoek om overplaatsing geaccepteerd?",
+    "Leid ik het volgende project?",
+    "Accepteert de verhuurder mijn aanvraag?",
+    "Ontvang ik de sleutels voor maandag?",
+    "Zijn de reparaties klaar voordat ik verhuis?",
+    "Wordt mijn huurcontract deze zomer verlengd?",
+    "Vind ik een huurder voor juli?",
+    "Word ik toegelaten tot de cursus?",
+    "Accepteert de universiteit mijn studiepunten?",
+    "Krijg ik een plek in de avondklas?",
+    "Wordt mijn scriptievoorstel dit semester goedgekeurd?",
+    "Gaat de workshop door zoals gepland?",
+    "Komt mijn trein aan voor de vergadering?",
+    "Wordt mijn reservering vandaag bevestigd?",
+    "Reizen we samen in mei?",
+    "Komt mijn bagage aan voordat ik de stad verlaat?",
+    "Kan ik mijn terugkeerdatum wijzigen?"
+  ],
+  "groups": [
+    "Relaties",
+    "Werk",
+    "Thuis",
+    "Studie",
+    "Reizen"
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "home": "Kostenloses Fragehoroskop mit KI-Deutung",
+  "description": "Stelle eine Frage, wähle deine Stadt und erhalte ein Stundenhoroskop mit einer KI-Erklärung. Kein Geburtsdatum oder Registrierung erforderlich. Während der Beta-Phase kostenlos, Nutzungslimits gelten.",
+  "free": "Kostenlose Beta · Kein Konto nötig · Nutzungslimits gelten",
+  "topics": "Was möchtest du erkunden?",
+  "guides": "Praktische Anleitungen",
+  "ask": "Stelle deine eigene Frage",
+  "example": "Beispiel mit Erklärung",
+  "chart": "New York, 23. Oktober 2026 um 12:00 UTC. Ein festes Horoskop für alle Übungen. Zum Vergrößern tippen.",
+  "limit": "Planetarische Positionen können geprüft werden. Astrologische Bedeutungen sind symbolisch und besitzen keine gesicherte Vorhersagegenauigkeit.",
+  "next": "Probiere als Nächstes",
+  "method": "Häuser, Planeten und Aspekte in der Stundenastrologie",
+  "read": "Wie man ein Stundenhoroskop Schritt für Schritt liest",
+  "source": "Berechnung der Horoskope",
+  "intro": "Ich hatte ein zweites Vorstellungsgespräch. Bekomme ich ein Jobangebot?",
+  "excerpt": "Mars steht für die fragende Person. Die Sonne symbolisiert die Stelle. Jupiter befindet sich im Karrierehaus, aber das Zeichen an seiner Grenze zeigt, welcher Planet es beherrscht. Was hat der Arbeitgeber tatsächlich versprochen?",
+  "labels": [
+    "Frage",
+    "Horoskop",
+    "Deutung",
+    "Ausprobieren",
+    "Fragen nach Thema"
+  ],
+  "pages": [
+    [
+      "Stundenastrologie: Fragehoroskop kostenlos berechnen",
+      "Gib deine Frage und Stadt ein. Ask Horary nutzt die Eingabezeit, um ein Horoskop mit Planetenpositionen, Häusern und Aspekten zu berechnen.",
+      "Wird die Wohnung, die ich besichtigt habe, mein nächstes Zuhause?",
+      "Welche Zeit soll ich verwenden?",
+      "Die Uhr startet bei der Eingabe. Wähle die Stadt, in der du fragst. Keine Geburtszeit nötig. Zum Vergleichen von zwei Berechnungen prüfe zuerst UTC, Koordinaten und das Häusersystem.",
+      "In diesem Horoskop beginnt das erste Haus bei 7°47′ Skorpion. Suche denselben Grad neben ASC. Eine andere Stadt kann diese Grenze verschieben, auch wenn die Uhr dieselbe UTC-Zeit anzeigt."
+    ],
+    [
+      "KI-Interpretation des Stundenhoroskops",
+      "Erhalte eine verständliche Erklärung zu deinem Horoskop. Vergleiche jede Aussage mit dem Horoskop, bevor du entscheidest, wie hilfreich sie ist.",
+      "Was sollte ich bedenken, bevor ich die neue Stelle annehme?",
+      "Was macht die KI eigentlich?",
+      "Die Swiss Ephemeris berechnet die Positionen. Die App wählt Horoskopfaktoren aus und die KI erklärt sie. Ein nützlicher Check ist, einen Planeten zu wählen und sein Zeichen und Haus in der Tabelle zu finden.",
+      "Jupiter steht im Löwen im 10. Haus. Das ist eine Horoskopbeobachtung. Es als Zeichen für eine Chance zu sehen, ist eine Interpretation. Behauptungen, dass ein Arbeitgeber morgen anruft, solltest du mit Vorsicht behandeln."
+    ],
+    [
+      "Stundenhoroskop für Beziehungen",
+      "Frag nach einer bestimmten Beziehung. Sieh, wie das erste und siebte Haus genutzt werden, um ein Gespräch oder ein mögliches Wiedersehen zu untersuchen.",
+      "Werden mein Ex-Partner und ich diesen Monat wieder sprechen?",
+      "Was kann mir ein Horoskop über einen Partner sagen?",
+      "Die traditionelle Stundenastrologie ordnet den beiden Personen unterschiedliche Planeten zu. Nutze diese Unterscheidung, um zu trennen, was du willst, von dem, was die andere Person tatsächlich gesagt hat. Ein Horoskop kann keine privaten Gedanken offenbaren.",
+      "Skorpion steigt auf, gegenüber liegt Stier. Mars und Venus repräsentieren die beiden Seiten in dieser Fragestellung. Die wichtige Frage ist, ob beide Personen zugestimmt haben, zu sprechen."
+    ],
+    [
+      "Karriere-Stundenhoroskop",
+      "Untersuche eine Bewerbung, ein Vorstellungsgespräch oder eine Beförderung. Verfolge die Horoskopfaktoren, die dich und die Stelle betreffen.",
+      "Werde ich nach meinem letzten Vorstellungsgespräch ein Angebot erhalten?",
+      "Für welche Stelle fragst du?",
+      "Nenne eine konkrete Position und die nächste Entscheidung. Ein Vorstellungsgespräch bekommen, ein Angebot erhalten und die Arbeit genießen sind drei verschiedene Fragen.",
+      "Löwe beginnt Haus 10, daher steht die Sonne für die Stelle. Mars repräsentiert den Bewerber. Bevor du interpretierst, prüfe das Datum, das der Personalchef für eine Antwort genannt hat."
+    ],
+    [
+      "Stundenastrologie bei verlorenen Gegenständen",
+      "Untersuche ein klassisches Beispiel und erstelle einen praktischen Suchplan. Die App bietet eine allgemeine Deutung und kann keine Objekte lokalisieren.",
+      "Habe ich nach meinem Spaziergang meine Schlüssel in der Wohnung liegen lassen?",
+      "Wo soll ich mit der Suche beginnen?",
+      "Schreibe den letzten Ort auf, an dem du den Gegenstand sicher hattest. Verfolge die nächsten drei Schritte und prüfe die Oberflächen und Taschen, die du benutzt hast. Starte mit überprüfbaren Hinweisen.",
+      "In diesem Lehrbeispiel beginnt Haus 2 im Schützen. Sein Herrscher Jupiter steht im 10. Haus. Eine Arbeitstasche ist ein möglicher Hinweis zum Prüfen, niemals ein vom Programm erkannter Ort."
+    ],
+    [
+      "Ja-oder-Nein-Fragen in der Stundenastrologie",
+      "Formuliere ein breites Anliegen als eine Frage mit klarem Ergebnis und Zeitrahmen. Erhalte eine symbolische Deutung ohne garantiertes Ja oder Nein.",
+      "Wird meine Kursanmeldung bis Freitag bestätigt?",
+      "Was würde als Ja gelten?",
+      "Definiere ein beobachtbares Ereignis. Eine E-Mail mit Anmeldebestätigung ist etwas anderes als die Annahme der Zahlung. Entscheide vorher, was du tust, falls keine Nachricht kommt.",
+      "Für einen Universitätskurs prüfe Haus 9. In diesem Horoskop steht Mars dort. Das gibt Anlass, über dein eigenes Handeln nachzudenken. Nur die Universität kann deinen Platz bestätigen."
+    ]
+  ],
+  "articles": [
+    [
+      "Kommt mein Ex zurück? Ein Beispiel für ein Beziehungs-Stundenhoroskop",
+      "Eine Nachricht nach drei Monaten Schweigen kann zwei Fragen aufwerfen. Werden wir wieder sprechen? Wollen wir beide die Beziehung wieder aufbauen? Hier betrachten wir die erste Frage.",
+      "Beginne mit zwei Personen",
+      "Finde den ASC links im Horoskop und folge der horizontalen Linie zum DSC. Die gegenüberliegenden Punkte haben denselben Grad, 7°47′, in Skorpion und Stier. Nach traditioneller Herrschaft steht Mars für die fragende Person und Venus für den Ex-Partner.",
+      "Lies die beiden Zeilen getrennt",
+      "Mars steht bei 14°14′ Löwe im 9. Haus. Venus bei 1°09′ Skorpion im 12. Haus. Das R neben Venus bedeutet scheinbare Rückläufigkeit. Es ist verlockend, Rückläufigkeit als Rückkehr einer Person zu deuten. Das verwandelt eine Bewegungsbeschreibung in eine Aussage über Absichten.",
+      "Notiere ein Zeichen gegenseitigen Interesses, das du tatsächlich beobachten könntest, z. B. eine Antwort mit Terminvorschlag. Wenn jemand um Abstand gebeten hat, respektiere diese Grenze."
+    ],
+    [
+      "Bekomme ich den Job? Deutung eines Vorstellungsgesprächs-Horoskops",
+      "Stell dir ein finales Vorstellungsgespräch am Freitag vor. Der Personalverantwortliche erwartet nächste Woche eine Entscheidung. Du öffnest das Horoskop und siehst Jupiter im 10. Haus. Reicht das für ein Angebot?",
+      "Finde den Herrscher der Stelle",
+      "Beginne bei der Linie MC. Sie liegt bei 15°27′ Löwe. Die Sonne herrscht über Löwe, daher steht die Sonne für die Stelle. Jupiter bei 23°13′ Löwe befindet sich in diesem Haus. Hausbesetzung und Herrschaft sind unterschiedliche Rollen.",
+      "Eine Grenze, die geprüft werden sollte",
+      "Mars bei 14°14′ Löwe liegt nur 1°13′ vor dem Beginn des 10. Hauses. Die Tabelle ordnet ihn geometrisch dem 9. Haus zu. Manche Leser interpretieren Planeten nahe einer Grenze als zum folgenden Haus gehörig. Hier lohnt sich die Frage, welche Konvention verwendet wird.",
+      "Trenne Bewerbung und Angebot. Notiere das erwartete Antwortdatum und plane eine Nachverfolgung. Ein Horoskop kann eine Einstellungsentscheidung nicht bestätigen. Halte andere Bewerbungen offen."
+    ],
+    [
+      "Verlorene Schlüssel und das zweite Haus: eine Stundenastrologie-Übung",
+      "Du hast die Haustür aufgeschlossen, Einkäufe in die Küche getragen und deine Jacke gewechselt. Am Morgen sind deine Schlüssel weg. Rekonstruiere den Weg, bevor du ein Horoskop öffnest.",
+      "Folge dem Gegenstand",
+      "Eine traditionelle Übung ordnet persönliche Gegenstände dem 2. Haus zu. Seine Grenze liegt hier bei 3°27′ Schütze. Finde Jupiter, den Herrscher des Schützen, bei 23°13′ Löwe im 10. Haus. Das ist eine manuelle Übung. Ask Horary gibt für verlorene Gegenstände nur eine allgemeine Deutung.",
+      "Teste einen Hinweis, statt ihn anzunehmen",
+      "Haus 10 wird oft mit Arbeit assoziiert. Könntest du die Schlüssel in deine Arbeitstasche gelegt haben? Prüfe jedes Fach einmal. Eine leere Tasche schließt diese Idee aus. Es gibt keinen Grund, nur wegen eines Symbols weiter zu suchen.",
+      "Erstelle eine Liste mit drei Spalten: Orte, Handlungen und geprüfte Stellen. Suche Tür, Einkaufstaschen, Jackenfutter und Wäschekorb der Reihe nach. Frage Helfer, was sie sich erinnern."
+    ],
+    [
+      "25 Beispiele für Stundenastrologie-Fragen zum Anpassen",
+      "Eine nützliche Frage beschreibt eine Entscheidung oder ein Ereignis. Ersetze vage Wörter wie bald durch eine für dich wichtige Frist. Die Beispiele unten sind fiktiv. Wähle eines und passe die Details an.",
+      "Von einer Idee zur Frage",
+      "Zum Beispiel gibt eine Frage, ob ein Jobangebot diese Woche kommt, eine Möglichkeit, das Ergebnis zu überprüfen. Im Beispielhoroskop herrscht die Sonne über das Karrierehaus. Wechselt das Thema zu einem Partner, herrscht Venus, auch bei genau gleichem Himmel.",
+      "Fünf Gruppen zu je fünf",
+      "Wähle die passendste Formulierung. Wenn dein Entwurf zwei Ergebnisse mit und verbindet, behalte das zuerst zu klärende.",
+      "Entferne vor dem Absenden vollständige Namen und identifizierende Details. Halte die Frage spezifisch genug, um eine Antwort zu erkennen."
+    ],
+    [
+      "Wie du ein Stundenhoroskop selbst kostenlos deutest",
+      "Lies ein Horoskop zweimal. Beim ersten Mal decke die Deutung ab und notiere nur, was du überprüfen kannst. Beim zweiten Mal vergleiche diese Notizen mit der Erklärung.",
+      "Erster Durchgang: kurze Notizen machen",
+      "Prüfe New York und 12:00 UTC im Beispiel. Finde das erste Haus bei 7°47′ Skorpion. Schreibe Mars auf, seinen traditionellen Herrscher. Finde Mars bei 14°14′ Löwe im 9. Haus. Du kannst jetzt einen Satz über die fragende Person prüfen, ohne das ganze Rad zu deuten.",
+      "Zweiter Durchgang: eine Aussage prüfen",
+      "Angenommen, eine Deutung sagt, Mars herrsche über Haus 10, weil er nahe MC steht. Prüfe das Zeichen am MC. Es ist Löwe, also herrscht die Sonne über dieses Haus. Nähe allein ändert die Herrschaft nicht. Diese einfache Prüfung erkennt plausibel klingende Fehler.",
+      "Erstelle drei Spalten mit den Überschriften Beobachtung, Konvention und Deutung. Ordne jeden Satz einer Spalte zu. Wenn ein vorhergesagtes Ergebnis keine unabhängige Bestätigung hat, lasse es offen."
+    ]
+  ],
+  "questions": [
+    "Werden wir uns diese Woche auf eine Zeit zum Sprechen einigen?",
+    "Werden wir uns vor den Feiertagen persönlich treffen?",
+    "Wird mein Partner zustimmen, dieses Jahr zusammenzuziehen?",
+    "Werden wir vor meiner Reise wieder Kontakt aufnehmen?",
+    "Werden wir unseren Streit wegen des Umzugs klären?",
+    "Werde ich das zweite Vorstellungsgespräch erreichen?",
+    "Werde ich diese Woche vom Personalverantwortlichen hören?",
+    "Wird das Unternehmen meinen Vertrag im Juni verlängern?",
+    "Wird mein Antrag auf Versetzung angenommen?",
+    "Werde ich das nächste Projekt leiten?",
+    "Wird der Vermieter meinen Antrag akzeptieren?",
+    "Werde ich die Schlüssel bis Montag erhalten?",
+    "Werden die Reparaturen vor meinem Umzug fertig sein?",
+    "Wird mein Mietvertrag diesen Sommer verlängert?",
+    "Werde ich vor Juli einen Mieter finden?",
+    "Werde ich für den Kurs zugelassen?",
+    "Wird die Universität meine Leistungen anerkennen?",
+    "Werde ich einen Platz im Abendkurs bekommen?",
+    "Wird mein Thesisvorschlag in diesem Semester genehmigt?",
+    "Findet der Workshop wie geplant statt?",
+    "Kommt mein Zug vor dem Treffen an?",
+    "Wird meine Buchung heute bestätigt?",
+    "Werden wir im Mai zusammen reisen?",
+    "Kommt mein Gepäck vor meiner Abreise an?",
+    "Werde ich mein Rückreisedatum ändern können?"
+  ],
+  "groups": [
+    "Beziehungen",
+    "Arbeit",
+    "Zuhause",
+    "Studium",
+    "Reisen"
+  ]
+}

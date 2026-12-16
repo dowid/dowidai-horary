@@ -1,0 +1,155 @@
+{
+  "home": "Carta horaria gratis con interpretación de IA",
+  "description": "Haz una pregunta, elige tu ciudad y obtén una carta horaria con una explicación generada por IA. No se requiere fecha de nacimiento ni registro. Gratis durante la beta, con límites de uso.",
+  "free": "Beta gratuita · No se necesita cuenta · Aplican límites de uso",
+  "topics": "¿Qué te gustaría explorar?",
+  "guides": "Guías prácticas",
+  "ask": "Haz tu propia pregunta",
+  "example": "Ejemplo práctico",
+  "chart": "Nueva York, 23 de octubre de 2026 a las 12:00 UTC. Una carta fija para todos los ejercicios. Toca para ampliar.",
+  "limit": "Se pueden consultar las posiciones planetarias. Los significados astrológicos son simbólicos y no tienen precisión predictiva garantizada.",
+  "next": "Prueba esto a continuación",
+  "method": "Casas, planetas y aspectos en astrología horaria",
+  "read": "Cómo leer una carta horaria paso a paso",
+  "source": "Cálculos de la carta",
+  "intro": "Tuve una segunda entrevista. ¿Recibiré una oferta para este trabajo?",
+  "excerpt": "Marte representa a la persona que pregunta. El Sol representa el trabajo. Júpiter está en la casa de la carrera, pero el signo en su límite nos indica qué planeta la rige. ¿Qué ha prometido realmente el empleador?",
+  "labels": [
+    "Pregunta",
+    "Carta",
+    "Interpretación",
+    "Pruébalo",
+    "Preguntas por tema"
+  ],
+  "pages": [
+    [
+      "Calcular carta horaria gratis",
+      "Introduce tu pregunta y ciudad. Ask Horary usa la hora de envío para calcular una carta con posiciones planetarias, casas y aspectos.",
+      "¿El apartamento que vi será mi próximo hogar?",
+      "¿Qué hora debo usar?",
+      "El reloj comienza cuando envías la pregunta. Elige la ciudad desde donde consultas. No se necesita hora de nacimiento. Para comparar dos cálculos, verifica primero UTC, coordenadas y sistema de casas.",
+      "En esta carta la primera casa comienza a 7°47′ Escorpio. Busca el mismo grado junto al ASC. Cambiar la ciudad puede mover este límite aunque la hora UTC sea la misma."
+    ],
+    [
+      "Interpretación horaria con IA",
+      "Obtén una explicación en lenguaje sencillo junto a tu carta. Compara cada afirmación con la carta antes de decidir su utilidad.",
+      "¿Qué debo considerar antes de aceptar el nuevo puesto?",
+      "¿Qué hace realmente la IA?",
+      "Swiss Ephemeris calcula las posiciones. La app selecciona factores de la carta y la IA los explica. Un buen chequeo es elegir un planeta y encontrar su signo y casa en la tabla.",
+      "Júpiter está en Leo en la casa 10. Eso es una observación de la carta. Llamarlo una señal de oportunidad es una interpretación. Toma con precaución cualquier afirmación de que el empleador llamará mañana."
+    ],
+    [
+      "Carta horaria para relaciones",
+      "Pregunta sobre una relación específica. Observa cómo se usan la primera y séptima casas para explorar una conversación o posible reencuentro.",
+      "¿Volveré a hablar con mi ex este mes?",
+      "¿Qué puede decirme una carta sobre una pareja?",
+      "La astrología horaria tradicional asigna planetas diferentes a las dos personas. Usa esa distinción para separar lo que quieres de lo que la otra persona realmente ha dicho. La carta no revela pensamientos privados.",
+      "Escorpio asciende y Tauro está opuesto. Marte y Venus representan a las dos partes en este ejercicio. La pregunta útil es si ambos han acordado hablar."
+    ],
+    [
+      "Carta horaria para carrera",
+      "Explora una postulación, entrevista o promoción. Sigue los factores de la carta asociados contigo y el puesto.",
+      "¿Recibiré una oferta tras mi entrevista final?",
+      "¿Sobre qué trabajo preguntas?",
+      "Nombra un puesto concreto y la próxima decisión. Conseguir entrevista, recibir oferta y disfrutar el trabajo son tres preguntas distintas.",
+      "Leo inicia la casa 10, por eso el Sol representa el puesto. Marte representa al solicitante. Antes de interpretar cualquiera, verifica la fecha que dio el reclutador para la respuesta."
+    ],
+    [
+      "Astrología horaria para objetos perdidos",
+      "Explora un ejemplo tradicional de objeto perdido y crea un plan práctico de búsqueda. La app ofrece una lectura general y no puede localizar objetos.",
+      "¿Dejé mis llaves en el apartamento después de mi paseo?",
+      "¿Dónde debería empezar a buscar?",
+      "Anota el último lugar donde tuviste el objeto con certeza. Traza las siguientes tres acciones, revisando superficies y bolsillos usados. Empieza por evidencias verificables.",
+      "En este ejemplo didáctico la casa 2 comienza en Sagitario. Su regente Júpiter aparece en casa 10. Es un ejercicio manual. Ask Horary actualmente da una lectura general para objetos perdidos."
+    ],
+    [
+      "Preguntas de sí o no en astrología horaria",
+      "Convierte una preocupación amplia en una pregunta con resultado claro y plazo definido. Obtén una lectura simbólica sin un sí o no garantizado.",
+      "¿Confirmarán mi inscripción al curso antes del viernes?",
+      "¿Qué contaría como un sí?",
+      "Define un evento observable. Un correo confirmando inscripción es distinto a que se haya aceptado el pago. Decide antes qué harás si no recibes mensaje.",
+      "Para un curso universitario, examina la casa 9. En esta carta Marte está en esa casa. Ofrece motivo para reflexionar sobre tus acciones. Solo la universidad puede confirmar tu lugar."
+    ]
+  ],
+  "articles": [
+    [
+      "¿Volverá mi ex? Ejemplo de carta horaria para relaciones",
+      "Un mensaje tras tres meses de silencio puede plantear dos preguntas a la vez. ¿Volveremos a hablar? ¿Queremos ambos reconstruir la relación? Aquí examinamos la primera.",
+      "Empieza con dos personas",
+      "Encuentra el ASC a la izquierda de la carta y sigue la línea horizontal hasta el DSC. Los puntos opuestos tienen el mismo grado, 7°47′, en Escorpio y Tauro. En la regencia tradicional eso nos da a Marte para quien pregunta y Venus para el ex.",
+      "Lee las dos filas por separado",
+      "Marte está a 14°14′ Leo en casa 9. Venus está a 1°09′ Escorpio en casa 12. La R junto a Venus indica movimiento retrógrado aparente. Es tentador interpretar el movimiento retrógrado como que alguien regresa. Ese salto convierte una descripción de movimiento en una afirmación sobre intenciones.",
+      "Anota una señal observable de interés mutuo, como una respuesta proponiendo hora para verse. Si alguien pidió espacio, respeta ese límite."
+    ],
+    [
+      "¿Conseguiré el trabajo? Lectura de carta de entrevista",
+      "Imagina una entrevista final el viernes. El reclutador espera una decisión la próxima semana. Abres la carta y ves a Júpiter en la casa décima. ¿Es suficiente para esperar una oferta?",
+      "Encuentra el regente del trabajo",
+      "Empieza en la línea marcada MC. Está a 15°27′ Leo. El Sol rige Leo, así que el Sol representa el trabajo. Júpiter a 23°13′ Leo ocupa esa casa. Ocupar una casa y regirla son roles distintos.",
+      "Un límite que vale la pena verificar",
+      "Marte a 14°14′ Leo está justo 1°13′ antes de que empiece la casa 10. La tabla lo pone en casa 9 por geometría. Algunos lectores interpretan planetas cerca del límite en la casa siguiente. Es buen momento para preguntar qué convención usa la lectura.",
+      "Separa la postulación de la oferta. Anota la fecha esperada de respuesta y planea un seguimiento. Una carta no puede confirmar una decisión de contratación. Mantén abiertas otras opciones."
+    ],
+    [
+      "Llaves perdidas y la casa dos: un ejercicio horario",
+      "Abriste la puerta, llevaste las compras a la cocina y cambiaste de chaqueta. A la mañana siguiente tus llaves habían desaparecido. Reconstruye la ruta antes de abrir una carta.",
+      "Sigue el objeto",
+      "Un ejercicio tradicional asigna pertenencias personales a la casa 2. Su límite aquí es 3°27′ Sagitario. Encuentra a Júpiter, regente de Sagitario, a 23°13′ Leo en casa 10. Es un ejercicio manual. Ask Horary da actualmente una lectura general para objetos perdidos.",
+      "Prueba una pista en lugar de asumirla",
+      "La casa 10 suele asociarse con el trabajo. ¿Podrías haber puesto las llaves en tu bolso de trabajo? Revisa cada compartimento una vez. Un bolso vacío descarta esa idea. No hay razón para seguir revisándolo solo por un símbolo.",
+      "Haz una lista de tres columnas con lugares, acciones y sitios revisados. Busca en la puerta, bolsas de compras, forro de la chaqueta y cesta de ropa sucia en ese orden. Pregunta a quien ayudó a descargar qué recuerda."
+    ],
+    [
+      "25 ejemplos de preguntas horarias que puedes adaptar",
+      "Una pregunta útil describe una decisión o evento. Cambia palabras vagas como pronto por una fecha límite que te importe. Los ejemplos son ficticios. Elige uno y modifica los detalles.",
+      "De una idea a una pregunta",
+      "Por ejemplo, preguntar si llegará una oferta de trabajo esta semana te da forma de verificar el resultado. En la carta ejemplo, el Sol rige la casa de la carrera. Cambiar el tema a pareja cambia el regente a Venus, incluso con el mismo cielo.",
+      "Cinco grupos de cinco",
+      "Elige la redacción más cercana. Si tu borrador incluye dos resultados unidos por y, conserva el que necesitas resolver primero.",
+      "Antes de enviar, elimina nombres completos y datos identificativos. Mantén la pregunta lo suficientemente específica para reconocer una respuesta."
+    ],
+    [
+      "Cómo interpretar una carta horaria tú mismo y gratis",
+      "Lee una carta dos veces. La primera, cubre la interpretación y anota solo lo que puedes verificar. La segunda, compara esas notas con la explicación.",
+      "Primera pasada: haz un registro breve",
+      "Revisa Nueva York y 12:00 UTC en el ejemplo. Encuentra la primera casa a 7°47′ Escorpio. Anota a Marte, su regente tradicional. Ubica a Marte a 14°14′ Leo en casa 9. Ya puedes verificar una frase sobre quien pregunta sin interpretar toda la rueda.",
+      "Segunda pasada: revisa una afirmación",
+      "Supón que una lectura dice que Marte rige la casa 10 porque está cerca del MC. Verifica el signo en MC. Es Leo, así que el Sol rige esa casa. La proximidad no cambia la regencia. Esta simple comprobación detecta errores que suenan plausibles.",
+      "Haz tres columnas tituladas observación, convención e interpretación. Coloca cada frase en una columna. Si un resultado predicho no tiene soporte independiente, déjalo como pregunta abierta."
+    ]
+  ],
+  "questions": [
+    "¿Acordaremos un momento para hablar esta semana?",
+    "¿Nos veremos en persona antes de las fiestas?",
+    "¿Mi pareja aceptará que vivamos juntos este año?",
+    "¿Reanudaremos contacto antes de mi viaje?",
+    "¿Resolveremos nuestro desacuerdo sobre la mudanza?",
+    "¿Llegaré a la segunda entrevista?",
+    "¿Tendré noticias del reclutador esta semana?",
+    "¿La empresa renovará mi contrato en junio?",
+    "¿Aceptarán mi solicitud de traslado?",
+    "¿Lideraré el próximo proyecto?",
+    "¿El arrendador aceptará mi solicitud?",
+    "¿Recibiré las llaves antes del lunes?",
+    "¿Terminarán las reparaciones antes de mudarme?",
+    "¿Extenderán mi contrato de alquiler este verano?",
+    "¿Encontraré un inquilino antes de julio?",
+    "¿Me admitirán en el curso?",
+    "¿La universidad aceptará mis créditos?",
+    "¿Conseguiré un lugar en la clase nocturna?",
+    "¿Aprobarán mi propuesta de tesis este semestre?",
+    "¿Se realizará el taller según lo planeado?",
+    "¿Llegará mi tren antes de la reunión?",
+    "¿Confirmarán mi reserva hoy?",
+    "¿Viajaremos juntos en mayo?",
+    "¿Llegará mi equipaje antes de salir de la ciudad?",
+    "¿Podré cambiar la fecha de regreso?"
+  ],
+  "groups": [
+    "Relaciones",
+    "Trabajo",
+    "Hogar",
+    "Estudios",
+    "Viajes"
+  ]
+}

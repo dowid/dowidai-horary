@@ -1,0 +1,155 @@
+{
+  "home": "Horární horoskop zdarma s výkladem AI",
+  "description": "Zeptejte se na otázku, vyberte své město a získejte horární kartu s AI vysvětlením. Není potřeba datum narození ani registrace. Zdarma během beta verze, s omezením používání.",
+  "free": "Zdarma beta · Bez účtu · Platí limity používání",
+  "topics": "Co byste chtěli prozkoumat?",
+  "guides": "Praktické návody",
+  "ask": "Zeptejte se na vlastní otázku",
+  "example": "Pracovní příklad",
+  "chart": "New York, 23. října 2026 v 12:00 UTC. Jedna pevná karta pro všechna cvičení. Klepněte pro zvětšení.",
+  "limit": "Lze zkontrolovat polohy planet. Astrologické významy jsou symbolické a nemají potvrzenou prediktivní přesnost.",
+  "next": "Vyzkoušejte toto dále",
+  "method": "Domy, planety a aspekty v horární astrologii",
+  "read": "Jak krok za krokem číst horární kartu",
+  "source": "Výpočty karet",
+  "intro": "Měl jsem druhý pohovor. Dostanu nabídku na tuto práci?",
+  "excerpt": "Mars představuje tazatele. Slunce představuje práci. Jupiter je v domě kariéry, ale znamení na jeho hranici nám říká, která planeta ho vládne. Co vlastně zaměstnavatel slíbil?",
+  "labels": [
+    "Otázka",
+    "Karta",
+    "Výklad",
+    "Vyzkoušejte",
+    "Otázky podle témat"
+  ],
+  "pages": [
+    [
+      "Zdarma kalkulačka horární karty",
+      "Zadejte svou otázku a město. Ask Horary používá čas odeslání k výpočtu karty s polohami planet, domy a aspekty.",
+      "Stane se byt, který jsem si prohlédl, mým dalším domovem?",
+      "Jaký čas mám použít?",
+      "Čas začíná běžet při odeslání. Vyberte město, kde se ptáte. Není potřeba čas narození. Pro porovnání dvou výpočtů nejprve zkontrolujte UTC, souřadnice a systém domů.",
+      "V této kartě začíná první dům na 7°47′ Štíra. Hledejte stejné stupně vedle ASC. Jiné město může posunout tuto hranici i při stejném čase UTC."
+    ],
+    [
+      "AI výklad horární karty",
+      "Získejte srozumitelné vysvětlení spolu s kartou. Porovnejte každý výrok s kartou, než rozhodnete o jeho užitečnosti.",
+      "Co bych měl zvážit před přijetím nové role?",
+      "Co vlastně AI dělá?",
+      "Swiss Ephemeris počítá polohy. Aplikace vybírá faktory karty a AI je vysvětluje. Užitečná kontrola je vybrat jednu planetu a najít její znamení a dům v tabulce.",
+      "Jupiter je v Lvu v 10. domě. To je pozorování karty. Nazývat to znamením příležitosti je výklad. Jakékoli tvrzení, že zaměstnavatel zavolá zítra, berte s rezervou."
+    ],
+    [
+      "Horární karta vztahů",
+      "Zeptejte se na konkrétní vztah. Podívejte se, jak se první a sedmý dům používají k prozkoumání rozhovoru nebo možné schůzky.",
+      "Budeme se tento měsíc znovu bavit s bývalým partnerem?",
+      "Co mi karta může říct o partnerovi?",
+      "Tradiční horární astrologie přiřazuje různé planety dvěma lidem. Použijte toto rozlišení, abyste oddělili, co chcete, od toho, co druhá osoba skutečně řekla. Karta nemůže odhalit soukromé myšlenky.",
+      "Na východu je Štír a naproti Býk. Mars a Venuše představují dvě strany v tomto cvičení. Užitečná otázka je, zda oba souhlasili s rozhovorem."
+    ],
+    [
+      "Horární karta kariéry",
+      "Prozkoumejte jednu žádost, pohovor nebo povýšení. Sledujte faktory karty spojené s vámi a rolí.",
+      "Dostanu nabídku po finálním pohovoru?",
+      "Na kterou práci se ptáte?",
+      "Uveďte konkrétní roli a další rozhodnutí. Získání pohovoru, přijetí nabídky a užívání si práce jsou tři různé otázky.",
+      "Lev začíná 10. dům, takže Slunce představuje roli. Mars představuje žadatele. Před výkladem zkontrolujte datum odpovědi, které dal personalista."
+    ],
+    [
+      "Horární astrologie pro ztracené předměty",
+      "Prozkoumejte tradiční příklad ztraceného předmětu a sestavte praktický plán hledání. Aplikace nabízí obecný výklad a nemůže objekty lokalizovat.",
+      "Nechal jsem klíče v bytě po procházce?",
+      "Kde bych měl začít hledat?",
+      "Zapište si poslední místo, kde jste předmět jistě měli. Sledujte další tři kroky, kontrolujte povrchy a kapsy, které jste použili. Začněte s důkazy, které můžete ověřit.",
+      "V tomto výukovém příkladu začíná dům 2 ve Střelci. Jeho vládce Jupiter se nachází v domě 10. Pracovní taška je jednou z možných připomínek ke kontrole, nikdy však místo, které by aplikace detekovala."
+    ],
+    [
+      "Ano/ne otázky v horární astrologii",
+      "Proměňte širokou záležitost na jednu otázku s jasným výsledkem a časovým rámcem. Získejte symbolický výklad bez zaručené odpovědi ano nebo ne.",
+      "Bude moje registrace na kurz potvrzena do pátku?",
+      "Co by se počítalo jako ano?",
+      "Definujte pozorovatelnou událost. Email potvrzující registraci je něco jiného než přijetí platby. Předem si rozmyslete, co uděláte, pokud žádná zpráva nepřijde.",
+      "Pro univerzitní kurz prozkoumejte 9. dům. V této kartě je Mars v tomto domě. Nabízí důvod zamyslet se nad vlastními kroky. Potvrdit místo může jen univerzita."
+    ]
+  ],
+  "articles": [
+    [
+      "Vrátí se můj ex? Příklad horární karty vztahů",
+      "Zpráva po třech měsících ticha může vyvolat dvě otázky najednou. Budeme se znovu bavit? Chceme oba vztah obnovit? Zde zkoumáme první otázku.",
+      "Začněte s dvěma lidmi",
+      "Najděte ASC vlevo na kartě a sledujte vodorovnou čáru k DSC. Protilehlé body mají stejný stupeň, 7°47′, ve Štíru a Býku. V tradiční vládě to dává Mars pro tazatele a Venuši pro bývalého partnera.",
+      "Čtěte dva řádky zvlášť",
+      "Mars je na 14°14′ Lva v 9. domě. Venuše je na 1°09′ Štíra v 12. domě. R vedle Venuše znamená zdánlivý retrográdní pohyb. Je lákavé číst zpětný pohyb jako návrat osoby. Tento skok proměňuje popis pohybu ve tvrzení o úmyslech.",
+      "Zapište jeden pozorovatelný znak vzájemného zájmu, například odpověď s návrhem času setkání. Pokud někdo požádal o prostor, respektujte tuto hranici."
+    ],
+    [
+      "Dostanu práci? Čtení pohovorové karty",
+      "Představte si finální pohovor v pátek. Náborář očekává rozhodnutí příští týden. Otevřete kartu a vidíte Jupiter v desátém domě. Je to dost na očekávání nabídky?",
+      "Najděte vládce práce",
+      "Začněte na čáře označené MC. Spadá na 15°27′ Lva. Slunce vládne Lvu, takže Slunce představuje práci. Jupiter na 23°13′ Lva je v tomto domě. Být v domě a vládnout mu jsou různé role.",
+      "Hranice, kterou stojí za to zkontrolovat",
+      "Mars na 14°14′ Lva je jen 1°13′ před začátkem 10. domu. Tabulka ho geometricky řadí do 9. domu. Někteří čtenáři interpretují planety blízko hranice jako patřící do následujícího domu. Je dobré zjistit, jakou konvenci výklad používá.",
+      "Oddělte žádost od nabídky. Zaznamenejte očekávané datum odpovědi a naplánujte následné kroky. Karta nemůže potvrdit rozhodnutí o přijetí. Mějte otevřené i jiné žádosti."
+    ],
+    [
+      "Ztracené klíče a druhý dům: horární cvičení",
+      "Odemkl jste dveře, donesl nákup do kuchyně a převlékl bundu. Do rána klíče zmizely. Rekonstruujte trasu před otevřením karty.",
+      "Sledujte předmět",
+      "Jedno tradiční cvičení přiřazuje osobní věci k 2. domu. Jeho hranice je zde na 3°27′ Střelce. Najděte Jupitera, vládce Střelce, na 23°13′ Lva v 10. domě. Toto je manuální cvičení. Ask Horary momentálně dává ztraceným věcem obecný výklad.",
+      "Testujte indicii místo předpokladu",
+      "10. dům je často spojen s prací. Mohli jste klíče přesunout do pracovní tašky? Zkontrolujte všechny přihrádky. Prázdná taška tuto možnost vylučuje. Není důvod ji znovu kontrolovat jen kvůli symbolu.",
+      "Vytvořte seznam tří sloupců: místa, činnosti a zkontrolované lokace. Prohledejte dveře, nákupní tašky, podšívku bundy a koš na prádlo. Zeptejte se, co si pamatují ti, kdo pomáhali vybalovat."
+    ],
+    [
+      "25 příkladů horárních otázek, které můžete upravit",
+      "Užitečná otázka popisuje jedno rozhodnutí nebo událost. Nahraďte vágní slova jako brzy konkrétním termínem, který je pro vás důležitý. Níže uvedené příklady jsou fiktivní. Vyberte si jeden a upravte detaily.",
+      "Od nápadu k otázce",
+      "Například ptát se, zda přijde nabídka práce tento týden, vám dává možnost ověřit výsledek. V ukázkové kartě vládne kariérnímu domu Slunce. Přepnutí tématu na partnera změní vládce na Venuši, i když je obloha stejná.",
+      "Pět skupin po pěti",
+      "Vyberte nejbližší formulaci. Pokud váš návrh obsahuje dvě možnosti spojené spojkou a, ponechte tu, kterou potřebujete řešit nejdříve.",
+      "Před odesláním odstraňte celá jména a identifikační údaje. Udržte otázku dostatečně konkrétní, abyste poznali odpověď."
+    ],
+    [
+      "Jak si zdarma vyložit horární kartu sami",
+      "Přečtěte si kartu dvakrát. Poprvé zakryjte výklad a poznamenejte si jen to, co můžete ověřit. Podruhé porovnejte poznámky s vysvětlením.",
+      "První průchod: krátký záznam",
+      "Zkontrolujte New York a 12:00 UTC v příkladu. Najděte první dům na 7°47′ Štíra. Zapište Mars, jeho tradičního vládce. Najděte Mars na 14°14′ Lva v 9. domě. Nyní můžete ověřit větu o tazateli bez výkladu celého kola.",
+      "Druhý průchod: audit tvrzení",
+      "Předpokládejme, že výklad říká, že Mars vládne 10. domu, protože je blízko MC. Zkontrolujte znamení na MC. Je to Lev, takže vládne Slunce. Pouhá blízkost nemění vládu. Tato jednoduchá kontrola odhalí pravděpodobnou chybu.",
+      "Nakreslete tři sloupce s nadpisy pozorování, konvence a výklad. Umístěte každou větu do jednoho sloupce. Pokud předpovězený výsledek nemá nezávislou podporu, ponechte ho jako otevřenou otázku."
+    ]
+  ],
+  "questions": [
+    "Dohodneme se tento týden na čase k rozhovoru?",
+    "Setkáme se osobně před svátky?",
+    "Souhlasí můj partner, že se letos nastěhujeme spolu?",
+    "Obnovíme kontakt před mou cestou?",
+    "Vyřešíme náš spor ohledně stěhování?",
+    "Dostanu se do druhého kola pohovoru?",
+    "Uslyším tento týden od náboráře?",
+    "Firma mi v červnu prodlouží smlouvu?",
+    "Bude moje žádost o přeložení schválena?",
+    "Povedu další projekt?",
+    "Pronajímatel přijme mou žádost?",
+    "Dostanu klíče do pondělí?",
+    "Budou opravy hotové před mým stěhováním?",
+    "Bude moje nájemní smlouva prodloužena toto léto?",
+    "Najdu nájemce před červencem?",
+    "Budu přijat do kurzu?",
+    "Univerzita uzná mé kredity?",
+    "Dostanu místo v večerním kurzu?",
+    "Bude můj návrh diplomové práce schválen tento semestr?",
+    "Proběhne workshop podle plánu?",
+    "Přijede můj vlak před schůzkou?",
+    "Bude moje rezervace dnes potvrzena?",
+    "Pojedeme spolu v květnu?",
+    "Dojde moje zavazadla před odjezdem z města?",
+    "Budu moci změnit datum návratu?"
+  ],
+  "groups": [
+    "Vztahy",
+    "Práce",
+    "Domov",
+    "Studium",
+    "Cestování"
+  ]
+}
