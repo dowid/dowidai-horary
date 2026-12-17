@@ -119,6 +119,7 @@ def test_english_reading_saved_shared_and_keeps_original_language(db_schema,monk
     monkeypatch.setenv('SESSION_SECRET','test-only')
     monkeypatch.delenv('VERCEL',raising=False)
     monkeypatch.setenv('HORARY_AI_MODEL',web.MODEL)
+    monkeypatch.setattr(web,'detect_topic',lambda *args: ({'status':'ok','topic':'career'},{}))
     calls=[]
     class Client:
         def __init__(self,**kw):pass
@@ -138,8 +139,22 @@ def test_english_reading_saved_shared_and_keeps_original_language(db_schema,monk
         data=r.json();rid=data['id']
         assert data['data']['language']=='en'
         assert 'на английском' in calls[0]['messages'][0]['content']
+        url='/api/readings/'+rid
+        assert c.post(url+'/journal',json={'outcome':'bad'}).status_code==422
+        for choice in ('pending','missed',None,'happened'):
+            assert c.post(url+'/journal',json={'outcome':choice}).json()=={'outcome':choice}
+            assert c.get('/api/archive').json()[0]['outcome']==choice
+        assert c.post(url+'/feedback',json={'value':1}).status_code==200
+        private=c.get(url).json()
+        assert private['feedback']==1 and private['outcome']=='happened'
+        with TestClient(web.app) as other:
+            other.get('/en')
+            assert other.post(url+'/journal',json={'outcome':'missed'}).status_code==404
+            assert other.post(url+'/feedback',json={'value':0}).status_code==404
         token=c.post('/api/readings/'+rid+'/share').json()['token']
         shared=c.post('/api/shared',json={'token':token}).json()
+        assert not {'outcome','feedback','journal'}.intersection(shared)
+        assert 'journal' not in shared['data']
         assert shared['data']['answer']['summary']=='English test summary'
         assert shared['data']['language']=='en'
         assert shared['data']['planets'][0]['name']=='Солнце'
@@ -149,6 +164,19 @@ def test_english_reading_saved_shared_and_keeps_original_language(db_schema,monk
 def db_schema(monkeypatch):
     schema='test_'+secrets.token_hex(8)
     url=os.environ.get('HORARY_DATABASE_URL') or os.environ['DATABASE_URL']
+    if os.getenv('HORARY_TEMP_TABLES')=='1':
+        # Single-connection fixture for sequential tests on restricted preview DBs.
+        from contextlib import contextmanager
+        with psycopg.connect(url,row_factory=dict_row) as db, db.transaction(force_rollback=True):
+            db.execute('SET LOCAL search_path TO pg_temp')
+            @contextmanager
+            def temporary():
+                with db.transaction():
+                    yield db
+            monkeypatch.setattr(storage,'connect',temporary)
+            storage.migrate()
+            yield temporary
+        return
     with psycopg.connect(url) as db:db.execute(f'CREATE SCHEMA {schema}')
     def connect():
         conn=psycopg.connect(url,row_factory=dict_row,connect_timeout=10)
@@ -240,3 +268,50 @@ def test_voice_separate_limits_shared_budget(db_schema):
         assert db.execute('SELECT reservations FROM quota').fetchone()['reservations']==11
         db.execute('UPDATE quota SET reservations=380')
     assert storage.reserve('other','other','',purpose='voice')=='budget'
+
+
+def test_journal_summary_scope_and_language_costs(db_schema,monkeypatch):
+    import app as web, admin
+    from fastapi.testclient import TestClient
+    from psycopg.types.json import Jsonb
+    monkeypatch.setenv('SESSION_SECRET','unit')
+    monkeypatch.setenv('HORARY_ADMIN_PASSWORD_HASH','f'*64)
+    with db_schema() as db:
+        for i,lang in enumerate(['tr','tr','en','ja']):
+            data={'answer':{'summary':'ok'},'model':'gpt-4.1-mini','language':lang,
+                  'journal':['pending','missed','happened','happened'][i],
+                  'usage':{'prompt_tokens':100,'completion_tokens':100},'admin_test':i==3}
+            db.execute("""INSERT INTO reports(id,owner,question,topic,city,data,created,feedback)
+                VALUES (%s,%s,'sample','career','City',%s,now()-(%s * interval '1 day'),1)""",
+                (str(i),lang,Jsonb(data),i))
+    with TestClient(web.app) as c:
+        c.cookies.set(admin.COOKIE,admin.session_token())
+        report=c.get('/api/admin/stats?scope=live').json()
+        t=report['totals']
+        assert t['answers']==3 and t['returning_archives']==t['returned_later']==t['repeat_questions']==1
+        assert t['pending']==t['happened']==t['missed']==1
+        assert report['costs']['by_language']['tr']['estimated_total_usd']==pytest.approx(.0004)
+        assert sum(d['answers'] for d in report['daily'])==3
+        assert report['languages'][0]['rated']==2
+        tests=c.get('/api/admin/stats?scope=test').json()
+        assert tests['totals']['answers']==1 and tests['totals']['returning_archives']==0
+        assert set(tests['costs']['by_language'])=={'ja'}
+
+
+def test_journal_example_is_private_and_preview_only(db_schema,monkeypatch):
+    import app as web
+    from fastapi.testclient import TestClient
+    with TestClient(web.app) as client:
+        client.get('/ru')
+        url='/api/preview/journal-example'
+        monkeypatch.setenv('VERCEL_ENV','production')
+        assert client.post(url).status_code==404
+        monkeypatch.setenv('VERCEL_ENV','preview')
+        monkeypatch.setenv('HORARY_PREVIEW_DATABASE_URL','mocked')
+        for _ in range(2):
+            assert client.post(url).status_code==200
+        rows=client.get('/api/archive').json()
+        assert len(rows)==1
+        with db_schema() as db:
+            assert db.execute("SELECT data->'admin_test' AS test FROM reports").fetchone()['test'] is True
+        assert client.get('/api/readings/'+rows[0]['id']).status_code==200

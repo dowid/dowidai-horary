@@ -27,9 +27,33 @@
     const values=[['За 24 часа',t.last_24h],['За последние 7 × 24 ч',t.last_7d],['Всего сохранено',t.reports],['Архивов браузеров',t.browser_archives],['Публичных ссылок',t.shared],['Полезно / не полезно',count(t.helpful)+' / '+count(t.not_helpful)],['Входных токенов',t.input_tokens],['Выходных токенов',t.output_tokens]];
     $('metrics').replaceChildren(...values.map(([label,value])=>{const card=node('article','');card.className='admin-metric';card.append(node('span',label),node('strong',typeof value==='string'?value:count(value)));return card;}));
     $('updated').textContent='Обновлено: '+new Date(data.generated_at*1000).toLocaleString('ru-RU');
-    breakdown('languages',data.languages,{ru:'Русский',en:'English',de:'Deutsch',fr:'Français',es:'Español',pt:'Português',tr:'Türkçe',it:'Italiano',pl:'Polski',uk:'Українська',nl:'Nederlands',cs:'Čeština',ja:'日本語'});breakdown('topics',data.topics,{career:'Работа',relationships:'Отношения',home:'Дом и переезд',study:'Учёба',travel:'Путешествия',friendship:'Друзья'});breakdown('models',data.models);
+    const languageNames={ru:'Русский',en:'English',de:'Deutsch',fr:'Français',es:'Español',pt:'Português',tr:'Türkçe',it:'Italiano',pl:'Polski',uk:'Українська',nl:'Nederlands',cs:'Čeština',ja:'日本語'};
+    const cards=[['Архивов с 2+ вопросами',t.returning_archives],['Повторных вопросов',t.repeat_questions],['Архивов с возвратом в другой день',t.returned_later],['Ответов с текстом',t.answers]];
+    $('repeatMetrics').replaceChildren(...cards.map(([label,value])=>{
+      const card=node('article','');card.className='admin-metric';
+      card.append(node('span',label),node('strong',count(value)));return card;
+    }));
+    const outcomes=[['Произошло',t.happened],['Не произошло',t.missed],['Пока неизвестно',t.pending],['Без отметки',t.reports-t.happened-t.missed-t.pending]];
+    const bar=$('outcomeBar'),legend=$('outcomeLegend');
+    bar.replaceChildren();legend.replaceChildren();
+    for(const [label,n] of outcomes){
+      const part=node('span','');part.style.flexGrow=String(n);bar.append(part);
+      const key=node('span',label+' · '+count(n));legend.append(key);
+    }
+    const rated=t.helpful+t.not_helpful;
+    $('ratingSummary').textContent=rated?'Полезно для '+count(t.helpful)+' из '+count(rated)+' оценённых разборов ('+Math.round(t.helpful*100/rated)+'%). Без оценки: '+count(t.reports-rated)+'.':'Оценок полезности пока нет.';
+    const rows=$('languageRows');rows.replaceChildren();
+    for(const r of data.languages){
+      const tr=node('tr',''),cost=costs.by_language[r.label];
+      const cells=[languageNames[r.label]||r.label,r.count,r.answers,r.archives,r.rated?r.helpful+' / '+r.rated:'Нет оценок',cost?.included_reports?money(cost.estimated_total_usd):'Нет данных',(cost?.included_reports||0)+' / '+r.count];
+      tr.append(...cells.map(v=>node('td',v)));rows.append(tr);
+    }
+    if(!data.languages.length){
+      const tr=node('tr',''),td=node('td','Пока нет сохранённых разборов');td.colSpan=7;tr.append(td);rows.append(tr);
+    }
+    breakdown('topics',data.topics,{general:'Общие вопросы',career:'Работа',relationships:'Отношения',home:'Дом и переезд',study:'Учёба',travel:'Путешествия',friendship:'Друзья'});breakdown('models',data.models);
     const q=data.quota;$('quotaText').textContent=`${q.month}: ${count(q.reservations)} из ${q.limit} вызовов · резерв $${(q.reservations*q.reserve_per_call).toFixed(2)} · осталось ${Math.max(0,q.limit-q.reservations)} вызовов`;$('quotaBar').value=q.reservations;
-    $('dailyRows').replaceChildren(...data.daily.map(d=>{const tr=node('tr','');tr.append(node('td',d.day),node('td',count(d.reports)));return tr;}));
+    $('dailyRows').replaceChildren(...data.daily.map(d=>{const tr=node('tr','');tr.append(node('td',d.day),node('td',count(d.reports)),node('td',count(d.answers)),node('td',count(d.archives)));return tr;}));
     const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 960 230');svg.setAttribute('role','img');svg.setAttribute('aria-label','Сохранённые разборы за последние 30 дней; точные значения в таблице ниже.');
     const max=Math.max(1,...data.daily.map(d=>d.reports));
     data.daily.forEach((d,i)=>{const h=160*d.reports/max,rect=document.createElementNS(ns,'rect');for(const [k,v] of Object.entries({x:10+i*31,y:180-h,width:22,height:Math.max(h,1),rx:3,fill:d.reports?'#397455':'#dde3d8'}))rect.setAttribute(k,v);const title=document.createElementNS(ns,'title');title.textContent=d.day+': '+d.reports;rect.append(title);svg.append(rect);if(i%5===0||i===29){const text=document.createElementNS(ns,'text');text.setAttribute('x',10+i*31);text.setAttribute('y','210');text.setAttribute('font-size','12');text.textContent=d.day.slice(5);svg.append(text);}});

@@ -97,7 +97,16 @@ def stats(request: Request, scope: Literal['all', 'live', 'test'] = 'all'):
     condition = report_filter(scope)
     with storage.connect() as db:
         costs = saved_report_costs(db, condition)
-        totals = db.execute(f"""SELECT count(*) AS reports, count(DISTINCT owner) AS browser_archives,
+        repeat = db.execute(f"""SELECT count(*) AS returning_archives, coalesce(sum(n-1),0) AS repeat_questions,
+            count(*) FILTER (WHERE days>1) AS returned_later
+            FROM (SELECT owner,count(*) AS n,count(DISTINCT (created AT TIME ZONE 'UTC')::date) AS days
+                  FROM reports WHERE {condition} GROUP BY owner HAVING count(*)>1) visits""").fetchone()
+        totals = db.execute(f"""SELECT count(*) AS reports,
+            count(*) FILTER (WHERE nullif(trim(data->'answer'->>'summary'),'') IS NOT NULL) AS answers,
+            count(*) FILTER (WHERE data->>'journal'='happened') AS happened,
+            count(*) FILTER (WHERE data->>'journal'='missed') AS missed,
+            count(*) FILTER (WHERE data->>'journal'='pending') AS pending,
+            count(DISTINCT owner) AS browser_archives,
             count(*) FILTER (WHERE created >= now() - interval '24 hours') AS last_24h,
             count(*) FILTER (WHERE created >= now() - interval '7 days') AS last_7d,
             count(*) FILTER (WHERE share IS NOT NULL) AS shared,
@@ -106,16 +115,22 @@ def stats(request: Request, scope: Literal['all', 'live', 'test'] = 'all'):
             coalesce(sum((data->'usage'->>'prompt_tokens')::bigint),0) AS input_tokens,
             coalesce(sum((data->'usage'->>'completion_tokens')::bigint),0) AS output_tokens
             FROM reports WHERE {condition}""").fetchone()
-        daily = db.execute(f"""SELECT to_char(d.day,'YYYY-MM-DD') AS day, count(r.id) AS reports
+        daily = db.execute(f"""SELECT to_char(d.day,'YYYY-MM-DD') AS day, count(r.id) AS reports,
+            count(*) FILTER (WHERE nullif(trim(r.data->'answer'->>'summary'),'') IS NOT NULL) AS answers,
+            count(DISTINCT r.owner) AS archives
             FROM generate_series((now() AT TIME ZONE 'UTC')::date - 29,
                 (now() AT TIME ZONE 'UTC')::date, interval '1 day') d(day)
             LEFT JOIN (SELECT * FROM reports WHERE {condition}) r ON (r.created AT TIME ZONE 'UTC')::date = d.day::date
             GROUP BY d.day ORDER BY d.day""").fetchall()
-        languages = db.execute(f"SELECT coalesce(data->>'language','ru') AS label, count(*) AS count FROM reports WHERE {condition} GROUP BY 1 ORDER BY 2 DESC").fetchall()
+        languages = db.execute(f"""SELECT coalesce(data->>'language','ru') AS label, count(*) AS count,
+            count(*) FILTER (WHERE nullif(trim(data->'answer'->>'summary'),'') IS NOT NULL) AS answers,
+            count(DISTINCT owner) AS archives, count(*) FILTER (WHERE feedback=1) AS helpful,
+            count(feedback) AS rated
+            FROM reports WHERE {condition} GROUP BY 1 ORDER BY 2 DESC,1""").fetchall()
         topics = db.execute(f'SELECT topic AS label,count(*) AS count FROM reports WHERE {condition} GROUP BY 1 ORDER BY 2 DESC').fetchall()
         models = db.execute(f"SELECT coalesce(data->>'model','unknown') AS label,count(*) AS count FROM reports WHERE {condition} GROUP BY 1 ORDER BY 2 DESC").fetchall()
         quota = db.execute("SELECT to_char(now() AT TIME ZONE 'UTC','YYYY-MM') AS month, coalesce((SELECT reservations FROM quota WHERE month=to_char(now() AT TIME ZONE 'UTC','YYYY-MM')),0) AS reservations").fetchone()
-    return {'scope': scope, 'costs': costs, 'totals': totals, 'daily': daily, 'languages': languages, 'topics': topics,
+    return {'scope': scope, 'costs': costs, 'totals': {**totals, **repeat}, 'daily': daily, 'languages': languages, 'topics': topics,
             'models': models, 'quota': {**quota, 'limit': 380, 'reserve_per_call': 0.05},
             'generated_at': int(time.time())}
 

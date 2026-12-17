@@ -1,3 +1,4 @@
+from typing import Literal
 import hashlib
 from editorial import ARTICLE_SLUGS, TOOLS
 import hmac
@@ -287,7 +288,7 @@ def reading(body:Question,request:Request):
 @app.get('/api/archive')
 def archive(request:Request):
     with storage.connect() as db:
-        rows=db.execute('SELECT id,question,city,created,topic FROM reports WHERE owner=%s ORDER BY created DESC LIMIT 100',(owner(request),)).fetchall()
+        rows=db.execute('SELECT id,question,city,created,topic,feedback,data->>\'journal\' AS outcome FROM reports WHERE owner=%s ORDER BY created DESC LIMIT 100',(owner(request),)).fetchall()
     return rows
 
 def get_report(rid,own):
@@ -299,6 +300,7 @@ def get_report(rid,own):
 def public_report(row, lang='ru'):
     data = dict(row['data'], events=timeline(row['data']['time']))
     data.pop('admin_test', None)
+    data.pop('journal', None)
     data = i18n.localize_chart(data,lang)
     base = i18n.localize_svg(wheel(data,row['city']),lang)
     appendix,height,scale = event_sheet(data)
@@ -306,7 +308,26 @@ def public_report(row, lang='ru'):
     return {k:row[k] for k in ('id','question','city')} | {'data':data, 'svg':base, 'events_svg':appendix, 'scale_svg':scale, 'export_svg':full_sheet(base,appendix,height)}
 
 @app.get('/api/readings/{rid}')
-def get_reading(rid:str,request:Request):return public_report(get_report(rid,owner(request)),i18n.language(request))
+def get_reading(rid:str,request:Request):
+    row=get_report(rid,owner(request))
+    return public_report(row,i18n.language(request)) | {'outcome':row['data'].get('journal'), 'feedback':row['feedback']}
+
+
+class JournalEntry(BaseModel):
+    outcome: Literal['pending','happened','missed'] | None
+
+
+@app.post('/api/readings/{rid}/journal')
+def set_outcome(rid:str,body:JournalEntry,request:Request):
+    own = owner(request)
+    with storage.connect() as db:
+        row = db.execute("""UPDATE reports SET data = CASE WHEN %s::text IS NULL THEN data - 'journal'
+            ELSE jsonb_set(data, '{journal}', to_jsonb(%s::text), true) END
+            WHERE id=%s AND owner=%s RETURNING data->>'journal' AS outcome""",
+            (body.outcome,body.outcome,rid,own)).fetchone()
+    if not row:
+        raise HTTPException(404,'Разбор не найден.')
+    return row
 
 @app.delete('/api/readings/{rid}')
 def delete_reading(rid:str,request:Request):
@@ -334,14 +355,14 @@ def shared(body:Shared, request:Request):
 class Feedback(BaseModel):value:int=Field(ge=0,le=1)
 @app.post('/api/readings/{rid}/feedback')
 def feedback(rid:str,body:Feedback,request:Request):
-    with storage.connect() as db:db.execute('UPDATE reports SET feedback=%s WHERE id=%s AND owner=%s',(body.value,rid,owner(request)))
+    with storage.connect() as db:
+        if not db.execute('UPDATE reports SET feedback=%s WHERE id=%s AND owner=%s RETURNING id',(body.value,rid,owner(request))).fetchone():
+            raise HTTPException(404,'Разбор не найден.')
     return {'ok':True}
 
-@app.get('/api/demo')
-def demo(request:Request):
+def demo_record(lang):
     data=chart(datetime(2026,10,23,12,tzinfo=timezone.utc),40.71,-74.01,'career')
     data['answer']={'summary':'Это пример оформления, а не персональный прогноз. Карта показывает положения планет в фиксированный момент.','factors':[{'text':'В вопросе о собственной работе мы рассматриваем управителей первого и десятого домов. Их положение — исходные данные для символического чтения, а не ответ о результате собеседования.','fact_id':data['significators']['subject'],'rule_id':'H005'}],'reflection':'Какие факты о вакансии помогут вам принять решение независимо от карты?'}
-    lang = i18n.language(request)
     question = 'Как посмотреть на перспективу новой работы?'
     if lang == 'en':
         question = 'How can I reflect on the prospect of a new job?'
@@ -351,7 +372,30 @@ def demo(request:Request):
         question = example['question']
         data['answer'] = {'summary':example['summary'], 'factors':[{'text':example['factor'],'fact_id':data['significators']['subject'],'rule_id':'H005'}], 'reflection':example['reflection']}
     data['language'] = lang
-    return public_report({'id':'demo','question':question,'city':'New York City','data':data},lang)
+    return {'id':'demo','question':question,'city':'New York City','data':data}
+
+
+@app.get('/api/demo')
+def demo(request:Request):
+    lang = i18n.language(request)
+    return public_report(demo_record(lang),lang)
+
+
+@app.post('/api/preview/journal-example')
+def journal_example(request:Request):
+    if os.getenv('VERCEL_ENV') != 'preview' or not os.getenv('HORARY_PREVIEW_DATABASE_URL'):
+        raise HTTPException(404)
+    own = owner(request)
+    lang = i18n.language(request)
+    sample = demo_record(lang)
+    sample['data']['admin_test'] = True
+    # One sample per browser and language, even on repeated clicks.
+    rid = 'sample-' + hashlib.sha256((own+lang).encode()).hexdigest()[:24]
+    with storage.connect() as db:
+        db.execute("""INSERT INTO reports(id,owner,question,topic,city,data)
+            VALUES (%s,%s,%s,'career',%s,%s) ON CONFLICT (id) DO NOTHING""",
+            (rid,own,sample['question'],sample['city'],Jsonb(sample['data'])))
+    return {'ok':True}
 
 @app.get('/i18n/{lang}.js')
 def locale_script(lang:str):
