@@ -30,7 +30,28 @@
   const path=new URL(location.href).pathname.replace(/\/$/,'') || '/';
   const routeParts=path.split('/').filter(Boolean);
   const publicRoute=currentArticle||(languages.includes(routeParts[0])&&(routeParts.length===1||(routeParts.length===2&&['about','technical','articles',...tools].includes(routeParts[1])))?path:'/');
-  function load(src,route){const s=document.createElement('script');s.src=src;s.defer=true;if(route)s.dataset.route=route;document.head.appendChild(s);}
+  const diagnostics=document.createElement('small');
+  diagnostics.setAttribute('role','status');
+  diagnostics.hidden=true;
+  function showState(state){
+    if(!testMode||!allowed)return;
+    diagnostics.hidden=false;
+    const labels=language==='ru'
+      ? {loading:'Загрузка тега',loaded:'Тег загружен. Доставку событий проверяйте в DebugView.',error:'Ошибка загрузки тега. Проверьте сеть и блокировщики.'}
+      : {loading:'Loading tag',loaded:'Tag loaded. Check event delivery in DebugView.',error:'Tag failed to load. Check network and blockers.'};
+    diagnostics.textContent='GA4 · '+labels[state];
+  }
+  function load(src,route,google=false){
+    const s=document.createElement('script');
+    s.src=src;s.defer=true;
+    if(route)s.dataset.route=route;
+    if(google&&testMode){
+      showState('loading');
+      s.onload=()=>showState('loaded');
+      s.onerror=()=>showState('error');
+    }
+    document.head.appendChild(s);
+  }
   function track(name,details={}){
     if(!live||!allowed||!eventNames.has(name))return;
     const data={language,site_language:language,app_version:config.version,environment:'production',page_location:cleanURL(location.href),page_referrer:referrer,page_title:document.title,article_path:attribution(),traffic_mode:testMode?'test':'live'};
@@ -58,7 +79,7 @@
     window.gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
     window.gtag('js',new Date());
     window.gtag('config','G-ZH7Z2S8T3L',{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,page_location:cleanURL(location.href),page_referrer:referrer,page_title:document.title,traffic_mode:testMode?'test':'live',...(testMode?{debug_mode:true}:{})});
-    load('https://www.googletagmanager.com/gtag/js?id=G-ZH7Z2S8T3L');
+    load('https://www.googletagmanager.com/gtag/js?id=G-ZH7Z2S8T3L',null,true);
     window.gtag('event','page_view',{page_location:cleanURL(location.href),page_referrer:referrer,page_title:document.title,language,site_language:language,app_version:config.version,environment:'production',article_path:attribution(),traffic_mode:testMode?'test':'live',...(testMode?{debug_mode:true}:{})});
     if(currentArticle)track('article_viewed');
     if(document.getElementById('questionForm')&&!location.hash.startsWith('#share='))track('landing_view');
@@ -76,7 +97,7 @@
   const testToggle=document.createElement('button');testToggle.type='button';
   function testLabel(){testToggle.textContent=local?local[5]+(testMode?local[6]:local[7]):english?'Test analytics: '+(testMode?'on':'off'):'Тестовая аналитика: '+(testMode?'вкл':'выкл');}
   testLabel();testToggle.onclick=()=>{testMode=!testMode;try{localStorage.setItem(testKey,testMode?'yes':'no');sessionStorage.removeItem(contextKey);}catch{}context=null;testLabel();if(started)location.reload();};
-  panel.append(message,yes,no,info,testToggle);document.body.append(panel);
+  panel.append(message,yes,no,info,testToggle,diagnostics);document.body.append(panel);
   const settings=document.createElement('button');settings.className='text-btn';settings.textContent=local?local[0]:english?'Analytics settings':'Настройки аналитики';settings.onclick=()=>{panel.hidden=false;yes.focus();};(document.querySelector('footer')||document.body).append(settings);
   let choice;try{choice=localStorage.getItem(key);}catch{}if(choice){panel.hidden=true;if(choice==='yes')start();}
 })();

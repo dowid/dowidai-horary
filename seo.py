@@ -2,7 +2,7 @@
 import json
 import re
 from html import escape, unescape
-from editorial import TOOLS, ARTICLE_SLUGS, NEW_SLUGS, ARTICLE_DATES, ARTICLE_UPDATES
+from editorial import TIME_GUIDE, TIME_LANGS, TIME_PATH, translations, TOOLS, ARTICLE_SLUGS, NEW_SLUGS, ARTICLE_DATES, ARTICLE_UPDATES
 
 BASE = 'https://www.askhorary.app'
 PATHS = ('', '/about', '/technical', '/articles') + tuple('/articles/'+s for s in ARTICLE_SLUGS) + tuple('/' + slug for slug in TOOLS)
@@ -24,7 +24,7 @@ def enhance(html, lang, path, languages=('ru','en')):
     structured = {'@context':'https://schema.org','@type':'WebSite','name':'Ask Horary','url':BASE,'inLanguage':list(languages)}
     tags += '<script type="application/ld+json">'+json.dumps(structured,ensure_ascii=False).replace('<','\u003c')+'</script>'
     slug = path.removeprefix('/articles/')
-    if slug in NEW_SLUGS or (lang, slug) in ARTICLE_UPDATES:
+    if slug == TIME_GUIDE or slug in NEW_SLUGS or (lang, slug) in ARTICLE_UPDATES:
         article = {'@context':'https://schema.org', '@type':'Article', 'headline':title.removesuffix(' | Ask Horary'), 'description':description, 'inLanguage':lang, 'datePublished':ARTICLE_DATES.get(slug, '2026-10-23'), 'mainEntityOfPage':url, 'author':{'@type':'Organization','name':'Ask Horary','url':BASE+'/'+lang+'/about'}, 'publisher':{'@type':'Organization','name':'Ask Horary','url':BASE}}
         if (lang, slug) in ARTICLE_UPDATES:
             article['dateModified'] = ARTICLE_UPDATES[(lang, slug)]
@@ -40,9 +40,11 @@ def enhance(html, lang, path, languages=('ru','en')):
 def sitemap(languages):
     rows=[]
     for lang in languages:
-        for path in PATHS:
-            links=''.join(f'<xhtml:link rel="alternate" hreflang="{code}" href="{BASE}/{code}{path}"/>' for code in languages)
-            links+=f'<xhtml:link rel="alternate" hreflang="x-default" href="{BASE}/en{path}"/>'
+        for path in PATHS + ((TIME_PATH,) if lang in TIME_LANGS else ()):
+            codes = translations(path, languages)
+            default = 'en' if 'en' in codes else codes[0]
+            links=''.join(f'<xhtml:link rel="alternate" hreflang="{code}" href="{BASE}/{code}{path}"/>' for code in codes)
+            links+=f'<xhtml:link rel="alternate" hreflang="x-default" href="{BASE}/{default}{path}"/>'
             date = ARTICLE_UPDATES.get((lang,path.removeprefix('/articles/')), ARTICLE_DATES.get(path.removeprefix('/articles/')))
             modified = f'<lastmod>{date}</lastmod>' if date else ''
             rows.append(f'<url><loc>{BASE}/{lang}{path}</loc>{modified}{links}</url>')

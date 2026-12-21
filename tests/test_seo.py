@@ -5,7 +5,7 @@ from fastapi.testclient import TestClient
 import app as web
 import seo
 import i18n
-from editorial import NEW_SLUGS, ARTICLE_DATES
+from editorial import NEW_SLUGS, ARTICLE_DATES, TIME_LANGS, TIME_PATH
 
 
 def test_root_redirect_preserves_campaign_and_existing_archive():
@@ -46,11 +46,12 @@ def test_sitemap_and_all_public_metadata():
         r=c.get('/sitemap.xml')
         root=ET.fromstring(r.text)
         urls=root.findall('{*}url')
-        assert len(urls)==len(seo.PATHS)*len(i18n.LANGUAGES)
+        assert len(urls)==len(seo.PATHS)*len(i18n.LANGUAGES)+len(TIME_LANGS)
         for entry in urls:
             url=entry.find('{*}loc').text
             assert url.startswith(seo.BASE)
-            assert len(entry.findall('{*}link'))==len(i18n.LANGUAGES)+1
+            expected = TIME_LANGS if url.endswith(TIME_PATH) else i18n.LANGUAGES
+            assert len(entry.findall('{*}link'))==len(expected)+1
             response=c.get(url.removeprefix(seo.BASE))
             assert response.status_code==200
             text=response.text
@@ -87,3 +88,20 @@ def test_new_articles_are_linked_localized_and_structured():
                 assert 'https://' in text
                 assert 'href="/'+lang+'"' in text
         assert c.get('/en/articles/not-a-real-article').status_code==404
+
+
+def test_time_article_only_links_published_languages():
+    with TestClient(web.app) as c:
+        for lang in i18n.LANGUAGES:
+            path = '/'+lang+TIME_PATH
+            page = c.get(path)
+            if lang not in TIME_LANGS:
+                assert page.status_code == 404
+                continue
+            assert page.status_code == 200 and page.text.count('<h1>') == 1
+            assert 'aa.usno.navy.mil' in page.text and 'astro.com/swisseph' in page.text
+            assert '2026-12-21' in page.text and '/en'+TIME_PATH not in page.text
+            for code in TIME_LANGS:
+                assert f'hreflang="{code}"' in page.text
+            for prefix in ('','/articles','/horary-calculator'):
+                assert f'href="{path}"' in c.get('/'+lang+prefix).text

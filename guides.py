@@ -4,7 +4,7 @@ import re
 from functools import lru_cache
 from html import escape as e
 from pathlib import Path
-from editorial import TOOLS, LESSONS
+from editorial import TOOLS, LESSONS, TIME_PATH, TIME_LANGS
 
 ROOT = Path(__file__).parent
 # Lesson -> related interactive form. Five example groups use a common form.
@@ -16,12 +16,38 @@ def copy_for(lang):
     return json.loads((ROOT / 'content' / 'guides' / (lang + '.json')).read_text(encoding='utf-8-sig'))
 
 
+@lru_cache(maxsize=2)
+def time_copy(lang):
+    return json.loads((ROOT / 'content' / 'guides' / (lang + '-time.json')).read_text(encoding='utf8'))
+
+
+def time_guide(lang, data):
+    copy = time_copy(lang)
+    parts = []
+    for paragraph in copy['paragraphs']:
+        if paragraph.startswith('## '):
+            parts.append('<h2>'+e(paragraph[3:])+'</h2>')
+        else:
+            parts.append('<p>'+e(paragraph)+'</p>')
+    return f'''<main class="lesson"><article>
+    <a href="/{lang}/articles">← {e(data['guides'])}</a>
+    <h1>{e(copy['title'])}</h1><div class="lesson-grid"><div>
+    {''.join(parts)}
+    <a class="guide-action" href="/{lang}/horary-calculator#questionForm">{e(data['ask'])} ↗</a>
+    <h2>{e(copy['sources'])}</h2>
+    <ul><li><a href="https://aa.usno.navy.mil/faq/GAST">US Naval Observatory · Sidereal Time</a></li>
+    <li><a href="https://www.astro.com/swisseph/swephprg.htm">Swiss Ephemeris · House calculation</a></li></ul>
+    </div>{figure(lang,data)}</div>{links(lang,data)}</article></main>'''
+
+
 def links(lang, data, tools=False):
     items = data['pages' if tools else 'articles']
     routes = TOOLS if tools else LESSONS
     prefix = '/' + lang + ('/' if tools else '/articles/')
     cards = ''.join(f'<a href="{prefix}{slug}"><span>{i+1:02}</span>{e(item[0])}<b aria-hidden="true">↗</b></a>'
                     for i, (slug, item) in enumerate(zip(routes, items)))
+    if not tools and lang in TIME_LANGS:
+        cards += f'<a href="/{lang}{TIME_PATH}"><span>06</span>{e(time_copy(lang)["title"])}<b aria-hidden="true">↗</b></a>'
     title = data['topics' if tools else 'guides']
     return f'<section class="guide-links"><h2>{e(title)}</h2><div>{cards}</div></section>'
 
@@ -37,6 +63,14 @@ def lesson(lang, data, i):
     title, lead, first, body, second, detail, action = map(e, data['articles'][i])
     tool = RELATED[i]
     questions = ''
+    if lang == 'ru' and i == 4:
+        questions = '''<h3>Сверьте время и город на примере</h3>
+        <p>Представьте, что в Москве вы отправили вопрос в 01:00 21 декабря. В карте указано 22:00 UTC 20 декабря. Это один момент. Вычтите три часа из московского времени и проверьте, не сменилась ли дата.</p>
+        <p>Если вы спрашиваете о работе в другом городе, выберите тот город, где вы сейчас. При сравнении двух карт сверьте координаты, систему домов и градус ASC. Только после этого сравнивайте трактовки.</p>'''
+    if lang == 'ru' and i == 3:
+        questions = '''<h3>Как превратить тревогу в проверяемый вопрос</h3>
+        <p>«Что у нас будет?» можно уточнить до «Договоримся ли мы о встрече до воскресенья?». Заранее решите, что считать договорённостью. Например, оба подтвердили время и место.</p>
+        <p>Для работы принцип тот же. Вместо «Меня ценят?» спросите «Предложит ли руководитель новую должность на встрече в пятницу?». Отделите предложение от похвалы и запишите, что произошло после разговора.</p>'''
     if i == 3:
         for k, name in enumerate(data['groups']):
             rows = ''.join(f'<li><a href="/{lang}#sample-{j+1}">{e(data["questions"][j])} ↗</a></li>'
@@ -58,7 +92,11 @@ def apply(html, lang, path):
     data = copy_for(lang)
     slug = path.split('/')[-1]
     title = description = None
-    if slug in LESSONS:
+    if path == TIME_PATH:
+        copy = time_copy(lang)
+        title, description = copy['title'], copy['description']
+        html = re.sub(r'<main\b.*?</main>', lambda _: time_guide(lang,data), html, count=1, flags=re.S)
+    elif slug in LESSONS:
         i = LESSONS.index(slug)
         title, description = data['articles'][i][:2]
         html = re.sub(r'<main\b.*?</main>', lambda _: lesson(lang, data, i), html, count=1, flags=re.S)

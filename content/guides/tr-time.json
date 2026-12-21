@@ -1,0 +1,20 @@
+{
+  "title": "Ücretsiz horary haritası nasıl okunur? Önce şehir ve saati kontrol edin",
+  "description": "Ücretsiz horary hesaplamasında hangi şehir ve saat kullanılır? Bir iş görüşmesi örneğiyle UTC farkını, yükseleni ve evleri kontrol edin.",
+  "paragraphs": [
+    "İstanbul’da oturuyorsunuz. Ankara’daki bir şirketle iş görüşmeniz dün saat 14.00’te bitti. Bugün saat 21.00’de aklınıza şu soru takıldı. “Cuma gününe kadar ikinci görüşme için davet alacak mıyım?”",
+    "Harita için hangi şehri seçeceksiniz? Görüşmenin saatini mi kullanacaksınız?",
+    "Ask Horary soruyu gönderdiğiniz anı esas alır. Bu örnekte siz İstanbul’daysanız şehir olarak İstanbul’u seçersiniz. Şirketin adresini, doğum saatinizi veya görüşmenin başlangıç saatini girmeniz gerekmez. Başka bir araçta aynı haritayı açmak istiyorsanız sonuç ekranındaki saati kaydedin.",
+    "## Aynı an, iki farklı saat",
+    "Telefonunuz UTC+3 gösteriyorsa yerel saat 21.00 iken UTC 18.00’dir. İki ekran arasında üç saat fark olması tek başına bir hata göstermez. Tarihe de bakın. Gece 01.00’de gönderilen aynı soru UTC’ye göre bir önceki günün 22.00’sine denk gelir.",
+    "İki harita farklı görünüyorsa önce aynı anı gösterip göstermediklerini kontrol edin. Ardından haritadaki koordinatları ve ev sistemini karşılaştırın. Ask Horary’de evler Regiomontanus sistemiyle hesaplanır.",
+    "## Şehir değişince ne değişir?",
+    "Dünya döndükçe gökyüzünün yerel ufka göre görünümü değişir. Aynı anda farklı boylamlarda yerel yıldız zamanı farklıdır. Bu yüzden bir haritada şehir değiştiğinde yükselenin ve ev sınırlarının dereceleri de değişebilir.",
+    "Küçük bir kontrol yapabilirsiniz. Haritanın solundaki ASC işaretini bulun. Yanındaki burcu ve dereceyi yazın. İkinci haritada aynı noktaya bakın. Bir fark varsa iki yorumu karşılaştırmadan önce saat dilimine, konuma ve hesaplama ayarlarına geri dönün.",
+    "## Yorumdan sonra ne yapmalı?",
+    "Geleneksel soru astrolojisinde birinci ev soruyu soran kişiyle, onuncu ev ise meslek ve statüyle ilişkilendirilir. Bu anlamlar astrolojik geleneğe aittir. Gökyüzündeki konumların hesaplanabilmesi, şirketin cuma günü size dönüş yapacağını kanıtlamaz.",
+    "Örneğimizde “davet” kelimesinin anlamını baştan belirleyin. Başvurunuzun alındığını bildiren otomatik e-posta yeterli mi? Yoksa ikinci görüşme için tarih önerilmesini mi bekliyorsunuz? Bu ayrım, cuma günü sonucu değerlendirirken işinizi kolaylaştırır.",
+    "Beta döneminde kullanım sınırı vardır. Sorunuza şirket veya kişi adı eklemeniz gerekmez."
+  ],
+  "sources": "Kaynaklar"
+}
