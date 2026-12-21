@@ -141,13 +141,21 @@ def description_page(filename, lang='ru'):
 def cities():
     return geonamescache.GeonamesCache().get_cities()
 
-ALIASES={'москва':'Moscow','санкт-петербург':'Saint Petersburg','нью-йорк':'New York City','киев':'Kyiv','київ':'Kyiv','минск':'Minsk','варшава':'Warsaw','бруклин':'Brooklyn','индианаполис':'Indianapolis','лондон':'London','тбилиси':'Tbilisi','алматы':'Almaty','астана':'Astana','берлин':'Berlin','тель-авив':'Tel Aviv','дубай':'Dubai','одесса':'Odesa'}
+ALIASES={
+    'とうきょう':'東京','きょうと':'京都','おおさか':'大阪','よこはま':'横浜',
+    'なごや':'名古屋','さっぽろ':'札幌','ふくおか':'福岡','こうべ':'神戸',
+    'москва':'Moscow','санкт-петербург':'Saint Petersburg','нью-йорк':'New York City','киев':'Kyiv','київ':'Kyiv','минск':'Minsk','варшава':'Warsaw','бруклин':'Brooklyn','индианаполис':'Indianapolis','лондон':'London','тбилиси':'Tbilisi','алматы':'Almaty','астана':'Astana','берлин':'Berlin','тель-авив':'Tel Aviv','дубай':'Dubai','одесса':'Odesa'}
 @app.get('/api/cities')
 def search_cities(q:str=''):
     term=ALIASES.get(q.lower().strip(),q.strip()).casefold()
     if len(term)<2 or len(term)>80:return []
     found=[c for c in cities().values() if any(term in n.casefold() for n in [c['name']]+c.get('alternatenames',[]))]
-    found.sort(key=lambda c:(c['name'].casefold()!=term,-c['population']))
+    # Exact local names outrank substrings, e.g. 京都 (Kyoto) before 東京都 (Tokyo).
+    def rank(c):
+        exact = c['name'].casefold() == term
+        alternate = any(term == n.casefold() for n in c.get('alternatenames', []))
+        return (not exact, not alternate, -c['population'])
+    found.sort(key=rank)
     return [dict(id=str(c['geonameid']),name=c['name'],country=c['countrycode'],timezone=c['timezone']) for c in found[:8]]
 
 class ClarificationTurn(BaseModel):

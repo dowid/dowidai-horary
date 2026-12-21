@@ -50,3 +50,10 @@
  .walkthrough .eyebrow:first-child{margin-top:0}
 }
 html[lang=ja] .lesson h1,html[lang=ja] .guide-links a,html[lang=ja] .walkthrough h2{line-height:1.45;letter-spacing:0}
+
+.guide-faq{margin:40px auto;max-width:760px;line-height:1.8}
+.guide-faq h2{font-size:clamp(21px,3vw,28px)}
+.guide-faq details{border-bottom:1px solid #cdd4c8}
+.guide-faq summary{cursor:pointer;padding:16px 0;font-weight:600}
+.guide-faq p{margin:0 0 18px}
+:lang(ja) .hero h1{line-height:1.32;line-break:strict;word-break:normal}

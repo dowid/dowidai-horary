@@ -33,3 +33,14 @@ def test_practice_pages(lang, monkeypatch):
         article = c.get(f'/{lang}/articles/25-horary-questions')
         assert article.text.count(f'href="/{lang}#sample-') == 25
         assert 'id="questionForm"' not in article.text
+
+
+def test_japanese_search_and_city_selection():
+    with TestClient(app.app) as c:
+        for url, heading in [('/ja','よくある質問'),('/ja/horary-calculator','チャート作成のヒント')]:
+            html = c.get(url).text
+            assert heading in html and '無料' in re.search('<title>(.*?)</title>',html)[1]
+            assert '例：東京、きょうと、Osaka' in html
+        for term, name in [('京都','Kyoto'),('きょうと','Kyoto'),('東京都','Tokyo'),('とうきょう','Tokyo')]:
+            city = c.get('/api/cities',params={'q':term}).json()[0]
+            assert city['name']==name and city['country']=='JP'

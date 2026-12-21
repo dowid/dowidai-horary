@@ -80,11 +80,16 @@ def apply(html, lang, path):
         if i is None:
             html = html.replace('</main>', '<template id="sample-list">'+''.join(f'<span>{e(q)}</span>' for q in data['questions'])+'</template></main>', 1)
         html = html.replace('</head>', '<script src="/static/guides.js" defer></script></head>')
+        faq = data.get('faq', {}).get(slug or 'home')
+        help_section = ''
+        if faq:
+            entries = ''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faq[1:])
+            help_section = f'<section class="guide-faq"><h2>{e(faq[0])}</h2>{entries}</section>'
         block = f'''<div class="guide-wrap"><section class="walkthrough">
         <div>{extra}<span class="eyebrow">{e(data['example'])}</span>
         <h2>{e(sample)}</h2><p>{e(excerpt)}</p><p class="lesson-note">{e(data['limit'])}</p>
         <a href="#questionForm">{e(data['ask'])} ↑</a></div>{figure(lang, data)}</section>
-        {links(lang,data,True)}{links(lang,data)}</div>'''
+        {help_section}{links(lang,data,True)}{links(lang,data)}</div>'''
         html = html.replace('<section class="how"', block+'<section class="how"', 1)
     elif path == '/articles':
         html = html.replace('<div class="journal-grid">',links(lang,data)+links(lang,data,True)+'<div class="journal-grid">',1)
