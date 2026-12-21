@@ -46,6 +46,9 @@ def sitemap(languages):
             links=''.join(f'<xhtml:link rel="alternate" hreflang="{code}" href="{BASE}/{code}{path}"/>' for code in codes)
             links+=f'<xhtml:link rel="alternate" hreflang="x-default" href="{BASE}/{default}{path}"/>'
             date = ARTICLE_UPDATES.get((lang,path.removeprefix('/articles/')), ARTICLE_DATES.get(path.removeprefix('/articles/')))
+            if path in ('', '/horary-calculator'):
+                # The calculator and home entry point launched together in all locales.
+                date = '2026-12-21'
             modified = f'<lastmod>{date}</lastmod>' if date else ''
             rows.append(f'<url><loc>{BASE}/{lang}{path}</loc>{modified}{links}</url>')
     return '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'+''.join(rows)+'</urlset>'
