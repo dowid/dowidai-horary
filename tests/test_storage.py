@@ -134,10 +134,14 @@ def test_english_reading_saved_shared_and_keeps_original_language(db_schema,monk
     monkeypatch.setattr(web.httpx,'Client',Client)
     with TestClient(web.app) as c:
         c.get('/en')
-        r=c.post('/api/readings',json={'question':'How can I reflect on my current job?','city_id':'5128581','topic':'career','consent':True,'language':'en'},headers={'X-Horary-Language':'en'})
+        original=c.post('/api/chart',json={'language':'en','city_id':'5128581','moment':'2026-10-23T08:00'}).json()['data']
+        assert not calls
+        r=c.post('/api/readings',json={'chart_time':original['time'],'question':'How can I reflect on my current job?','city_id':'5128581','topic':'career','consent':True,'language':'en'},headers={'X-Horary-Language':'en'})
         assert r.status_code==200
         data=r.json();rid=data['id']
         assert data['data']['language']=='en'
+        for key in ('time','latitude','longitude','houses','planets','aspects'):
+            assert data['data'][key]==original[key]
         assert 'на английском' in calls[0]['messages'][0]['content']
         url='/api/readings/'+rid
         assert c.post(url+'/journal',json={'outcome':'bad'}).status_code==422

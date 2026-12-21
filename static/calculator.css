@@ -1,0 +1,28 @@
+.calc-link{display:block;width:fit-content;color:var(--ink);border-bottom:1px solid #789280;font-weight:600;text-decoration:none;padding:6px 0;margin:8px 0 21px;line-height:1.4}
+#chartForm{scroll-margin-top:88px}
+#chartForm .form-top{gap:8px;flex-wrap:wrap;margin-bottom:22px}
+#chartForm .eyebrow{letter-spacing:.12em}
+#chartForm .hint{margin:14px 0 0;line-height:1.55}
+.calc-tabs{display:flex;flex-wrap:wrap;gap:5px;padding:5px;background:#edf0e6;border-radius:17px;margin:22px 0 14px}
+.calc-tabs label{display:flex;justify-content:center;align-items:center;flex:1 1 105px;cursor:pointer;padding:12px 6px;border-radius:13px;text-align:center;margin:0;font:500 14px/1.4 system-ui;color:var(--ink);gap:6px}
+.calc-tabs label:has(:checked){background:white;box-shadow:0 2px 6px #273f3710}
+.calc-tabs input{width:15px;height:15px;flex:none;margin:0;accent-color:#31644e}
+#chartFields select,#chartFields input{width:100%;min-width:0;max-width:100%;font:16px/1.4 system-ui;padding:12px 10px;border:1px solid #c6cbbc;border-radius:12px;background:#fff;color:var(--ink);margin:4px 0 10px}
+#buildChart,#openAI{width:100%;margin-top:12px;white-space:normal;height:auto;min-height:54px;line-height:1.35;padding:14px 16px}
+#buildChart[aria-busy]{cursor:progress}
+.chart-only .result-grid{display:flex;align-items:flex-start;gap:28px}
+.chart-only .chart-card{order:-1;width:58%;max-width:710px}
+.chart-only #calcPanel{flex:1;width:100%;min-width:0}
+#calcOffer{background:#e7eddf;border-radius:18px;padding:24px;line-height:1.6}
+#calcOffer p{margin:0 0 10px}
+.chart-only #resultQuestion{font-size:clamp(32px,4vw,54px);background:none;padding:0;box-shadow:none}
+.chart-only .result-head{margin:24px 0}
+.chart-only .ai-source{display:none}
+.chart-only .disclaimer{display:none}
+#aiSection{scroll-margin-top:90px}
+@media(max-width:850px){
+ .chart-only .result-grid{flex-direction:column;gap:16px}
+ .chart-only .chart-card{width:100%;max-width:none;padding:10px}
+ #calcOffer{padding:18px}
+ #chartForm .city-wrap input,#chartFields input{font-size:16px}
+}

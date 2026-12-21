@@ -3,7 +3,7 @@
   const live=config.environment==='production' && ['www.askhorary.app','askhorary.app'].includes(location.hostname);
   const languages=JSON.parse(config.languages||'["ru","en"]');
   const language=languages.includes(document.documentElement.lang)?document.documentElement.lang:'ru';
-  const eventNames=new Set(['article_viewed','article_question_clicked','landing_view','question_started','city_selected','reading_submitted','reading_completed','reading_failed','demo_viewed','archive_opened','share_created','shared_reading_viewed','feedback_sent','chart_downloaded','voice_started','voice_completed','voice_failed']);
+  const eventNames=new Set(['chart_built','chart_ai_opened','article_viewed','article_question_clicked','landing_view','question_started','city_selected','reading_submitted','reading_completed','reading_failed','demo_viewed','archive_opened','share_created','shared_reading_viewed','feedback_sent','chart_downloaded','voice_started','voice_completed','voice_failed']);
   const cleanURL=value=>{try{const u=new URL(value,location.origin);return u.origin+u.pathname;}catch{return '';}};
   const referrer=(()=>{try{return new URL(document.referrer).origin+'/';}catch{return '';}})();
   let allowed=false,started=false;

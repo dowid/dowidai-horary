@@ -1,4 +1,5 @@
 """Localized search pages and lessons. Only editorial copy, never visitor data."""
+import calculator_ui
 import json
 import re
 from functools import lru_cache
@@ -48,6 +49,8 @@ def links(lang, data, tools=False):
                     for i, (slug, item) in enumerate(zip(routes, items)))
     if not tools and lang in TIME_LANGS:
         cards += f'<a href="/{lang}{TIME_PATH}"><span>06</span>{e(time_copy(lang)["title"])}<b aria-hidden="true">↗</b></a>'
+    if tools:
+        cards = cards.replace(e(items[0][0]),e(calculator_ui.COPY[lang]['title']),1)
     title = data['topics' if tools else 'guides']
     return f'<section class="guide-links"><h2>{e(title)}</h2><div>{cards}</div></section>'
 
@@ -107,10 +110,16 @@ def apply(html, lang, path):
         extra = ''
         if i is not None:
             title, description, sample, heading, explanation, excerpt = data['pages'][i]
+            if i == 0:
+                labels = calculator_ui.COPY[lang]
+                title, description = labels['title'], labels['intro']
+                heading, explanation = labels['details'], labels['free']
             extra = f'<h2>{e(heading)}</h2><p>{e(explanation)}</p>'
-        hero = f'<h1>{e(title)}</h1><p class="lead">{e(description)}</p><p class="guide-free">{e(data["free"])}</p>'
+        note = 'PNG · SVG · UTC' if i == 0 else data['free']
+        action = calculator_ui.COPY[lang]['build'] if i == 0 else data['ask']
+        hero = f'<h1>{e(title)}</h1><p class="lead">{e(description)}</p><p class="guide-free">{e(note)}</p>'
         html = re.sub(r'<h1>.*?<button id="demoBtn"', lambda _: hero+'<button id="demoBtn"', html, count=1, flags=re.S)
-        jump = f'<a class="mobile-ask" href="#question">{e(data["ask"])} ↓</a>'
+        jump = f'<a class="mobile-ask" href="#question">{e(action)} ↓</a>'
         html = html.replace('<button id="demoBtn"', jump+'<button id="demoBtn"', 1)
         picks = [sample] if i is not None else [data['pages'][j][2] for j in (2,3,0)]
         choices = ''.join(f'<button type="button" class="guide-pick">{e(q)}</button>' for q in picks)
@@ -126,9 +135,13 @@ def apply(html, lang, path):
         block = f'''<div class="guide-wrap"><section class="walkthrough">
         <div>{extra}<span class="eyebrow">{e(data['example'])}</span>
         <h2>{e(sample)}</h2><p>{e(excerpt)}</p><p class="lesson-note">{e(data['limit'])}</p>
-        <a href="#questionForm">{e(data['ask'])} ↑</a></div>{figure(lang, data)}</section>
+        <a href="#questionForm">{e(action)} ↑</a></div>{figure(lang, data)}</section>
         {help_section}{links(lang,data,True)}{links(lang,data)}</div>'''
         html = html.replace('<section class="how"', block+'<section class="how"', 1)
+        if i == 0 or i is None:
+            html = calculator_ui.render(html,lang,i == 0)
+        if i == 0:
+            html = html.replace('<section class="how"', '<section hidden class="how"',1)
     elif path == '/articles':
         html = html.replace('<div class="journal-grid">',links(lang,data)+links(lang,data,True)+'<div class="journal-grid">',1)
     elif slug in ('methods','how-to-read-horary-chart'):
