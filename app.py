@@ -25,6 +25,7 @@ from engine import chart, wheel
 from topics import TOPICS, topic_rules, allowed_rules
 from topic_detection import detect_topic, combined_usage, validate_routing_input
 import storage
+import calculator_stats
 from events import timeline
 from chart_render import event_sheet, full_sheet
 import i18n
@@ -226,7 +227,7 @@ async def transcribe(request:Request):
         raise HTTPException(503, 'Не удалось распознать речь. Вопрос можно написать или повторить запись через минуту.')
 
 @app.post('/api/chart')
-def calculate_chart(body: calculator.ChartInput):
+def calculate_chart(body: calculator.ChartInput, request: Request):
     if body.language not in i18n.LANGUAGES:
         raise HTTPException(422, 'invalid_language')
     city = cities().get(body.city_id)
@@ -238,7 +239,17 @@ def calculate_chart(body: calculator.ChartInput):
     moment = calculator.resolve(body, city)
     data = chart(moment, lat, lon, 'general')
     data['language'] = body.language
-    return public_report({'id':'chart', 'city':city['name'], 'question':'', 'data':data}, body.language)
+    result = public_report({'id':'chart', 'city':city['name'], 'question':'', 'data':data}, body.language)
+    token = calculator_stats.record(request,'built',body.language)
+    if token:
+        result['chart_id'] = token
+    return result
+
+@app.post('/api/chart/download/{kind}')
+def chart_download(request: Request, kind: Literal['png','svg']):
+    calculator_stats.record(request,kind)
+    return {'ok':True}
+
 
 
 @app.post('/api/readings')
@@ -276,6 +287,8 @@ def reading(body:Question,request:Request):
             'budget': 'Бесплатный лимит этого месяца исчерпан. Архив остаётся доступен.',
         }
         raise HTTPException(429, messages[reason])
+    if body.chart_time is not None:
+        calculator_stats.record(request,'requested')
     try:
         with httpx.Client(timeout=30) as classifier:
             decision, classification_usage=detect_topic(classifier,model,os.environ['OPENAI_API_KEY'],context,body.language)
@@ -309,6 +322,8 @@ def reading(body:Question,request:Request):
     rid=secrets.token_urlsafe(18)
     with storage.connect() as db:
         db.execute('INSERT INTO reports(id,owner,question,topic,city,data) VALUES (%s,%s,%s,%s,%s,%s)',(rid,own,question,topic,city['name'],Jsonb(data)))
+    if body.chart_time is not None:
+        calculator_stats.record(request,'completed',report_id=rid)
     return public_report({'id':rid,'question':question,'city':city['name'],'data':data}, body.language)
 
 @app.get('/api/archive')

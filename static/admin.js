@@ -17,7 +17,29 @@
     if(!rows.length){target.append(node('p','Пока нет данных'));return;}
     for(const row of rows){const line=node('p','');line.className='admin-breakdown';line.append(node('span',labels[row.label]||row.label),node('strong',count(row.count)));target.append(line);}
   }
+  function renderCalculator(calc){
+    const select=$('calcPeriod'), metrics=$('calcMetrics'), dates=$('calcDates'), rates=$('calcRates');
+    const date=s=>s.split('-').reverse().join('.');
+    const percent=(n,total)=>total?(100*n/total).toLocaleString('ru-RU',{maximumFractionDigits:1})+'%':'нет данных';
+    select.onchange=()=>{
+      metrics.replaceChildren();
+      rates.textContent='';
+      const p=calc?.periods[select.value];
+      if(!p){dates.textContent='Статистика временно недоступна';return;}
+      if(p.last_day<calc.started){dates.textContent='Сбор начался '+date(calc.started)+'. За этот период данных нет.';return;}
+      const partial=p.first_day && p.first_day<=calc.started;
+      dates.textContent=date(!p.first_day||partial?calc.started:p.first_day)+' – '+date(p.last_day)+(partial?' · неполный период':'')+' · '+count(p.charts)+' карт';
+      const values=[['Построили карту',p.visitors],['Начали скачивание',p.downloads],['Запросили разбор ИИ',p.requests],['Из них после скачивания той же карты',p.after_download],['Получили готовый разбор',p.answers]];
+      for(const [label,value] of values){
+        const card=node('article','');card.className='admin-metric';
+        card.append(node('span',label),node('strong',count(value)));metrics.append(card);
+      }
+      rates.textContent='Скачивание · '+percent(p.downloads,p.visitors)+' (PNG '+count(p.png)+', SVG '+count(p.svg)+'). Запрос ИИ · '+percent(p.requests,p.visitors)+'. Среди скачавших запросили ИИ · '+percent(p.after_download,p.downloads)+'.';
+    };
+    select.onchange();
+  }
   function render(data){
+    renderCalculator(data.calculator);
     const t=data.totals;
     const costs=data.costs,money=value=>value==null?'Нет данных':new Intl.NumberFormat('ru-RU',{style:'currency',currency:'USD',minimumFractionDigits:4,maximumFractionDigits:6}).format(value);
     const costValues=[['Выбранные разборы',costs.included_reports?costs.estimated_total_usd:null],['Текущий месяц · UTC',costs.included_reports?costs.estimated_month_usd:null],['В среднем на разбор',costs.estimated_average_usd]];

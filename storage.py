@@ -18,7 +18,9 @@ def connect():
     return psycopg.connect(url, row_factory=dict_row, connect_timeout=10)
 
 def migrate():
+    import calculator_stats
     with connect() as db:
+        calculator_stats.migrate(db)
         db.execute('CREATE TABLE IF NOT EXISTS reports (id TEXT PRIMARY KEY, owner TEXT NOT NULL, created TIMESTAMPTZ NOT NULL DEFAULT now(), question TEXT NOT NULL, topic TEXT NOT NULL, city TEXT NOT NULL, data JSONB NOT NULL, share TEXT UNIQUE, feedback SMALLINT)')
         db.execute('CREATE INDEX IF NOT EXISTS reports_owner ON reports(owner, created DESC)')
         db.execute('CREATE TABLE IF NOT EXISTS quota (month TEXT PRIMARY KEY, reservations INTEGER NOT NULL DEFAULT 0)')

@@ -109,7 +109,7 @@ def page(filename, lang, path=''):
     version = escape(os.getenv('VERCEL_GIT_COMMIT_SHA', 'local')[:12], quote=True)
     articles = escape(json.dumps(seo.ARTICLE_SLUGS + ((TIME_GUIDE,) if lang in TIME_LANGS else ())), quote=True)
     languages = escape(json.dumps(list(LANGUAGES)), quote=True)
-    scripts += f'<script src="/static/analytics.js?v=calc1" data-environment="{environment}" data-version="{version}" data-tools="{escape(json.dumps(guides.TOOLS), quote=True)}" data-articles="{articles}" data-languages="{languages}" defer></script>'
+    scripts += f'<script src="/static/analytics.js?v=calc2" data-environment="{environment}" data-version="{version}" data-tools="{escape(json.dumps(guides.TOOLS), quote=True)}" data-articles="{articles}" data-languages="{languages}" defer></script>'
     # i18n must execute before app and voice scripts.
     html = html.replace('<head>', '<head>'+scripts, 1)
     base = seo.BASE

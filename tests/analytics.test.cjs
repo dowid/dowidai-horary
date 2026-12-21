@@ -90,3 +90,16 @@ test('consent uses an explicit refusal, distinct from astronomical declination',
   assert.equal(catalog.Decline,label);
  }
 });
+
+test('calculator uses consented first-party headers only',()=>{
+ for(const [env,choice] of [['preview','yes'],['production','no'],['production',null]]){
+   assert.equal(Object.keys(run(env,choice).ctx.HoraryAnalytics.calculatorHeaders('abc')).length,0);
+ }
+ for(const mode of [true,false]){
+   const {ctx}=run('production','yes',undefined,new Map(),mode);
+   const h=ctx.HoraryAnalytics.calculatorHeaders('abc');
+   assert.equal(h['X-Calculator-Analytics'],mode?'test':'live');
+   assert.equal(h['X-Calculator-Chart'],'abc');
+   assert(!JSON.stringify(ctx.dataLayer).includes('Calculator-Chart'));
+ }
+});

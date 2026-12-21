@@ -99,6 +99,8 @@ def test_test_label_requires_auth_and_is_reversible(credentials, monkeypatch):
         for value in (True, False):
             response=c.post('/api/admin/questions/sample/test',json={'is_test':value})
             assert response.status_code==200 and response.json()['is_test'] is value
-            assert calls[-1][1]==(value,'sample')
+            assert calls[-2][1]==(value,'sample')
+            assert 'UPDATE calculator_visits' in calls[-1][0]
+            assert calls[-1][1]==(value,admin.calculator_stats.digest('report','sample'))
         assert c.post('/api/admin/questions/sample/test',json={'is_test':True},headers={'Origin':'https://attacker.example'}).status_code==403
         assert c.get('/api/admin/stats?scope=invalid').status_code==422

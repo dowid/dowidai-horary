@@ -11,6 +11,7 @@ from fastapi import APIRouter, HTTPException, Request, Response, Query
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 import storage
+import calculator_stats
 from ai_costs import saved_report_costs
 
 router = APIRouter()
@@ -130,7 +131,8 @@ def stats(request: Request, scope: Literal['all', 'live', 'test'] = 'all'):
         topics = db.execute(f'SELECT topic AS label,count(*) AS count FROM reports WHERE {condition} GROUP BY 1 ORDER BY 2 DESC').fetchall()
         models = db.execute(f"SELECT coalesce(data->>'model','unknown') AS label,count(*) AS count FROM reports WHERE {condition} GROUP BY 1 ORDER BY 2 DESC").fetchall()
         quota = db.execute("SELECT to_char(now() AT TIME ZONE 'UTC','YYYY-MM') AS month, coalesce((SELECT reservations FROM quota WHERE month=to_char(now() AT TIME ZONE 'UTC','YYYY-MM')),0) AS reservations").fetchone()
-    return {'scope': scope, 'costs': costs, 'totals': {**totals, **repeat}, 'daily': daily, 'languages': languages, 'topics': topics,
+        calc = calculator_stats.summary(db,scope)
+    return {'scope': scope, 'calculator': calc, 'costs': costs, 'totals': {**totals, **repeat}, 'daily': daily, 'languages': languages, 'topics': topics,
             'models': models, 'quota': {**quota, 'limit': 380, 'reserve_per_call': 0.05},
             'generated_at': int(time.time())}
 
@@ -176,6 +178,9 @@ def label_test(report_id: str, body: TestLabel, request: Request):
     require_admin(request)
     with storage.connect() as db:
         row = db.execute("UPDATE reports SET data=jsonb_set(data, '{admin_test}', to_jsonb(%s::boolean), true) WHERE id=%s RETURNING id", (body.is_test, report_id)).fetchone()
+        if row:
+            db.execute('UPDATE calculator_visits SET marked_test=%s WHERE report_key=%s',
+                       (body.is_test,calculator_stats.digest('report',report_id)))
     if row is None:
         raise HTTPException(404, 'Report not found.')
     return {'ok': True, 'is_test': body.is_test}

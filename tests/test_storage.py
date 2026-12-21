@@ -134,11 +134,28 @@ def test_english_reading_saved_shared_and_keeps_original_language(db_schema,monk
     monkeypatch.setattr(web.httpx,'Client',Client)
     with TestClient(web.app) as c:
         c.get('/en')
-        original=c.post('/api/chart',json={'language':'en','city_id':'5128581','moment':'2026-10-23T08:00'}).json()['data']
+        import calculator_stats
+        chart_input={'language':'en','city_id':'5128581','moment':'2026-10-23T08:00'}
+        assert 'chart_id' not in c.post('/api/chart',json=chart_input).json()
+        c.headers['X-Calculator-Analytics']='test'
+        built=c.post('/api/chart',json=chart_input).json()
+        original=built['data']
+        c.headers['X-Calculator-Chart']=built['chart_id']
+        with TestClient(web.app) as stranger:
+            stranger.get('/en')
+            stranger.post('/api/chart/download/png',headers=dict(c.headers))
+        with db_schema() as db:
+            assert calculator_stats.summary(db,'test')['periods']['all']['downloads']==0
+        for fmt in ('png','png','svg'):
+            assert c.post('/api/chart/download/'+fmt).status_code==200
         assert not calls
         r=c.post('/api/readings',json={'chart_time':original['time'],'question':'How can I reflect on my current job?','city_id':'5128581','topic':'career','consent':True,'language':'en'},headers={'X-Horary-Language':'en'})
         assert r.status_code==200
         data=r.json();rid=data['id']
+        with db_schema() as db:
+            totals=calculator_stats.summary(db,'test')['periods']['all']
+            for key in ('charts','visitors','downloads','png','svg','requests','after_download','answers'):
+                assert totals[key]==1, key
         assert data['data']['language']=='en'
         for key in ('time','latitude','longitude','houses','planets','aspects'):
             assert data['data'][key]==original[key]
@@ -319,3 +336,23 @@ def test_journal_example_is_private_and_preview_only(db_schema,monkeypatch):
         with db_schema() as db:
             assert db.execute("SELECT data->'admin_test' AS test FROM reports").fetchone()['test'] is True
         assert client.get('/api/readings/'+rows[0]['id']).status_code==200
+
+
+def test_calculator_stats_periods(db_schema):
+    from datetime import date
+    import calculator_stats
+    with db_schema() as db:
+        db.execute('''INSERT INTO calculator_visits
+        (chart_id, visitor, language, is_test, built, png, svg, requested) VALUES
+        ('1','a','ru',false,'2027-01-01 01:00Z','2027-01-01 01:02Z',null,null),
+        ('2','a','ru',false,'2027-01-01 01:00Z',null,null,'2027-01-02 01:00Z'),
+        ('3','b','fr',false,'2027-01-02 01:00Z',null,'2027-01-02 02:00Z','2027-01-02 03:00Z'),
+        ('4','c','ja',false,'2027-01-07 01:00Z','2027-01-08 00:00Z',null,null),
+        ('5','d','ja',true,'2027-01-07 01:00Z',null,null,null),
+        ('6','e','ja',false,'2026-12-31 23:59Z',null,null,null)''')
+        periods=calculator_stats.summary(db,'live',date(2027,1,8))['periods']
+        w=periods['week']
+        assert (w['charts'],w['visitors'],w['downloads'],w['requests'],w['after_download'])==(4,3,2,2,1)
+        assert periods['previous']['visitors']==1 and periods['today']['visitors']==0
+        assert periods['all']['downloads']==3
+        assert calculator_stats.summary(db,'test',date(2027,1,8))['periods']['all']['visitors']==1

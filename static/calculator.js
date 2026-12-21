@@ -54,7 +54,7 @@
     const old=Array.from(build.childNodes);
     build.textContent=labels.build+' …';
     try{
-      const r=await api('/api/chart',{method:'POST',body:JSON.stringify({
+      const r=await api('/api/chart',{method:'POST',headers:calculatorHeaders(),body:JSON.stringify({
         city_id:selected.id,language,clock:clock.value,moment:manual.checked?time.value:null
       })});
       if(stamp!==revision)return;

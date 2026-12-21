@@ -61,7 +61,12 @@
     if(['yes','no'].includes(details.feedback))data.feedback=details.feedback;
     window.gtag('event',name,data);
   }
-  window.HoraryAnalytics={track};
+  function calculatorHeaders(id){
+    if(!live||!allowed)return {};
+    try{if(localStorage.getItem(key)!=='yes')return {};}catch{return {};}
+    return {'X-Calculator-Analytics':testMode?'test':'live',...(id?{'X-Calculator-Chart':id}:{})};
+  }
+  window.HoraryAnalytics={track,calculatorHeaders};
   if(!live)return;
   const english=language==='en';
   const consentSource=['Analytics preferences','Allow usage and speed analytics (Google Analytics and Vercel)? Your questions, answers and city are never sent. You can change this choice in the footer.','Allow','Decline','How Google uses data','Test analytics:','on','off'];

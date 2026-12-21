@@ -42,4 +42,4 @@ def render(html, lang, calculator):
     </div>'''
     html = html.replace('<div class="result-grid"><div>', '<div class="result-grid">'+panel+'<div id="interpretation">',1)
     html = html.replace('href="#questionForm"', 'href="#chartForm"').replace('href="#question"', 'href="#chartForm"')
-    return html.replace('</head>', '<script src="/static/calculator.js" defer></script></head>',1)
+    return html.replace('</head>', '<script src="/static/calculator.js?v=calc2" defer></script></head>',1)

@@ -1,3 +1,10 @@
+const calculatorHeaders=id=>window.HoraryAnalytics?.calculatorHeaders?.(id)||{};
+function recordDownload(source,kind){
+  track('chart_downloaded');
+  if(source?.id!=='chart'||!source.chart_id)return;
+  const headers=calculatorHeaders(source.chart_id);
+  if(headers['X-Calculator-Chart'])api('/api/chart/download/'+kind,{method:'POST',headers,keepalive:true}).catch(()=>{});
+}
 const track=(name,details)=>window.HoraryAnalytics?.track(name,details);
 const {t,language,locale}=window.HoraryI18n;
 const $=id=>document.getElementById(id);let city=null,current=null,shared=false,timer,searchVersion=0;
@@ -20,7 +27,7 @@ $('questionForm').onsubmit=async e=>{
  const body={question:$('question').value,city_id:current?.id==='chart'?current.cityId:city.id,consent:$('consent').checked,language};
  if(current?.id==='chart')body.chart_time=current.data.time;
  track('reading_submitted');const readingStart=performance.now();readingBusy=true;updateButtons();$('question').readOnly=true;$('loading').hidden=false;
- try{const r=await api('/api/readings',{method:'POST',body:JSON.stringify(body)});
+ try{const r=await api('/api/readings',{method:'POST',headers:body.chart_time&&current?.chart_id?calculatorHeaders(current.chart_id):{},body:JSON.stringify(body)});
  render(r,false);track('reading_completed',{duration_ms:performance.now()-readingStart});
  }catch(e){track('reading_failed',{error_type:'unknown'});error(e.message)}finally{readingBusy=false;updateButtons();$('question').readOnly=false;$('loading').hidden=true;}
 };
@@ -46,14 +53,14 @@ $('revokeBtn').onclick=()=>action(async()=>{await api(`/api/readings/${current.i
 $('deleteBtn').onclick=()=>action(async()=>{if(!confirm(t('Удалить разбор и его публичную ссылку?')))return;await api('/api/readings/'+current.id,{method:'DELETE'});$('archiveBtn').click()});
 function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),10000)}
 $('exportBtn').onclick=()=>download(new Blob([JSON.stringify(current,null,2)],{type:'application/json'}),'horary-'+current.id+'.json');
-$('pngBtn').onclick=()=>action(async()=>{const img=new Image(),url=URL.createObjectURL(new Blob([current.export_svg||current.svg],{type:'image/svg+xml'}));try{await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=url});const c=document.createElement('canvas');const ratio=img.naturalHeight/img.naturalWidth;c.width=Math.min(2000,Math.floor(Math.sqrt(14000000/ratio)));c.height=Math.round(c.width*ratio);c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(b=>{if(b){download(b,'horary-chart.png');track('chart_downloaded')}},'image/png')}finally{URL.revokeObjectURL(url)}});
+$('pngBtn').onclick=()=>action(async()=>{const source=current,img=new Image(),url=URL.createObjectURL(new Blob([current.export_svg||current.svg],{type:'image/svg+xml'}));try{await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=url});const c=document.createElement('canvas');const ratio=img.naturalHeight/img.naturalWidth;c.width=Math.min(2000,Math.floor(Math.sqrt(14000000/ratio)));c.height=Math.round(c.width*ratio);c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(b=>{if(b){download(b,'horary-chart.png');recordDownload(source,'png')}},'image/png')}finally{URL.revokeObjectURL(url)}});
 if(location.hash.startsWith('#share=')){const token=location.hash.slice(7);api('/api/shared',{method:'POST',body:JSON.stringify({token})}).then(r=>render(r,true)).catch(e=>{view('archive');$('archiveList').replaceChildren(text('p',e.message,'error'))})}
 api('/api/status').then(s=>{$('dailyLimitNote').textContent=t('♧ Вопрос приватный · до {limit} попыток за 24 часа',{limit:s.daily_limit});servicePaused=!s.ready;updateButtons();window.HoraryCalculator?.availability();if(s.paused){error(t('Новые ИИ-разборы временно на паузе. Пока можно посмотреть пример и открыть архив.'));$('submitBtn').disabled=true;$('submitBtn').textContent=t('ИИ-разборы скоро вернутся')}}).catch(()=>{});
 
 $('expandChartBtn').onclick=()=>{$('largeChart').innerHTML=current.export_svg||current.svg;$('chartDialog').showModal()};
 $('closeChartBtn').onclick=()=>$('chartDialog').close();
 $('dialogPngBtn').onclick=()=>$('pngBtn').click();
-$('svgBtn').onclick=()=>download(new Blob([current.export_svg||current.svg],{type:'image/svg+xml'}),'horary-chart.svg');
+$('svgBtn').onclick=()=>{download(new Blob([current.export_svg||current.svg],{type:'image/svg+xml'}),'horary-chart.svg');recordDownload(current,'svg');};
 
 function renderEvents(r){
   $('degreeScale').innerHTML=r.scale_svg||'';
