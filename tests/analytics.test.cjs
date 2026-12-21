@@ -82,3 +82,11 @@ test('test mode distinguishes tag loading from delivery without sending diagnost
  assert.equal(run('production','no').nodes[0].children.at(-1).hidden,true);
  assert.equal(run('production','yes').nodes[0].children.at(-1).hidden,true);
 });
+
+test('consent uses an explicit refusal, distinct from astronomical declination',()=>{
+ const refusal={de:'Ablehnen',fr:'Refuser',es:'Rechazar',pt:'Recusar',tr:'Reddet',it:'Rifiuta',pl:'Odrzuć',uk:'Відхилити',nl:'Afwijzen',cs:'Odmítnout',ja:'許可しない'};
+ for(const [code,label] of Object.entries(refusal)){
+  const catalog=JSON.parse(fs.readFileSync('static/locales/'+code+'.json','utf8'));
+  assert.equal(catalog.Decline,label);
+ }
+});

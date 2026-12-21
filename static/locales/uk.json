@@ -554,7 +554,7 @@
   "Analytics preferences": "Налаштування аналітики",
   "Allow usage and speed analytics (Google Analytics and Vercel)? Your questions, answers and city are never sent. You can change this choice in the footer.": "Дозволити використання та аналітику швидкості (Google Analytics та Vercel)? Ваші запитання, відповіді та місто ніколи не надсилаються. Ви можете змінити цей вибір у футері.",
   "Allow": "Дозволити",
-  "Decline": "Деклінейшн",
+  "Decline": "Відхилити",
   "How Google uses data": "Як Google використовує дані",
   "Test analytics:": "Аналітика тесту:",
   "on": "увімкнено",

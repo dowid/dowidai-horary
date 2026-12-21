@@ -104,7 +104,7 @@ def page(filename, lang, path=''):
     # Crawlable links also let visitors change language without JavaScript.
     language_links = ' · '.join(f'<a href="/{code}{path}" lang="{code}" hreflang="{code}">{info["name"]}</a>' for code, info in LANGUAGES.items() if code in codes)
     html = html.replace('</footer>', '<div class="language-links">'+language_links+'</div></footer>', 1)
-    scripts = f'<script src="/i18n/{lang}.js?v=1" defer></script><script src="/static/i18n.js?v=1" defer></script>'
+    scripts = f'<script src="/i18n/{lang}.js?v=2" defer></script><script src="/static/i18n.js?v=1" defer></script>'
     environment = escape(os.getenv('VERCEL_ENV', 'development'), quote=True)
     version = escape(os.getenv('VERCEL_GIT_COMMIT_SHA', 'local')[:12], quote=True)
     articles = escape(json.dumps(seo.ARTICLE_SLUGS + ((TIME_GUIDE,) if lang in TIME_LANGS else ())), quote=True)

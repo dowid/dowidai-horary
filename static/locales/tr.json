@@ -554,7 +554,7 @@
   "Analytics preferences": "Analitik tercihleri",
   "Allow usage and speed analytics (Google Analytics and Vercel)? Your questions, answers and city are never sent. You can change this choice in the footer.": "Kullanım ve hız analizlerine izin verilsin mi (Google Analytics ve Vercel)? Sorularınız, cevaplarınız ve şehir bilgileriniz asla gönderilmez. Bu tercihi sayfa altından değiştirebilirsiniz.",
   "Allow": "İzin ver",
-  "Decline": "Deklinasyon",
+  "Decline": "Reddet",
   "How Google uses data": "Google verileri nasıl kullanır",
   "Test analytics:": "Test analitiği:",
   "on": "açık",

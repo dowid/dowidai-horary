@@ -554,7 +554,7 @@
   "Analytics preferences": "分析設定",
   "Allow usage and speed analytics (Google Analytics and Vercel)? Your questions, answers and city are never sent. You can change this choice in the footer.": "使用状況と速度の分析（Google AnalyticsおよびVercel）を許可しますか？あなたの質問、回答、都市情報は送信されません。この設定はフッターで変更可能です。",
   "Allow": "許可する",
-  "Decline": "ディクライン",
+  "Decline": "許可しない",
   "How Google uses data": "Googleのデータ利用方法",
   "Test analytics:": "テスト分析：",
   "on": "オン",
