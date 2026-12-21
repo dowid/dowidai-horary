@@ -1,11 +1,11 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
 const code=fs.readFileSync('static/analytics.js','utf8');
-function run(environment,choice,href='https://www.askhorary.app/en?question=PRIVATE#share=SECRET',store=new Map(),testMode=false){
+function run(environment,choice,href='https://www.askhorary.app/en?question=PRIVATE#share=SECRET',store=new Map(),testMode=false,referrer='',requests=[]){
  const scripts=[],nodes=[],scriptNodes=[];
  const element=()=>({dataset:{},append(...children){this.children=children;},setAttribute(){},focus(){},hidden:false});
  const listeners={};
- const doc={currentScript:{dataset:{environment,version:'abc123',articles:JSON.stringify(['methods','how-to-read-horary-chart','horary-vs-natal']),languages:JSON.stringify(['ru','en','de','fr','es','pt','tr','it','pl','uk','nl','cs','ja'])}},documentElement:{lang:new URL(href).pathname.split('/')[1]},title:'Ask Horary',referrer:'https://example.com/private?secret=1',head:{appendChild:s=>{scripts.push(s.src);scriptNodes.push(s);}},body:{append:n=>nodes.push(n)},createElement:element,querySelector:()=>({append(){}}),getElementById:()=>({}),addEventListener:(name,fn)=>listeners[name]=fn};
- const ctx={document:doc,location:{hostname:'www.askhorary.app',origin:'https://www.askhorary.app',href,hash:'',reload(){}},localStorage:{getItem:key=>key.endsWith('.test')?(testMode?'yes':'no'):choice,setItem(){}},sessionStorage:{getItem:key=>store.get(key)||null,setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)},URL,Set,Intl};ctx.window=ctx;vm.runInNewContext(code,ctx);return {ctx,scripts,scriptNodes,listeners,nodes};
+ const doc={currentScript:{dataset:{environment,version:'abc123',articles:JSON.stringify(['methods','how-to-read-horary-chart','horary-vs-natal']),languages:JSON.stringify(['ru','en','de','fr','es','pt','tr','it','pl','uk','nl','cs','ja'])}},documentElement:{lang:new URL(href).pathname.split('/')[1]},title:'Ask Horary',referrer,head:{appendChild:s=>{scripts.push(s.src);scriptNodes.push(s);}},body:{append:n=>nodes.push(n)},createElement:element,querySelector:()=>({append(){}}),getElementById:()=>({}),addEventListener:(name,fn)=>listeners[name]=fn};
+ const ctx={fetch:async(path,options)=>requests.push({path,...options}),document:doc,location:{hostname:'www.askhorary.app',origin:'https://www.askhorary.app',href,hash:'',reload(){}},localStorage:{getItem:key=>key.endsWith('.test')?(testMode?'yes':'no'):choice,setItem(){}},sessionStorage:{getItem:key=>store.get(key)||null,setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)},URL,Set,Intl};ctx.window=ctx;vm.runInNewContext(code,ctx);return {ctx,scripts,scriptNodes,listeners,nodes};
 }
 test('preview and declined users send nothing',()=>{for(const [env,choice] of [['preview','yes'],['production','no'],['production',null]]){const {ctx,scripts}=run(env,choice);ctx.HoraryAnalytics.track('reading_completed');assert.equal(scripts.length,0);assert.equal(ctx.dataLayer,undefined);}});
 test('consented events strip private fields and URL fragments',()=>{const {ctx,scripts}=run('production','yes');assert.equal(scripts.length,3);ctx.HoraryAnalytics.track('reading_completed',{question:'PRIVATE',city:'PRIVATE',duration_ms:25});ctx.HoraryAnalytics.track('secret_unknown',{question:'PRIVATE'});const data=JSON.stringify(ctx.dataLayer);assert(!data.includes('PRIVATE'));assert(!data.includes('SECRET'));assert(!data.includes('secret_unknown'));assert(!data.includes('/private'));assert(data.includes('reading_completed'));assert(data.includes('abc123'));});
@@ -102,4 +102,31 @@ test('calculator uses consented first-party headers only',()=>{
    assert.equal(h['X-Calculator-Chart'],'abc');
    assert(!JSON.stringify(ctx.dataLayer).includes('Calculator-Chart'));
  }
+});
+
+test('Google to article to calculator preserves language and drops private data',()=>{
+ const base='https://www.askhorary.app',store=new Map(),calls=[];
+ run('production','yes',base+'/en/articles/methods?secret=PRIVATE',store,false,'https://www.google.co.uk/search?q=SECRET');
+ run('production','yes',base+'/ru',store);
+ const page=run('production','yes',base+'/ru/horary-calculator',store,false,'',calls);
+ assert.equal(calls.length,1);
+ assert.equal(calls[0].path,'/api/chart/open/ru');
+ const headers=page.ctx.HoraryAnalytics.calculatorHeaders();
+ assert.equal(headers['X-Calculator-Source'],'google');
+ assert.equal(headers['X-Calculator-Article'],'/en/articles/methods');
+ assert.deepEqual(calls[0].headers,headers);
+ assert(!/PRIVATE|SECRET/.test(JSON.stringify([calls,...store])));
+ run('production','yes',base+'/ru/horary-calculator',store,false,'https://www.bing.com/',calls);
+ assert.equal(calls[1].headers['X-Calculator-Source'],'bing');
+ assert(!calls[1].headers['X-Calculator-Article']);
+ run('production','no',base+'/ru/horary-calculator',store,false,'',calls);
+ assert.equal(calls.length,2);
+});
+test('calculator distinguishes paid, hidden and expired sources',()=>{
+ const url='https://www.askhorary.app/en/horary-calculator';
+ const store=new Map([['askhorary.calc-source',JSON.stringify({source:'google',seen:Date.now()-1900000})]]);
+ const source=(query,ref='')=>run('production','yes',url+query,store,false,ref).ctx.HoraryAnalytics.calculatorHeaders()['X-Calculator-Source'];
+ assert.equal(source(''),'direct');
+ assert.equal(source('?gclid=PRIVATE'),'google_ads');
+ assert.equal(source('','https://google.com.fake.test/'),'other');
 });

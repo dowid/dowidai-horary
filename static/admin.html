@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Хорар · Статистика</title><link rel="icon" href="/static/icon.svg?v=2"><link rel="stylesheet" href="/static/style.css?v=11"><script src="/static/admin.js?v=calc2" defer></script><link rel="stylesheet" href="/static/admin.css?v=journal1"></head>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Хорар · Статистика</title><link rel="icon" href="/static/icon.svg?v=2"><link rel="stylesheet" href="/static/style.css?v=11"><script src="/static/admin.js?v=calc3" defer></script><link rel="stylesheet" href="/static/admin.css?v=calc3"></head>
 <body class="admin-body"><header><a class="brand" href="/ru">✳ Ask Horary <span class="beta">ADMIN</span></a><nav><a href="/ru">На сайт ↗</a><button id="logout" hidden>Выйти</button></nav></header>
 <main class="admin-page"><div class="about-intro"><span class="eyebrow">ТОЛЬКО ДЛЯ ВЛАДЕЛЬЦА</span><h1>Обзор проекта</h1><p>Вопросы, результаты и расходы в одном месте.</p></div>
 <form id="adminLogin" class="admin-login" method="post" action="/api/admin/login" autocomplete="on" hidden><h2>Вход в панель</h2><p class="hint">Управление Ask Horary</p><label for="username">Логин</label><input id="username" name="username" type="text" autocomplete="username" value="admin" autocapitalize="none" spellcheck="false" required><label for="password">Пароль администратора</label><input id="password" name="password" type="password" autocomplete="current-password" maxlength="256" required><button class="primary" id="loginButton" type="submit">Войти →</button><p class="hint">Сессия действует 8 часов. После пяти попыток входа — пауза 15 минут.</p></form>
@@ -13,6 +13,11 @@
 <p id="calcDates" class="hint"></p>
 <div class="admin-metrics" id="calcMetrics"></div>
 <p id="calcRates"></p>
+<h3>Откуда приходят в калькулятор</h3>
+<label for="calcDim">Группировать по</label>
+<select id="calcDim"><option value="sources">Источникам</option><option value="articles">Статьям</option><option value="languages">Языкам калькулятора</option><option value="paths">Путям из Google</option></select>
+<div class="table-wrap"><table><thead><tr><th id="calcGroup">Источник</th><th>Открыли</th><th>Из Google</th><th>Построили</th><th>Скачали</th><th>Запросили ИИ</th><th>Готовый ответ</th><th>Открытие → карта</th><th>Карта → ИИ</th></tr></thead><tbody id="calcRows"></tbody></table></div>
+<p class="hint">Показываем источник визита и последнюю статью в этой вкладке. Через 30 минут без активности связь сбрасывается. Язык статьи указан в ссылке. Один браузер может попасть в несколько строк. Если источник скрыт, отличить прямой заход от перехода по ссылке нельзя.</p>
 <p class="hint">Считаем один браузер с согласием на аналитику один раз на каждом шаге. Учитываем карты, построенные за период, и действия с ними до конца периода. Скачивание означает запуск загрузки PNG или SVG. Запрос ИИ можно отправить и без скачивания.</p>
 </section>
 <section class="admin-panel" id="retention">

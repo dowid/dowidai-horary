@@ -1,4 +1,4 @@
-"""First-party, opt-in calculator counts. One row per successfully built chart."""
+"""First-party, opt-in calculator counts. Separate rows for calculator opens and successful builds."""
 from datetime import datetime, timezone, timedelta
 import hashlib
 import hmac
@@ -20,11 +20,29 @@ def migrate(db):
         is_test BOOLEAN NOT NULL, marked_test BOOLEAN NOT NULL DEFAULT FALSE, png TIMESTAMPTZ, svg TIMESTAMPTZ,
         requested TIMESTAMPTZ, completed TIMESTAMPTZ, report_key TEXT
     )""")
+    db.execute("""ALTER TABLE calculator_visits
+        ADD COLUMN IF NOT EXISTS source TEXT,
+        ADD COLUMN IF NOT EXISTS article TEXT,
+        ADD COLUMN IF NOT EXISTS is_open BOOLEAN NOT NULL DEFAULT FALSE""")
     db.execute('CREATE INDEX IF NOT EXISTS calculator_built ON calculator_visits(built)')
 
 
 def digest(key, value):
     return hmac.new(os.environ['SESSION_SECRET'].encode(), (key+':'+value).encode(), hashlib.sha256).hexdigest()
+
+
+def attribution(headers):
+    from editorial import ARTICLE_SLUGS, TIME_GUIDE, TIME_LANGS
+    from i18n import LANGUAGES
+    source = headers.get('x-calculator-source')
+    if source not in ('google','google_ads','bing','yandex','duckduckgo','social','ai','other','direct'):
+        return None, None
+    path = headers.get('x-calculator-article','')
+    parts = path.split('/')
+    if len(parts)==4 and parts[0]=='' and parts[1] in LANGUAGES and parts[2]=='articles':
+        if parts[3] in ARTICLE_SLUGS or (parts[3]==TIME_GUIDE and parts[1] in TIME_LANGS):
+            return source, path
+    return source, ''
 
 
 def record(request, event, language='', report_id=''):
@@ -34,7 +52,7 @@ def record(request, event, language='', report_id=''):
         return None
     test = mode=='test' or os.getenv('VERCEL_ENV')!='production'
     token = request.headers.get('x-calculator-chart','')
-    if event=='built':
+    if event in ('built','open'):
         token = secrets.token_hex(16)
     elif len(token)!=32 or not token.isascii() or not token.isalnum():
         return None
@@ -42,9 +60,10 @@ def record(request, event, language='', report_id=''):
     try:
         with storage.connect() as db:
             db.execute("SET LOCAL statement_timeout = '1500ms'")
-            if event=='built':
-                db.execute("""INSERT INTO calculator_visits(chart_id,visitor,language,is_test)
-                              VALUES (%s,%s,%s,%s)""",(token,visitor,language,test))
+            if event in ('built','open'):
+                source, article = attribution(request.headers)
+                db.execute("""INSERT INTO calculator_visits(chart_id,visitor,language,is_test,source,article,is_open)
+                              VALUES (%s,%s,%s,%s,%s,%s,%s)""",(token,visitor,language,test,source,article,event=='open'))
             else:
                 updates = {
                     'png':'png=coalesce(png,now())',
@@ -54,7 +73,7 @@ def record(request, event, language='', report_id=''):
                 }
                 params = [digest('report',report_id)] if event=='completed' else []
                 db.execute('UPDATE calculator_visits SET '+updates[event]+
-                           ' WHERE chart_id=%s AND visitor=%s AND is_test=%s',
+                           ' WHERE NOT is_open AND chart_id=%s AND visitor=%s AND is_test=%s',
                            params+[token,visitor,test])
         return token
     except (psycopg.Error,RuntimeError):
@@ -80,8 +99,11 @@ def summary(db, scope='live', today=None):
         bounds AS (SELECT *,first_day::timestamp AT TIME ZONE 'UTC' AS lo,
                             until_day::timestamp AT TIME ZONE 'UTC' AS hi FROM periods)
         SELECT label,first_day,until_day-1 AS last_day,
-          count(v.chart_id) AS charts,
-          count(DISTINCT visitor) AS visitors,
+          grouping(source,article,language) AS mask, source, article, language,
+          count(DISTINCT visitor) AS arrivals,
+          count(v.chart_id) FILTER (WHERE NOT is_open) AS charts,
+          count(DISTINCT visitor) FILTER (WHERE NOT is_open) AS visitors,
+          count(DISTINCT visitor) FILTER (WHERE source='google') AS google,
           count(DISTINCT visitor) FILTER (WHERE png<hi) AS png,
           count(DISTINCT visitor) FILTER (WHERE svg<hi) AS svg,
           count(DISTINCT visitor) FILTER (WHERE least(png,svg)<hi) AS downloads,
@@ -89,5 +111,11 @@ def summary(db, scope='live', today=None):
           count(DISTINCT visitor) FILTER (WHERE least(png,svg)<=requested AND requested<hi) AS after_download,
           count(DISTINCT visitor) FILTER (WHERE completed<hi) AS answers
         FROM bounds LEFT JOIN calculator_visits v ON (lo IS NULL OR built>=lo) AND built<hi AND {where}
-        GROUP BY label,first_day,until_day""",params).fetchall()
-    return {'started':START,'periods':{r['label']:r for r in rows}}
+        GROUP BY label,first_day,until_day, GROUPING SETS ((),(source),(article),(language),(source,article,language))
+        ORDER BY arrivals DESC, visitors DESC, source, article, language""",params).fetchall()
+    dims = {3:'sources',5:'articles',6:'languages',0:'paths'}
+    periods = {r['label']:{**r,**{key:[] for key in dims.values()}} for r in rows if r['mask']==7}
+    for row in rows:
+        if row['mask'] in dims and row['arrivals']:
+            periods[row['label']][dims[row['mask']]].append(row)
+    return {'started':START,'periods':periods}

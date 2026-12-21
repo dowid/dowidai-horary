@@ -61,10 +61,43 @@
     if(['yes','no'].includes(details.feedback))data.feedback=details.feedback;
     window.gtag('event',name,data);
   }
+  const sourceKey='askhorary.calc-source';
+  let entry=null;
+  function rememberEntry(){
+    const now=Date.now(),url=new URL(location.href);
+    const host=referrer?new URL(referrer).hostname:'';
+    const external=host&&!['www.askhorary.app','askhorary.app'].includes(host);
+    const tag=(url.searchParams.get('utm_source')||'').toLowerCase();
+    const paid=url.searchParams.has('gclid')||(tag==='google'&&/^(cpc|ppc|paid|paidsearch)$/i.test(url.searchParams.get('utm_medium')));
+    let saved;
+    try{saved=JSON.parse(sessionStorage.getItem(sourceKey));}catch{}
+    const fresh=saved&&Number.isFinite(saved.seen)&&now>=saved.seen&&now-saved.seen<timeout;
+    const channels=['google','google_ads','bing','yandex','duckduckgo','social','ai','other','direct'];
+    let source='direct';
+    if(external||tag||paid){
+      context=null;
+      try{sessionStorage.removeItem(contextKey);}catch{}
+      const name=tag||host;
+      if(paid)source='google_ads';
+      else if(name==='google'||/^(www\.|search\.)?google\.(com|[a-z]{2}|co\.[a-z]{2}|com\.[a-z]{2})$/.test(name))source='google';
+      else if(/^(www\.)?(bing|duckduckgo)(\.com)?$/.test(name))source=name.includes('bing')?'bing':'duckduckgo';
+      else if(/^(www\.)?yandex(\.(ru|com|by|kz))?$/.test(name))source='yandex';
+      else if(/(^|\.)(chatgpt|perplexity|claude|gemini\.google)(\.(com|ai))?$/.test(name))source='ai';
+      else if(/(^|\.)(reddit|facebook|instagram|linkedin|twitter|x|youtube|telegram|t\.me|t\.co)(\.com)?$/.test(name))source='social';
+      else source='other';
+    }else if(fresh&&channels.includes(saved.source))source=saved.source;
+    entry={source,article:attribution(),seen:now};
+    try{sessionStorage.setItem(sourceKey,JSON.stringify({source,seen:now}));}catch{}
+    if(path==='/'+language+'/horary-calculator'&&!location.hash.startsWith('#share=')){
+      const headers=calculatorHeaders();
+      if(headers['X-Calculator-Source'])fetch('/api/chart/open/'+language,{method:'POST',headers,keepalive:true}).catch(()=>{});
+    }
+  }
   function calculatorHeaders(id){
     if(!live||!allowed)return {};
     try{if(localStorage.getItem(key)!=='yes')return {};}catch{return {};}
-    return {'X-Calculator-Analytics':testMode?'test':'live',...(id?{'X-Calculator-Chart':id}:{})};
+    return {'X-Calculator-Analytics':testMode?'test':'live',...(id?{'X-Calculator-Chart':id}:
+      entry?{'X-Calculator-Source':entry.source,...(entry.article!=='(none)'?{'X-Calculator-Article':entry.article}:{})}:{})};
   }
   window.HoraryAnalytics={track,calculatorHeaders};
   if(!live)return;
@@ -74,7 +107,7 @@
   const local=!['ru','en'].includes(language)?consentSource.map(text=>messages[text]||text):null;
   if(local)local[5]+=' ';
   function start(){
-    if(started)return;started=true;allowed=true;
+    if(started)return;started=true;allowed=true;rememberEntry();
     window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};
     window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments);};
     const before=e=>({...e,url:cleanURL(e.url)});
@@ -95,13 +128,13 @@
   });
   const panel=document.createElement('section');panel.className='analytics-consent';panel.setAttribute('aria-label',local?local[0]:(english?'Analytics preferences':'Настройки аналитики'));
   const message=document.createElement('p');message.textContent=local?local[1]:english?'Allow usage and speed analytics (Google Analytics and Vercel)? Your questions, answers and city are never sent. You can change this choice in the footer.':'Разрешить аналитику посещений и скорости (Google Analytics и Vercel)? Вопросы, ответы и город не передаются. Выбор можно изменить внизу страницы.';
-  function choose(value){try{localStorage.setItem(key,value);}catch{}panel.hidden=true;if(value==='yes')start();else{allowed=false;context=null;try{sessionStorage.removeItem(contextKey);}catch{}if(started)location.reload();}}
+  function choose(value){try{localStorage.setItem(key,value);}catch{}panel.hidden=true;if(value==='yes')start();else{allowed=false;context=null;entry=null;try{sessionStorage.removeItem(sourceKey);sessionStorage.removeItem(contextKey);}catch{}if(started)location.reload();}}
   const yes=document.createElement('button');yes.textContent=local?local[2]:english?'Allow':'Разрешить';yes.onclick=()=>choose('yes');
   const no=document.createElement('button');no.textContent=local?local[3]:english?'Decline':'Отказаться';no.onclick=()=>choose('no');
   const info=document.createElement('a');info.href='https://policies.google.com/technologies/partner-sites';info.target='_blank';info.rel='noopener noreferrer';info.textContent=local?local[4]:english?'How Google uses data':'Как Google использует данные';
   const testToggle=document.createElement('button');testToggle.type='button';
   function testLabel(){testToggle.textContent=local?local[5]+(testMode?local[6]:local[7]):english?'Test analytics: '+(testMode?'on':'off'):'Тестовая аналитика: '+(testMode?'вкл':'выкл');}
-  testLabel();testToggle.onclick=()=>{testMode=!testMode;try{localStorage.setItem(testKey,testMode?'yes':'no');sessionStorage.removeItem(contextKey);}catch{}context=null;testLabel();if(started)location.reload();};
+  testLabel();testToggle.onclick=()=>{testMode=!testMode;try{sessionStorage.removeItem(sourceKey);localStorage.setItem(testKey,testMode?'yes':'no');sessionStorage.removeItem(contextKey);}catch{}context=null;testLabel();if(started)location.reload();};
   panel.append(message,yes,no,info,testToggle,diagnostics);document.body.append(panel);
   const settings=document.createElement('button');settings.className='text-btn';settings.textContent=local?local[0]:english?'Analytics settings':'Настройки аналитики';settings.onclick=()=>{panel.hidden=false;yes.focus();};(document.querySelector('footer')||document.body).append(settings);
   let choice;try{choice=localStorage.getItem(key);}catch{}if(choice){panel.hidden=true;if(choice==='yes')start();}

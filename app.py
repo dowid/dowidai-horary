@@ -245,6 +245,12 @@ def calculate_chart(body: calculator.ChartInput, request: Request):
         result['chart_id'] = token
     return result
 
+@app.post('/api/chart/open/{lang}')
+def chart_open(request: Request, lang: str):
+    if lang in i18n.LANGUAGES:
+        calculator_stats.record(request,'open',lang)
+    return {'ok':True}
+
 @app.post('/api/chart/download/{kind}')
 def chart_download(request: Request, kind: Literal['png','svg']):
     calculator_stats.record(request,kind)

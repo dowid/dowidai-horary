@@ -138,6 +138,9 @@ def test_english_reading_saved_shared_and_keeps_original_language(db_schema,monk
         chart_input={'language':'en','city_id':'5128581','moment':'2026-10-23T08:00'}
         assert 'chart_id' not in c.post('/api/chart',json=chart_input).json()
         c.headers['X-Calculator-Analytics']='test'
+        c.headers['X-Calculator-Source']='google'
+        c.headers['X-Calculator-Article']='/en/articles/methods'
+        assert c.post('/api/chart/open/en').status_code==200
         built=c.post('/api/chart',json=chart_input).json()
         original=built['data']
         c.headers['X-Calculator-Chart']=built['chart_id']
@@ -154,6 +157,8 @@ def test_english_reading_saved_shared_and_keeps_original_language(db_schema,monk
         data=r.json();rid=data['id']
         with db_schema() as db:
             totals=calculator_stats.summary(db,'test')['periods']['all']
+            assert totals['paths'][0]['article']=='/en/articles/methods'
+            assert totals['paths'][0]['google']==1
             for key in ('charts','visitors','downloads','png','svg','requests','after_download','answers'):
                 assert totals[key]==1, key
         assert data['data']['language']=='en'
@@ -350,7 +355,15 @@ def test_calculator_stats_periods(db_schema):
         ('4','c','ja',false,'2027-01-07 01:00Z','2027-01-08 00:00Z',null,null),
         ('5','d','ja',true,'2027-01-07 01:00Z',null,null,null),
         ('6','e','ja',false,'2026-12-31 23:59Z',null,null,null)''')
+        db.execute("""UPDATE calculator_visits SET source='google',article='/ru/articles/methods' WHERE visitor='a'""")
+        db.execute("""INSERT INTO calculator_visits(chart_id,visitor,language,is_test,built,is_open,source,article)
+          VALUES ('7','z','ru',false,'2027-01-01 01:00Z',true,'google','/ru/articles/methods'),
+                 ('8','a','ru',false,'2027-01-01 01:00Z',true,'google','/ru/articles/methods')""")
         periods=calculator_stats.summary(db,'live',date(2027,1,8))['periods']
+        assert periods['week']['arrivals']==4
+        for dim,key,value in [('sources','source','google'),('articles','article','/ru/articles/methods'),('languages','language','ru'),('paths','source','google')]:
+            row=next(r for r in periods['week'][dim] if r[key]==value)
+            assert (row['arrivals'],row['google'],row['visitors'],row['requests'])==(2,2,1,1)
         w=periods['week']
         assert (w['charts'],w['visitors'],w['downloads'],w['requests'],w['after_download'])==(4,3,2,2,1)
         assert periods['previous']['visitors']==1 and periods['today']['visitors']==0

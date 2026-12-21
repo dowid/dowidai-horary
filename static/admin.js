@@ -21,7 +21,34 @@
     const select=$('calcPeriod'), metrics=$('calcMetrics'), dates=$('calcDates'), rates=$('calcRates');
     const date=s=>s.split('-').reverse().join('.');
     const percent=(n,total)=>total?(100*n/total).toLocaleString('ru-RU',{maximumFractionDigits:1})+'%':'нет данных';
-    select.onchange=()=>{
+    const dim=$('calcDim'), rows=$('calcRows');
+    const names={google:'Google',google_ads:'Google Ads',bing:'Bing',yandex:'Яндекс',duckduckgo:'DuckDuckGo',ai:'ИИ-сервисы',social:'Соцсети',other:'Другие сайты',direct:'Прямой или неизвестный'};
+    const display=Intl.DisplayNames?new Intl.DisplayNames(['ru'],{type:'language'}):null;
+    function breakdown(p){
+      const key=dim.value;
+      $('calcGroup').textContent={sources:'Источник',articles:'Последняя статья',languages:'Язык',paths:'Google → статья → язык'}[key];
+      for(const r of p[key]||[]){
+        if(key==='paths'&&r.source!=='google')continue;
+        const tr=node('tr',''), td=node('td','');
+        const lang=r.language?(display?.of(r.language)||r.language.toUpperCase()):'';
+        if(key==='sources')td.textContent=names[r.source]||'Нет данных';
+        else if(key==='languages')td.textContent=lang;
+        else{
+          if(r.article){
+            const link=node('a',r.article);link.href=r.article;link.target='_blank';link.rel='noopener noreferrer';td.append(link);
+          }else td.textContent=r.article===null?'Нет данных':'Без статьи';
+          if(key==='paths')td.append(node('span',' → '+lang));
+        }
+        tr.append(td,...[r.arrivals,r.google,r.visitors,r.downloads,r.requests,r.answers].map(v=>node('td',count(v))),
+          node('td',percent(r.visitors,r.arrivals)),node('td',percent(r.requests,r.visitors)));
+        rows.append(tr);
+      }
+      if(!rows.children.length){
+        const tr=node('tr',''),td=node('td','За выбранный период переходов пока нет');td.colSpan=9;tr.append(td);rows.append(tr);
+      }
+    }
+    dim.onchange=select.onchange=()=>{
+      rows.replaceChildren();
       metrics.replaceChildren();
       rates.textContent='';
       const p=calc?.periods[select.value];
@@ -29,7 +56,8 @@
       if(p.last_day<calc.started){dates.textContent='Сбор начался '+date(calc.started)+'. За этот период данных нет.';return;}
       const partial=p.first_day && p.first_day<=calc.started;
       dates.textContent=date(!p.first_day||partial?calc.started:p.first_day)+' – '+date(p.last_day)+(partial?' · неполный период':'')+' · '+count(p.charts)+' карт';
-      const values=[['Построили карту',p.visitors],['Начали скачивание',p.downloads],['Запросили разбор ИИ',p.requests],['Из них после скачивания той же карты',p.after_download],['Получили готовый разбор',p.answers]];
+      breakdown(p);
+      const values=[['Открыли калькулятор',p.arrivals],['Построили карту',p.visitors],['Начали скачивание',p.downloads],['Запросили разбор ИИ',p.requests],['Из них после скачивания той же карты',p.after_download],['Получили готовый разбор',p.answers]];
       for(const [label,value] of values){
         const card=node('article','');card.className='admin-metric';
         card.append(node('span',label),node('strong',count(value)));metrics.append(card);
