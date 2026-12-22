@@ -1,0 +1,24 @@
+.sky{font:16px/1.55 system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;max-width:1080px;margin:44px auto;padding:0 24px}
+.sky h1,.sky h2,.sky h3{font:normal clamp(32px,4vw,54px)/1.1 Georgia,serif;letter-spacing:-.03em;margin:24px 0 16px;max-width:24em}
+.sky h3{font-size:25px;margin:0 0 12px}.sky-page{max-width:950px}.sky-page>p{max-width:66ch;margin:0 0 26px}
+.sky-top,.sky-links,.sky-clock,.sky form{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sky-clock,.sky-method,.sky-top>a{font-size:13px}.sky a{text-underline-offset:4px}
+.sky button,.sky input{border:1px solid #b4c2b6;border-radius:12px;padding:10px 14px;color:inherit;background:transparent;max-width:100%;min-width:0}
+.sky button{background:var(--ink);color:white}.sky button:hover,.sky-cta:hover{background:#42634f}
+.sky-clock button{font-size:12px;padding:7px 11px;border-radius:32px}
+.sky-home{padding:32px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(115deg,#edf1e5,#fbfaf5)}
+.sky-home h2{margin:0;font-size:clamp(30px,4vw,42px)}
+.sky-cards,.sky-lower{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0}
+.sky-cards>div{background:#fffdf8;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;padding:20px}
+.sky-cards>div:first-child{background:#233e35;color:#fffdf6}
+.sky-cards b{font:normal 23px/1.2 Georgia,serif}
+.sky-cards a{margin-top:auto;font-size:14px}.sky-cards p{font-size:15px}
+.sky-lower{grid-template-columns:1.3fr 1fr;align-items:start;margin-bottom:0;gap:32px}
+.sky form{justify-content:flex-start;gap:8px}.sky form label{width:100%}.sky form input{flex:1;background:white}
+#hourForm label{font:25px Georgia,serif}#hourChoices,.sky output{width:100%}#hourChoices button{margin:3px;font-size:14px}
+.sky ul{padding:0;margin:0}.sky li{list-style:none;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}.sky li time{display:block;color:#51695a}
+.astro-icon{font:23px 'Segoe UI Symbol','Apple Symbols',serif;vertical-align:middle;color:#a27b3c}.sky-cards .astro-icon{color:#f6cf8f}
+.orbit-row{display:grid;grid-template-columns:1fr 1.1fr 1fr;padding:14px 18px;align-items:center;gap:12px;border-bottom:1px solid var(--line)}
+.orbit-row strong{font-weight:550}.orbit-row.active{background:#e3ead9}.orbit-head .orbit-row{background:#29493d;color:#fff;border-radius:14px 14px 0 0;font-size:14px}
+#skyData{margin:24px 0}#skyData h3{margin-top:32px}.sky .sky-cta{display:inline-block;background:var(--ink);color:white;border-radius:30px;padding:14px 24px;text-decoration:none}.sky-links{margin-top:32px;border-top:1px solid var(--line);padding-top:24px}
+@media(max-width:760px){.sky{font-size:14px;padding:0 16px;margin:26px auto}.sky-home{margin:28px 12px;padding:18px}.sky-cards,.sky-lower{grid-template-columns:1fr;gap:12px}.sky-cards>div{padding:16px}.sky-cards p{margin:9px 0}.orbit-row{font-size:13px;gap:6px;padding:11px 5px}.orbit-head .orbit-row{font-size:12px}.sky-clock{gap:6px;font-size:12px}.sky-page .astro-icon{display:block}.sky form input{width:145px}.sky-lower{gap:22px}}

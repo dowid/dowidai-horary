@@ -3,7 +3,7 @@
   const live=config.environment==='production' && ['www.askhorary.app','askhorary.app'].includes(location.hostname);
   const languages=JSON.parse(config.languages||'["ru","en"]');
   const language=languages.includes(document.documentElement.lang)?document.documentElement.lang:'ru';
-  const eventNames=new Set(['chart_built','chart_ai_opened','article_viewed','article_question_clicked','landing_view','question_started','city_selected','reading_submitted','reading_completed','reading_failed','demo_viewed','archive_opened','share_created','shared_reading_viewed','feedback_sent','chart_downloaded','voice_started','voice_completed','voice_failed']);
+  const eventNames=new Set(['sky_open','sky_calculator','chart_built','chart_ai_opened','article_viewed','article_question_clicked','landing_view','question_started','city_selected','reading_submitted','reading_completed','reading_failed','demo_viewed','archive_opened','share_created','shared_reading_viewed','feedback_sent','chart_downloaded','voice_started','voice_completed','voice_failed']);
   const cleanURL=value=>{try{const u=new URL(value,location.origin);return u.origin+u.pathname;}catch{return '';}};
   const referrer=(()=>{try{return new URL(document.referrer).origin+'/';}catch{return '';}})();
   let allowed=false,started=false;
@@ -128,7 +128,7 @@
   });
   const panel=document.createElement('section');panel.className='analytics-consent';panel.setAttribute('aria-label',local?local[0]:(english?'Analytics preferences':'Настройки аналитики'));
   const message=document.createElement('p');message.textContent=local?local[1]:english?'Allow usage and speed analytics (Google Analytics and Vercel)? Your questions, answers and city are never sent. You can change this choice in the footer.':'Разрешить аналитику посещений и скорости (Google Analytics и Vercel)? Вопросы, ответы и город не передаются. Выбор можно изменить внизу страницы.';
-  function choose(value){try{localStorage.setItem(key,value);}catch{}panel.hidden=true;if(value==='yes')start();else{allowed=false;context=null;entry=null;try{sessionStorage.removeItem(sourceKey);sessionStorage.removeItem(contextKey);}catch{}if(started)location.reload();}}
+  function choose(value){try{localStorage.setItem(key,value);}catch{}panel.hidden=true;if(value==='yes'){start();document.dispatchEvent(new Event('skyConsent'));}else{allowed=false;context=null;entry=null;try{sessionStorage.removeItem(sourceKey);sessionStorage.removeItem(contextKey);}catch{}if(started)location.reload();}}
   const yes=document.createElement('button');yes.textContent=local?local[2]:english?'Allow':'Разрешить';yes.onclick=()=>choose('yes');
   const no=document.createElement('button');no.textContent=local?local[3]:english?'Decline':'Отказаться';no.onclick=()=>choose('no');
   const info=document.createElement('a');info.href='https://policies.google.com/technologies/partner-sites';info.target='_blank';info.rel='noopener noreferrer';info.textContent=local?local[4]:english?'How Google uses data':'Как Google использует данные';

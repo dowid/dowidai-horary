@@ -13,7 +13,14 @@ START = '2026-12-21'
 log = logging.getLogger(__name__)
 
 
+def migrate_sky(db):
+    db.execute("""CREATE TABLE IF NOT EXISTS sky_events (
+        built TIMESTAMPTZ NOT NULL DEFAULT now(), visitor TEXT NOT NULL, language TEXT NOT NULL,
+        tool TEXT NOT NULL, action TEXT NOT NULL, source TEXT, is_test BOOLEAN NOT NULL
+    )""")
+
 def migrate(db):
+    migrate_sky(db)
     db.execute("""CREATE TABLE IF NOT EXISTS calculator_visits (
         chart_id TEXT PRIMARY KEY, visitor TEXT NOT NULL,
         built TIMESTAMPTZ NOT NULL DEFAULT now(), language TEXT NOT NULL,
@@ -45,14 +52,14 @@ def attribution(headers):
     return source, ''
 
 
-def record(request, event, language='', report_id=''):
+def record(request, event, language='', report_id='', *, tool='', action=''):
     mode = request.headers.get('x-calculator-analytics')
     cookie = request.cookies.get('horary_owner','')
     if mode not in ('live','test') or len(cookie)!=64 or not os.getenv('SESSION_SECRET') or not storage.database_url():
         return None
     test = mode=='test' or os.getenv('VERCEL_ENV')!='production'
     token = request.headers.get('x-calculator-chart','')
-    if event in ('built','open'):
+    if event in ('built','open','sky'):
         token = secrets.token_hex(16)
     elif len(token)!=32 or not token.isascii() or not token.isalnum():
         return None
@@ -60,7 +67,11 @@ def record(request, event, language='', report_id=''):
     try:
         with storage.connect() as db:
             db.execute("SET LOCAL statement_timeout = '1500ms'")
-            if event in ('built','open'):
+            if event=='sky':
+                source,_=attribution(request.headers)
+                db.execute("""INSERT INTO sky_events(visitor,language,tool,action,source,is_test)
+                              VALUES (%s,%s,%s,%s,%s,%s)""",(visitor,language,tool,action,source,test))
+            elif event in ('built','open'):
                 source, article = attribution(request.headers)
                 db.execute("""INSERT INTO calculator_visits(chart_id,visitor,language,is_test,source,article,is_open)
                               VALUES (%s,%s,%s,%s,%s,%s,%s)""",(token,visitor,language,test,source,article,event=='open'))
@@ -118,4 +129,18 @@ def summary(db, scope='live', today=None):
     for row in rows:
         if row['mask'] in dims and row['arrivals']:
             periods[row['label']][dims[row['mask']]].append(row)
+    if db.execute("SELECT to_regclass('sky_events') AS tbl").fetchone()['tbl']:
+        condition={'live':'NOT is_test','test':'is_test','all':'TRUE'}[scope]
+        sky=db.execute(f"""
+            WITH periods(label,first_day,until_day) AS (VALUES {values})
+            SELECT label,tool,language,
+                count(DISTINCT visitor) FILTER (WHERE action='open') AS opens,
+                count(DISTINCT visitor) FILTER (WHERE action='open' AND source='google') AS google,
+                count(DISTINCT visitor) FILTER (WHERE action='calculator') AS clicks
+            FROM periods JOIN sky_events ON
+                (first_day IS NULL OR built>=first_day::timestamp AT TIME ZONE 'UTC')
+                AND built<until_day::timestamp AT TIME ZONE 'UTC' AND {condition}
+            GROUP BY label,tool,language ORDER BY opens DESC,tool,language""",params).fetchall()
+        for item in sky:
+            periods[item['label']].setdefault('sky',[]).append(item)
     return {'started':START,'periods':periods}

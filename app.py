@@ -1,7 +1,7 @@
 from typing import Literal
 import hashlib
 import calculator
-from editorial import ARTICLE_SLUGS, TOOLS, TIME_GUIDE, TIME_LANGS
+from editorial import SKY, ARTICLE_SLUGS, TOOLS, TIME_GUIDE, TIME_LANGS
 import hmac
 import json
 import os
@@ -147,6 +147,38 @@ ALIASES={
     'とうきょう':'東京','きょうと':'京都','おおさか':'大阪','よこはま':'横浜',
     'なごや':'名古屋','さっぽろ':'札幌','ふくおか':'福岡','こうべ':'神戸',
     'москва':'Moscow','санкт-петербург':'Saint Petersburg','нью-йорк':'New York City','киев':'Kyiv','київ':'Kyiv','минск':'Minsk','варшава':'Warsaw','бруклин':'Brooklyn','индианаполис':'Indianapolis','лондон':'London','тбилиси':'Tbilisi','алматы':'Almaty','астана':'Astana','берлин':'Berlin','тель-авив':'Tel Aviv','дубай':'Dubai','одесса':'Odesa'}
+@app.get('/api/sky/moon/{lang}/{day}', response_class=HTMLResponse)
+def sky_moon(lang:str,day:str):
+    from datetime import date
+    from sky_ui import render
+    try:
+        chosen=date.fromisoformat(day)
+    except ValueError:
+        raise HTTPException(422,'date')
+    if lang not in i18n.LANGUAGES or not 1900<=chosen.year<=2100:
+        raise HTTPException(422,'date')
+    return render(lang,SKY[1],chosen)
+
+@app.get('/api/sky/hour/{lang}/{city_id}')
+def sky_hour(lang:str,city_id:str):
+    from sky import planetary_hour
+    from events import NAMES
+    city=cities().get(city_id)
+    if lang not in i18n.LANGUAGES or not city:
+        raise HTTPException(404,'city')
+    try:
+        planet,start,end=planetary_hour(datetime.now(timezone.utc),city)
+    except (ValueError,KeyError):
+        raise HTTPException(422,'sunrise')
+    return {'planet':i18n.technical_text(NAMES[planet],lang),'start':start,'end':end,'zone':city['timezone']}
+
+@app.post('/api/sky/events/{lang}/{tool}/{action}')
+def sky_event(request:Request,lang:str,tool:str,action:Literal['open','calculator']):
+    if lang not in i18n.LANGUAGES or tool not in SKY:
+        raise HTTPException(404,'tool')
+    calculator_stats.record(request,'sky',lang,tool=tool,action=action)
+    return {'ok':True}
+
 @app.get('/api/cities')
 def search_cities(q:str=''):
     term=ALIASES.get(q.lower().strip(),q.strip()).casefold()
@@ -471,7 +503,7 @@ def language_home(lang:str,request:Request):
 def language_page(request:Request,lang:str,section:str,slug:str=''):
     if lang not in i18n.LANGUAGES:
         raise HTTPException(404)
-    if section in TOOLS and not slug:
+    if section in TOOLS+SKY and not slug:
         return localized_home(request, lang, '/'+section)
     if section in ('about','technical') and not slug:
         return description_page(section+'.html',lang)

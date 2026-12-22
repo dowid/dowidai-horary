@@ -141,6 +141,13 @@ def test_english_reading_saved_shared_and_keeps_original_language(db_schema,monk
         c.headers['X-Calculator-Source']='google'
         c.headers['X-Calculator-Article']='/en/articles/methods'
         assert c.post('/api/chart/open/en').status_code==200
+        for step in ('open','open','calculator'):
+            assert c.post('/api/sky/events/en/planetary-positions/'+step).status_code==200
+        with db_schema() as db:
+            p=calculator_stats.summary(db,'test')['periods']['all']
+            assert p['arrivals']==1 and p['charts']==0
+            r=p['sky'][0]
+            assert (r['opens'],r['google'],r['clicks'])==(1,1,1)
         built=c.post('/api/chart',json=chart_input).json()
         original=built['data']
         c.headers['X-Calculator-Chart']=built['chart_id']

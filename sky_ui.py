@@ -1,0 +1,94 @@
+"""Server-rendered sky pages with optional local clock formatting."""
+from datetime import datetime,timezone
+from html import escape as e
+from pathlib import Path
+import json
+import re
+import calculator_ui
+from events import NAMES,SIGNS,position
+from sky import julian,lunar_day,utc
+from editorial import SKY
+
+ROOT=Path(__file__).parent/'content'
+CYCLES=json.loads((ROOT/'retrogrades-2027.json').read_text())
+LABELS={line.split('|')[0]:line.split('|')[1:] for line in (ROOT/'sky.txt').read_text(encoding='utf8').splitlines()}
+GLYPHS='☉☽☿♀♂♃♄♅♆♇'
+
+def stamp(t):
+    if not isinstance(t,datetime):
+        t=utc(t)
+    return f'<time datetime="{t.isoformat()}">{t:%Y-%m-%d %H:%M}</time>'
+
+def render(lang,slug='',day=None):
+    from i18n import technical_text
+    c=LABELS[lang]
+    planets=[technical_text(n,lang) for n in NAMES]+c[15:18]
+    signs=[technical_text(n,lang) for n in SIGNS]
+    now=datetime.now(timezone.utc)
+    jd=julian(now)
+    periods,hits=lunar_day(day or now.date())
+    left,start,end,s=next((r for r in periods if r[0]<=jd<r[2]),periods[0])
+    def planet(i):
+        return f'<span class="astro-icon" aria-hidden="true">{GLYPHS[i]}︎</span> {e(planets[i])}'
+    def link(i):
+        return f'<a href="/{lang}/{SKY[i]}">{e(c[i+1])} ↗</a>'
+    def row(a,b,d,active=False):
+        return f'<div class="orbit-row{" active" if active else ""}"><strong>{a}</strong><span>{b}</span><span>{d}</span></div>'
+    def head(a,b,d):
+        return f'<div class="orbit-head">{row(a,b,d)}</div>'
+    def aspects():
+        items=[f'<li>{planet(1)} · {angle}° · {planet(p)} {stamp(t)}</li>' for t,p,angle in hits if t>=(periods[0][0] if day else jd)]
+        return f'<h3>{c[7]}</h3><ul>{"".join(items[:3])}</ul>'
+    clock=f'<div class="sky-clock">{stamp(now)} <button type="button" id="skyZone" data-local="{e(c[12])}">UTC</button></div>'
+    if not slug:
+        rx=', '.join(planets[i] for i in range(2,10) if position(jd,i)[3]<0) or '0'
+        form=f'<form id="hourForm"><label for="hourCity">{c[8]}</label><input id="hourCity" placeholder="{e(calculator_ui.COPY[lang]["city"])}" autocomplete="off" required minlength="2"><button aria-label="{e(c[8])}">→</button><div id="hourChoices"></div><output id="hourResult"></output></form>'
+        return f"""<section class="sky sky-home" data-error="{c[14]}">
+        <div class="sky-top"><h2>{c[0]}</h2>{clock}</div>
+        <div class="sky-cards"><div><b>{planet(1)} · {signs[s]}</b><p>{c[19]} · {signs[(s+1)%12]}<br>{stamp(end)}</p>{link(0)}</div>
+        <div><b>{c[2]}{" · "+c[11] if jd>=start else ""}</b><p>{stamp(start)}<br>→ {stamp(end)}</p>{link(1)}</div>
+        <div><b>℞ · {c[11]}</b><p>{e(rx)}</p>{link(2)}</div></div>
+        <div class="sky-lower"><div>{aspects()}</div>{form}</div></section>"""
+    i=SKY.index(slug)
+    body=''
+    if i==0:
+        body=head('☉ – ♇','0° – 30°',c[18])
+        for p in range(10):
+            lon,_,_,speed,*_=position(jd,p)
+            mins=int((lon%30)*60)
+            body+=row(planet(p),f'{signs[int(lon//30)]} {mins//60}°{mins%60:02}′',f'{speed:+.4f}'+(' R' if speed<0 else ''))
+        body+=aspects()
+    elif i==1:
+        body=f"""<form id="moonForm"><label for="moonDay">{c[13]} · UTC</label>
+        <input type="date" id="moonDay" required min="1900-01-01" max="2100-12-31" value="{day or now.date()}"><button>{c[13]}</button></form>
+        <p>☌ 0° · ⚹ 60° · □ 90° · △ 120° · ☍ 180°</p>"""
+        body+=head(planets[1],c[9],c[10])
+        for a,b,d,z in periods:
+            active=b<=jd<d
+            body+=row(signs[z]+' → '+signs[(z+1)%12]+(' · '+c[11] if active else ''),stamp(b),stamp(d),active)
+    else:
+        body+=head('℞',c[9],c[10])
+        for b,d,p in CYCLES:
+            body+=row(planet(p),stamp(b),stamp(d),b<=jd<d)
+        body+=f'<p>{planet(3)} · 2027 · 0 ℞</p>'
+    links=''.join(link(j) for j in range(3) if j!=i)
+    calc=calculator_ui.COPY[lang]['title']
+    return f"""<main class="sky sky-page" data-error="{c[14]}">
+    <div class="sky-top"><a href="/{lang}">← {c[0]}</a>{clock}</div>
+    <h1>{c[i+1]}</h1><p>{c[i+4]}</p><section id="skyData">{body}</section>
+    <p class="sky-method"><a href="https://www.astro.com/swisseph/swephinfo_e.htm">Swiss Ephemeris</a> · Moshier · <a href="/{lang}/technical">Ask Horary ↗</a></p>
+    <a class="sky-cta" href="/{lang}/horary-calculator">{e(calc)} →</a><div class="sky-links">{links}</div></main>"""
+
+def apply(html,lang,path):
+    slug=path.strip('/')
+    if slug in SKY:
+        c=LABELS[lang]
+        i=SKY.index(slug)
+        html=re.sub('<title>.*?</title>',f'<title>{e(c[i+1])}</title>',html,count=1)
+        html=re.sub('<meta name="description" content="[^"]*">',f'<meta name="description" content="{e(c[i+4])}">',html,count=1)
+        html=re.sub(r'<main\b.*?</main>',lambda _:render(lang,slug),html,count=1,flags=re.S)
+    elif not path:
+        html=html.replace('<div class="guide-wrap">',render(lang)+'<div class="guide-wrap">',1)
+    else:
+        return html
+    return html.replace('</head>','<link rel="stylesheet" href="/static/sky.css"><script src="/static/sky.js" defer></script></head>',1)

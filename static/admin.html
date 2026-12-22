@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Хорар · Статистика</title><link rel="icon" href="/static/icon.svg?v=2"><link rel="stylesheet" href="/static/style.css?v=11"><script src="/static/admin.js?v=calc3" defer></script><link rel="stylesheet" href="/static/admin.css?v=calc3"></head>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Хорар · Статистика</title><link rel="icon" href="/static/icon.svg?v=2"><link rel="stylesheet" href="/static/style.css?v=11"><script src="/static/admin.js?v=sky1" defer></script><link rel="stylesheet" href="/static/admin.css?v=calc3"></head>
 <body class="admin-body"><header><a class="brand" href="/ru">✳ Ask Horary <span class="beta">ADMIN</span></a><nav><a href="/ru">На сайт ↗</a><button id="logout" hidden>Выйти</button></nav></header>
 <main class="admin-page"><div class="about-intro"><span class="eyebrow">ТОЛЬКО ДЛЯ ВЛАДЕЛЬЦА</span><h1>Обзор проекта</h1><p>Вопросы, результаты и расходы в одном месте.</p></div>
 <form id="adminLogin" class="admin-login" method="post" action="/api/admin/login" autocomplete="on" hidden><h2>Вход в панель</h2><p class="hint">Управление Ask Horary</p><label for="username">Логин</label><input id="username" name="username" type="text" autocomplete="username" value="admin" autocapitalize="none" spellcheck="false" required><label for="password">Пароль администратора</label><input id="password" name="password" type="password" autocomplete="current-password" maxlength="256" required><button class="primary" id="loginButton" type="submit">Войти →</button><p class="hint">Сессия действует 8 часов. После пяти попыток входа — пауза 15 минут.</p></form>
@@ -13,6 +13,9 @@
 <p id="calcDates" class="hint"></p>
 <div class="admin-metrics" id="calcMetrics"></div>
 <p id="calcRates"></p>
+<details><summary>Астрология сегодня · инструменты</summary>
+<p class="hint">За выбранный период UTC. Уникальные браузеры с согласием. Переход означает нажатие на ссылку калькулятора.</p>
+<div class="table-wrap"><table><thead><tr><th>Инструмент</th><th>Язык</th><th>Открыли</th><th>Из Google</th><th>Перешли в калькулятор</th></tr></thead><tbody id="skyRows"></tbody></table></div></details>
 <h3>Откуда приходят в калькулятор</h3>
 <label for="calcDim">Группировать по</label>
 <select id="calcDim"><option value="sources">Источникам</option><option value="articles">Статьям</option><option value="languages">Языкам калькулятора</option><option value="paths">Путям из Google</option></select>

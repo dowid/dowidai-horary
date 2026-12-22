@@ -49,6 +49,7 @@
     }
     dim.onchange=select.onchange=()=>{
       rows.replaceChildren();
+      $('skyRows').replaceChildren();
       metrics.replaceChildren();
       rates.textContent='';
       const p=calc?.periods[select.value];
@@ -57,6 +58,13 @@
       const partial=p.first_day && p.first_day<=calc.started;
       dates.textContent=date(!p.first_day||partial?calc.started:p.first_day)+' – '+date(p.last_day)+(partial?' · неполный период':'')+' · '+count(p.charts)+' карт';
       breakdown(p);
+      const labels={'planetary-positions':'Положение планет','void-of-course-moon':'Луна без курса','retrograde-planets-2027':'Ретроградность 2027'};
+      for(const item of p.sky||[]){
+        const tr=node('tr','');
+        tr.append(...[labels[item.tool],item.language.toUpperCase(),item.opens,item.google,item.clicks].map(v=>node('td',v)));
+        $('skyRows').append(tr);
+      }
+      if(!p.sky?.length){const tr=node('tr',''),td=node('td','За период пока нет данных');td.colSpan=5;tr.append(td);$('skyRows').append(tr);}
       const values=[['Открыли калькулятор',p.arrivals],['Построили карту',p.visitors],['Начали скачивание',p.downloads],['Запросили разбор ИИ',p.requests],['Из них после скачивания той же карты',p.after_download],['Получили готовый разбор',p.answers]];
       for(const [label,value] of values){
         const card=node('article','');card.className='admin-metric';
