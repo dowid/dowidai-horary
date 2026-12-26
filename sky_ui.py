@@ -6,12 +6,19 @@ import json
 import re
 import calculator_ui
 from events import NAMES,SIGNS,position
-from sky import julian,lunar_day,utc
+from sky import julian,lunar_day,utc,phases,mercury_turns
 from editorial import SKY
 
 ROOT=Path(__file__).parent/'content'
 CYCLES=json.loads((ROOT/'retrogrades-2027.json').read_text())
 LABELS={line.split('|')[0]:line.split('|')[1:] for line in (ROOT/'sky.txt').read_text(encoding='utf8').splitlines()}
+EXTRA={line.split('|')[0]:line.split('|')[1:] for line in (ROOT/'celestial.txt').read_text(encoding='utf8').splitlines()}
+
+def meta(lang,i):
+    if i<3:
+        return LABELS[lang][i+1],LABELS[lang][i+4]
+    return EXTRA[lang][0:2] if i==3 else EXTRA[lang][6:8]
+
 GLYPHS='☉☽☿♀♂♃♄♅♆♇'
 
 def stamp(t):
@@ -31,7 +38,7 @@ def render(lang,slug='',day=None):
     def planet(i):
         return f'<span class="astro-icon" aria-hidden="true">{GLYPHS[i]}︎</span> {e(planets[i])}'
     def link(i):
-        return f'<a href="/{lang}/{SKY[i]}">{e(c[i+1])} ↗</a>'
+        return f'<a href="/{lang}/{SKY[i]}">{e(meta(lang,i)[0])} ↗</a>'
     def row(a,b,d,active=False):
         return f'<div class="orbit-row{" active" if active else ""}"><strong>{a}</strong><span>{b}</span><span>{d}</span></div>'
     def head(a,b,d):
@@ -48,6 +55,7 @@ def render(lang,slug='',day=None):
         <div class="sky-cards"><div><b>{planet(1)} · {signs[s]}</b><p>{c[19]} · {signs[(s+1)%12]}<br>{stamp(end)}</p>{link(0)}</div>
         <div><b>{c[2]}{" · "+c[11] if jd>=start else ""}</b><p>{stamp(start)}<br>→ {stamp(end)}</p>{link(1)}</div>
         <div><b>℞ · {c[11]}</b><p>{e(rx)}</p>{link(2)}</div></div>
+        <div class="sky-links new-tools">{link(3)}{link(4)}</div>
         <div class="sky-lower"><div>{aspects()}</div>{form}</div></section>"""
     i=SKY.index(slug)
     body=''
@@ -66,16 +74,34 @@ def render(lang,slug='',day=None):
         for a,b,d,z in periods:
             active=b<=jd<d
             body+=row(signs[z]+' → '+signs[(z+1)%12]+(' · '+c[11] if active else ''),stamp(b),stamp(d),active)
+    elif i==3:
+        labels=EXTRA[lang]
+        body='<div class="phase-filter" hidden><select id="phaseMonth" aria-label="'+e(labels[0])+'"><option value="0">2027</option></select>'
+        body+='<select id="phaseType" aria-label="'+e(planets[1])+'"><option value="all">'+e(planets[1])+'</option>'
+        body+=''.join(f'<option value="{j}">{e(name)}</option>' for j,name in enumerate(labels[2:6]))+'</select></div>'
+        body+='<div class="phase-list">'
+        for moment,index in phases(2027):
+            sign=signs[int(position(julian(moment),1)[0]//30)]
+            body+=f'<article data-phase="{index}"><span class="moon m{index}" aria-hidden="true"></span><div><strong>{e(labels[index+2])}</strong><small>{e(sign)}</small></div>{stamp(moment)}</article>'
+        body+='</div>'
+    elif i==4:
+        labels=EXTRA[lang]
+        retro=position(jd,2)[3]<0
+        turn=next(t for t in mercury_turns(now.date()) if t>jd)
+        body=f'<div class="mercury-now"><span aria-hidden="true">☿︎</span><div><strong>{labels[8+int(retro)]}</strong><p>{labels[10]} · {stamp(turn)}</p></div></div>'
+        body+='<h3>'+e(c[3])+' · '+e(planets[2])+'</h3>'+head('℞',c[9],c[10])
+        for b,d,p in CYCLES:
+            if p==2: body+=row(planet(p),stamp(b),stamp(d),b<=jd<d)
     else:
         body+=head('℞',c[9],c[10])
         for b,d,p in CYCLES:
             body+=row(planet(p),stamp(b),stamp(d),b<=jd<d)
         body+=f'<p>{planet(3)} · 2027 · 0 ℞</p>'
-    links=''.join(link(j) for j in range(3) if j!=i)
+    links=''.join(link(j) for j in range(len(SKY)) if j!=i)
     calc=calculator_ui.COPY[lang]['title']
     return f"""<main class="sky sky-page" data-error="{c[14]}">
     <div class="sky-top"><a href="/{lang}">← {c[0]}</a>{clock}</div>
-    <h1>{c[i+1]}</h1><p>{c[i+4]}</p><section id="skyData">{body}</section>
+    <h1>{e(meta(lang,i)[0])}</h1><p>{e(meta(lang,i)[1])}</p><section id="skyData">{body}</section>
     <p class="sky-method"><a href="https://www.astro.com/swisseph/swephinfo_e.htm">Swiss Ephemeris</a> · Moshier · <a href="/{lang}/technical">Ask Horary ↗</a></p>
     <a class="sky-cta" href="/{lang}/horary-calculator">{e(calc)} →</a><div class="sky-links">{links}</div></main>"""
 
@@ -84,11 +110,11 @@ def apply(html,lang,path):
     if slug in SKY:
         c=LABELS[lang]
         i=SKY.index(slug)
-        html=re.sub('<title>.*?</title>',f'<title>{e(c[i+1])}</title>',html,count=1)
-        html=re.sub('<meta name="description" content="[^"]*">',f'<meta name="description" content="{e(c[i+4])}">',html,count=1)
+        html=re.sub('<title>.*?</title>',f'<title>{e(meta(lang,i)[0])}</title>',html,count=1)
+        html=re.sub('<meta name="description" content="[^"]*">',f'<meta name="description" content="{e(meta(lang,i)[1])}">',html,count=1)
         html=re.sub(r'<main\b.*?</main>',lambda _:render(lang,slug),html,count=1,flags=re.S)
     elif not path:
         html=html.replace('<div class="guide-wrap">',render(lang)+'<div class="guide-wrap">',1)
     else:
         return html
-    return html.replace('</head>','<link rel="stylesheet" href="/static/sky.css"><script src="/static/sky.js" defer></script></head>',1)
+    return html.replace('</head>','<link rel="stylesheet" href="/static/sky.css"><script src="/static/sky.js?v=2" defer></script></head>',1)

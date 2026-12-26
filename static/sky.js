@@ -11,7 +11,21 @@
     for(const stamp of root.querySelectorAll('time'))stamp.textContent=fmt.format(new Date(stamp.dateTime));
     $('skyZone').textContent=local?zone+' ⇄ UTC':'UTC ⇄ '+$('skyZone').dataset.local;
   }
-  $('skyZone').onclick=()=>{local=!local;format()};
+  const month=$('phaseMonth'),type=$('phaseType');
+  function filter(){
+    if(!month)return;
+    const calendar=new Intl.DateTimeFormat('en-US',{month:'numeric',timeZone:local?zone:'UTC'});
+    for(const card of root.querySelectorAll('[data-phase]')){
+      const m=calendar.format(new Date(card.querySelector('time').dateTime));
+      card.hidden=(month.value!=='0'&&month.value!==m)||(type.value!=='all'&&card.dataset.phase!==type.value);
+    }
+  }
+  if(month){
+    for(let i=0;i<12;i++)month.add(new Option(new Intl.DateTimeFormat(lang,{month:'long'}).format(new Date(2027,i,15)),String(i+1)));
+    month.onchange=type.onchange=filter;
+    month.parentElement.hidden=false;
+  }
+  $('skyZone').onclick=()=>{local=!local;format();filter()};
   format();
   function event(action){
     const api=window.HoraryAnalytics,headers=api?.calculatorHeaders();

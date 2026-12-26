@@ -3,7 +3,7 @@ import copy
 import os
 import seo
 import sky_ui
-from editorial import SKY
+from editorial import RELATIONS, SKY
 import guides
 import json
 from functools import lru_cache
@@ -111,9 +111,10 @@ def page(filename, lang, path=''):
     version = escape(os.getenv('VERCEL_GIT_COMMIT_SHA', 'local')[:12], quote=True)
     articles = escape(json.dumps(seo.ARTICLE_SLUGS + ((TIME_GUIDE,) if lang in TIME_LANGS else ())), quote=True)
     languages = escape(json.dumps(list(LANGUAGES)), quote=True)
-    scripts += f'<script src="/static/analytics.js?v=sky1" data-environment="{environment}" data-version="{version}" data-tools="{escape(json.dumps(guides.TOOLS+SKY), quote=True)}" data-articles="{articles}" data-languages="{languages}" defer></script>'
+    scripts += f'<script src="/static/analytics.js?v=journey1" data-environment="{environment}" data-version="{version}" data-tools="{escape(json.dumps(guides.TOOLS+SKY+RELATIONS), quote=True)}" data-articles="{articles}" data-languages="{languages}" defer></script>'
     # i18n must execute before app and voice scripts.
     html = html.replace('<head>', '<head>'+scripts, 1)
+    html=html.replace('</head>','<link rel="stylesheet" href="/static/discovery.css"></head>',1)
     base = seo.BASE
     links = ''.join(f'<link rel="alternate" hreflang="{code}" href="{base}/{code}{path}">' for code in codes)
     links += f'<link rel="alternate" hreflang="x-default" href="{base}/{default}{path}">'

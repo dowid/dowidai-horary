@@ -5,7 +5,7 @@ import re
 from functools import lru_cache
 from html import escape as e
 from pathlib import Path
-from editorial import TOOLS, LESSONS, TIME_PATH, TIME_LANGS
+from editorial import RELATIONS, TOOLS, LESSONS, TIME_PATH, TIME_LANGS
 
 ROOT = Path(__file__).parent
 # Lesson -> related interactive form. Five example groups use a common form.
@@ -91,6 +91,22 @@ def lesson(lang, data, i):
     </div>{figure(lang, data)}</div></article></main>'''
 
 
+def relationship_copy():
+    copy={}
+    for line in (ROOT/'content/relationships.txt').read_text(encoding='utf8').splitlines():
+        if line.startswith('['):
+            rows=copy[line.strip('[]')]=[]
+        elif line:
+            rows.append(line.split('|'))
+    return copy
+
+REL_COPY=relationship_copy()
+
+def relation_links(lang,data,current):
+    cards=''.join(f'<a href="/{lang}/{slug}"><span>{j+1:02}</span>{e(entry[0])}<b aria-hidden="true">↗</b></a>'
+                  for j,(slug,entry) in enumerate(zip(RELATIONS,REL_COPY[lang])) if slug!=current)
+    return f'<section class="guide-links relation-links"><h2>{e(data["pages"][2][0])}</h2><div>{cards}</div></section>'
+
 def apply(html, lang, path):
     data = copy_for(lang)
     slug = path.split('/')[-1]
@@ -103,13 +119,17 @@ def apply(html, lang, path):
         i = LESSONS.index(slug)
         title, description = data['articles'][i][:2]
         html = re.sub(r'<main\b.*?</main>', lambda _: lesson(lang, data, i), html, count=1, flags=re.S)
-    elif not path or slug in TOOLS:
-        i = TOOLS.index(slug) if slug else None
+    elif not path or slug in TOOLS+RELATIONS:
+        i = 2 if slug in RELATIONS else TOOLS.index(slug) if slug else None
         title, description = data['home'], data['description']
         sample, excerpt = data['intro'], data['excerpt']
         extra = ''
         if i is not None:
             title, description, sample, heading, explanation, excerpt = data['pages'][i]
+            if slug in RELATIONS:
+                title,description,sample=REL_COPY[lang][RELATIONS.index(slug)]
+                heading=data['pages'][2][0]
+                explanation=data['pages'][2][4]
             if i == 0:
                 labels = calculator_ui.COPY[lang]
                 title, description = labels['title'], labels['intro']
@@ -137,6 +157,11 @@ def apply(html, lang, path):
         <h2>{e(sample)}</h2><p>{e(excerpt)}</p><p class="lesson-note">{e(data['limit'])}</p>
         <a href="#questionForm">{e(action)} ↑</a></div>{figure(lang, data)}</section>
         {help_section}{links(lang,data,True)}{links(lang,data)}</div>'''
+        if i in (None,2):
+            block=block.replace('<div class="guide-wrap">','<div class="guide-wrap">'+relation_links(lang,data,slug),1)
+        if slug in RELATIONS:
+            block=block.replace('</section>',f'<a class="story-link" href="/{lang}/articles/will-my-ex-return">{e(data["articles"][0][0])} ↗</a></section>',1)
+            title+=' · '+data['pages'][2][0]
         html = html.replace('<section class="how"', block+'<section class="how"', 1)
         if i == 0 or i is None:
             html = calculator_ui.render(html,lang,i == 0)
@@ -152,6 +177,18 @@ def apply(html, lang, path):
         html = html.replace('</main>',f'<p><a href="/{lang}/articles/{target}">{e(label)} →</a></p></main>',1)
     else:
         return html
+    if slug=='will-my-ex-return':
+        html=html.replace('</main>',relation_links(lang,data,slug)+'</main>',1)
+    if not path or slug=='horary-calculator':
+        optimized={
+          'tr':('Ücretsiz horary astroloji yorumu ve soru haritası','Horary haritası çıkarma ve ücretsiz hesaplama','Sorunuzu yazın, şehir ve zamanı seçin. Haritanızı ücretsiz oluşturun, dilerseniz yapay zekâ yorumunu okuyun.'),
+          'ja':('ホラリー占星術 無料鑑定｜恋愛・仕事の質問をAIで解説','ホラリー占星術 無料チャート作成｜日時と都市で計算','恋愛や仕事の質問を入力して、ホラリー占星術のチャートとAIによる解説を無料で確認できます。'),
+          'it':('Carta oraria gratis con interpretazione astrologica IA','Carta oraria online · Calcolo gratis con case e aspetti','Fai una domanda su amore o lavoro. Calcola la carta oraria e leggi una spiegazione simbolica in italiano.'),
+          'de':('Stundenastrologie · Fragehoroskop mit kostenloser KI-Deutung','Fragehoroskop kostenlos berechnen und als PNG speichern','Stelle eine Frage zu Liebe oder Beruf. Berechne dein Fragehoroskop und lies die symbolische Deutung auf Deutsch.')
+        }.get(lang)
+        if optimized:
+            title=optimized[bool(path)]
+            if not path: description=optimized[2]
     if title:
         html = re.sub('<title>.*?</title>',lambda _: '<title>'+e(title)+'</title>', html, count=1)
     if description:

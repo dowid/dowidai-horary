@@ -4,7 +4,7 @@ function run(environment,choice,href='https://www.askhorary.app/en?question=PRIV
  const scripts=[],nodes=[],scriptNodes=[];
  const element=()=>({dataset:{},append(...children){this.children=children;},setAttribute(){},focus(){},hidden:false});
  const listeners={};
- const doc={currentScript:{dataset:{environment,version:'abc123',articles:JSON.stringify(['methods','how-to-read-horary-chart','horary-vs-natal']),languages:JSON.stringify(['ru','en','de','fr','es','pt','tr','it','pl','uk','nl','cs','ja'])}},documentElement:{lang:new URL(href).pathname.split('/')[1]},title:'Ask Horary',referrer,head:{appendChild:s=>{scripts.push(s.src);scriptNodes.push(s);}},body:{append:n=>nodes.push(n)},createElement:element,querySelector:()=>({append(){}}),getElementById:()=>({}),addEventListener:(name,fn)=>listeners[name]=fn};
+ const doc={currentScript:{dataset:{environment,version:'abc123',tools:JSON.stringify(['horary-calculator','does-he-love-me']),articles:JSON.stringify(['methods','how-to-read-horary-chart','horary-vs-natal']),languages:JSON.stringify(['ru','en','de','fr','es','pt','tr','it','pl','uk','nl','cs','ja'])}},documentElement:{lang:new URL(href).pathname.split('/')[1]},title:'Ask Horary',referrer,head:{appendChild:s=>{scripts.push(s.src);scriptNodes.push(s);}},body:{append:n=>nodes.push(n)},createElement:element,querySelector:()=>({append(){}}),getElementById:()=>({}),addEventListener:(name,fn)=>listeners[name]=fn};
  const ctx={fetch:async(path,options)=>requests.push({path,...options}),document:doc,location:{hostname:'www.askhorary.app',origin:'https://www.askhorary.app',href,hash:'',reload(){}},localStorage:{getItem:key=>key.endsWith('.test')?(testMode?'yes':'no'):choice,setItem(){}},sessionStorage:{getItem:key=>store.get(key)||null,setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)},URL,Set,Intl};ctx.window=ctx;vm.runInNewContext(code,ctx);return {ctx,scripts,scriptNodes,listeners,nodes};
 }
 test('preview and declined users send nothing',()=>{for(const [env,choice] of [['preview','yes'],['production','no'],['production',null]]){const {ctx,scripts}=run(env,choice);ctx.HoraryAnalytics.track('reading_completed');assert.equal(scripts.length,0);assert.equal(ctx.dataLayer,undefined);}});
@@ -109,7 +109,8 @@ test('Google to article to calculator preserves language and drops private data'
  run('production','yes',base+'/en/articles/methods?secret=PRIVATE',store,false,'https://www.google.co.uk/search?q=SECRET');
  run('production','yes',base+'/ru',store);
  const page=run('production','yes',base+'/ru/horary-calculator',store,false,'',calls);
- assert.equal(calls.length,1);
+ assert.equal(calls.length,2);
+ assert.equal(calls[1].path,'/api/journey');
  assert.equal(calls[0].path,'/api/chart/open/ru');
  const headers=page.ctx.HoraryAnalytics.calculatorHeaders();
  assert.equal(headers['X-Calculator-Source'],'google');
@@ -117,10 +118,10 @@ test('Google to article to calculator preserves language and drops private data'
  assert.deepEqual(calls[0].headers,headers);
  assert(!/PRIVATE|SECRET/.test(JSON.stringify([calls,...store])));
  run('production','yes',base+'/ru/horary-calculator',store,false,'https://www.bing.com/',calls);
- assert.equal(calls[1].headers['X-Calculator-Source'],'bing');
- assert(!calls[1].headers['X-Calculator-Article']);
+ assert.equal(calls[2].headers['X-Calculator-Source'],'bing');
+ assert(!calls[2].headers['X-Calculator-Article']);
  run('production','no',base+'/ru/horary-calculator',store,false,'',calls);
- assert.equal(calls.length,2);
+ assert.equal(calls.length,4);
 });
 test('calculator distinguishes paid, hidden and expired sources',()=>{
  const url='https://www.askhorary.app/en/horary-calculator';
@@ -129,4 +130,14 @@ test('calculator distinguishes paid, hidden and expired sources',()=>{
  assert.equal(source(''),'direct');
  assert.equal(source('?gclid=PRIVATE'),'google_ads');
  assert.equal(source('','https://google.com.fake.test/'),'other');
+});
+
+test('journey sends only allowed fields and no preview, private or declined activity',()=>{
+ for(const [env,choice] of [['production','yes'],['production','no'],['preview','yes']]){
+   const calls=[], {ctx,listeners}=run(env,choice,'https://www.askhorary.app/tr/does-he-love-me?PRIVATE',new Map(),false,'',calls);
+   for(const name of ['question_started','reading_submitted','reading_completed'])ctx.HoraryAnalytics.track(name,{question:'PRIVATE'});
+   listeners.horaryview();
+   assert(!JSON.stringify(calls).includes('PRIVATE'));
+   assert.deepEqual(calls.map(x=>JSON.parse(x.body).step),env==='production'&&choice==='yes'?['open','start','submit','answer','read']:[]);
+ }
 });

@@ -376,3 +376,39 @@ def test_calculator_stats_periods(db_schema):
         assert periods['previous']['visitors']==1 and periods['today']['visitors']==0
         assert periods['all']['downloads']==3
         assert calculator_stats.summary(db,'test',date(2027,1,8))['periods']['all']['visitors']==1
+
+def test_journey_private_aggregates(db_schema,monkeypatch):
+    import journey,app
+    from fastapi.testclient import TestClient
+    monkeypatch.setenv('SESSION_SECRET','test-session')
+    monkeypatch.delenv('VERCEL',raising=False)
+    monkeypatch.setenv('VERCEL_ENV','preview')
+    with TestClient(app.app) as c:
+        def post(step,path='/en/does-he-love-me',**kw):
+            assert c.post('/api/journey',json={'step':step,'page':path,**kw}).status_code==204
+        post('open')
+        assert 'ah_stats' not in c.cookies
+        c.headers.update({'x-calculator-analytics':'test','x-calculator-source':'google',
+                          'x-calculator-article':'/en/articles/methods','x-vercel-ip-country':'DE'})
+        post('open','/en/articles/methods')
+        post('open','/en/PRIVATE')
+        post('open')
+        post('start')
+        post('submit',duration=12000)
+        post('fail',reason='limit')
+        post('submit')
+        post('answer')
+        post('read',duration=22000)
+        with db_schema() as db:
+            assert not journey.summary(db,'live','TRUE')['groups']
+            stats=journey.summary(db,'test','TRUE')
+            groups=stats['groups']
+            assert len(groups['page'])==2
+            assert groups['country'][0]['label']=='DE'
+            assert groups['error'][0]['errors']==1
+            assert groups['total'][0]['seconds_read']==22
+            assert groups['total'][0]['seconds_to_submit']==12
+            assert groups['article'][0]['answers']==1
+            assert 'PRIVATE' not in str(stats)
+        assert c.delete('/api/journey').status_code==204
+        assert 'ah_stats' not in c.cookies

@@ -20,6 +20,8 @@ def connect():
 def migrate():
     import calculator_stats
     with connect() as db:
+        import journey
+        journey.migrate(db)
         calculator_stats.migrate(db)
         db.execute('CREATE TABLE IF NOT EXISTS reports (id TEXT PRIMARY KEY, owner TEXT NOT NULL, created TIMESTAMPTZ NOT NULL DEFAULT now(), question TEXT NOT NULL, topic TEXT NOT NULL, city TEXT NOT NULL, data JSONB NOT NULL, share TEXT UNIQUE, feedback SMALLINT)')
         db.execute('CREATE INDEX IF NOT EXISTS reports_owner ON reports(owner, created DESC)')

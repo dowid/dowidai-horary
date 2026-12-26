@@ -52,8 +52,37 @@
     }
     document.head.appendChild(s);
   }
+  const timings={start:0,reading:null,first:true};
+  function journey(step,duration=null,reason=''){
+    if(!live||!allowed||typeof fetch!=='function'||publicRoute==='/'||location.hash.startsWith('#share='))return;
+    const h=calculatorHeaders();
+    if(!h['X-Calculator-Analytics'])return;
+    const last=attribution();
+    if(last==='(none)')delete h['X-Calculator-Article'];
+    else h['X-Calculator-Article']=last;
+    fetch('/api/journey',{method:'POST',keepalive:true,headers:{...h,'Content-Type':'application/json'},
+      body:JSON.stringify({page:publicRoute,step,duration,reason})}).catch(()=>{});
+  }
+  function finishReading(resume=false){
+    if(timings.reading===null)return;
+    if(timings.reading>0)journey('read',Math.min(3600000,Math.max(0,Date.now()-timings.reading)));
+    timings.reading=resume?0:null;
+  }
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden)finishReading(true);
+    else if(timings.reading===0)timings.reading=Date.now();
+  });
+  document.addEventListener('horaryview',()=>finishReading());
+  window.addEventListener?.('pagehide',()=>finishReading());
   function track(name,details={}){
     if(!live||!allowed||!eventNames.has(name))return;
+    if(name==='question_started')journey('start');
+    if(name==='reading_submitted'){
+      journey('submit',timings.first?Math.min(3600000,Math.max(0,Date.now()-timings.start)):null);
+      timings.first=false;
+    }
+    if(name==='reading_failed')journey('fail',null,details.reason||'other');
+    if(name==='reading_completed'){journey('answer');timings.reading=document.hidden?0:Date.now();}
     const data={language,site_language:language,app_version:config.version,environment:'production',page_location:cleanURL(location.href),page_referrer:referrer,page_title:document.title,article_path:attribution(),traffic_mode:testMode?'test':'live'};
     if(testMode)data.debug_mode=true;
     if(Number.isFinite(details.duration_ms))data.duration_ms=Math.max(0,Math.round(details.duration_ms));
@@ -107,7 +136,7 @@
   const local=!['ru','en'].includes(language)?consentSource.map(text=>messages[text]||text):null;
   if(local)local[5]+=' ';
   function start(){
-    if(started)return;started=true;allowed=true;rememberEntry();
+    if(started)return;started=true;allowed=true;rememberEntry();timings.start=Date.now();journey('open');
     window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};
     window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments);};
     const before=e=>({...e,url:cleanURL(e.url)});
@@ -128,7 +157,8 @@
   });
   const panel=document.createElement('section');panel.className='analytics-consent';panel.setAttribute('aria-label',local?local[0]:(english?'Analytics preferences':'Настройки аналитики'));
   const message=document.createElement('p');message.textContent=local?local[1]:english?'Allow usage and speed analytics (Google Analytics and Vercel)? Your questions, answers and city are never sent. You can change this choice in the footer.':'Разрешить аналитику посещений и скорости (Google Analytics и Vercel)? Вопросы, ответы и город не передаются. Выбор можно изменить внизу страницы.';
-  function choose(value){try{localStorage.setItem(key,value);}catch{}panel.hidden=true;if(value==='yes'){start();document.dispatchEvent(new Event('skyConsent'));}else{allowed=false;context=null;entry=null;try{sessionStorage.removeItem(sourceKey);sessionStorage.removeItem(contextKey);}catch{}if(started)location.reload();}}
+  function choose(value){try{localStorage.setItem(key,value);}catch{}panel.hidden=true;if(value==='yes'){start();document.dispatchEvent(new Event('skyConsent'));}else{if(allowed&&typeof fetch==='function')fetch('/api/journey',{method:'DELETE',keepalive:true}).catch(()=>{});
+    allowed=false;context=null;entry=null;try{sessionStorage.removeItem(sourceKey);sessionStorage.removeItem(contextKey);}catch{}if(started)location.reload();}}
   const yes=document.createElement('button');yes.textContent=local?local[2]:english?'Allow':'Разрешить';yes.onclick=()=>choose('yes');
   const no=document.createElement('button');no.textContent=local?local[3]:english?'Decline':'Отказаться';no.onclick=()=>choose('no');
   const info=document.createElement('a');info.href='https://policies.google.com/technologies/partner-sites';info.target='_blank';info.rel='noopener noreferrer';info.textContent=local?local[4]:english?'How Google uses data':'Как Google использует данные';

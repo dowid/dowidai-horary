@@ -131,8 +131,10 @@ def stats(request: Request, scope: Literal['all', 'live', 'test'] = 'all'):
         topics = db.execute(f'SELECT topic AS label,count(*) AS count FROM reports WHERE {condition} GROUP BY 1 ORDER BY 2 DESC').fetchall()
         models = db.execute(f"SELECT coalesce(data->>'model','unknown') AS label,count(*) AS count FROM reports WHERE {condition} GROUP BY 1 ORDER BY 2 DESC").fetchall()
         quota = db.execute("SELECT to_char(now() AT TIME ZONE 'UTC','YYYY-MM') AS month, coalesce((SELECT reservations FROM quota WHERE month=to_char(now() AT TIME ZONE 'UTC','YYYY-MM')),0) AS reservations").fetchone()
+        import journey
+        insight=journey.summary(db,scope,condition)
         calc = calculator_stats.summary(db,scope)
-    return {'scope': scope, 'calculator': calc, 'costs': costs, 'totals': {**totals, **repeat}, 'daily': daily, 'languages': languages, 'topics': topics,
+    return {'scope': scope, 'journey':insight, 'calculator': calc, 'costs': costs, 'totals': {**totals, **repeat}, 'daily': daily, 'languages': languages, 'topics': topics,
             'models': models, 'quota': {**quota, 'limit': 380, 'reserve_per_call': 0.05},
             'generated_at': int(time.time())}
 

@@ -1,0 +1,35 @@
+.sky .new-tools,.sky .phase-filter{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-start;margin:16px 0;padding:0;border:0}
+.sky .new-tools a,.sky .phase-filter select{border:1px solid #c7d2bf;border-radius:20px;background:#fffef8;padding:10px 18px;color:#25453a;font:500 15px/1.4 system-ui;text-decoration:none;max-width:100%}
+.sky .phase-filter[hidden],.phase-list article[hidden]{display:none}
+.sky .new-tools a:hover{background:#dfebd9}
+.phase-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.phase-list article{padding:16px;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 16px;background:#fffdf7;border:1px solid var(--line);border-radius:16px}
+.phase-list small{display:inline-block;margin-left:10px;color:#526454}
+.phase-list time{font-size:14px}
+.phase-list .moon{width:42px;height:42px;grid-row:1/3;border-radius:50%;background:#243f37;border:1px solid #b6ab87;box-shadow:inset -3px -3px 9px #17252026}
+.moon.m1{background:linear-gradient(90deg,#243f37 50%,#f7dc9b 50%)}
+.moon.m2{background:radial-gradient(circle at 30% 30%,#fff8ce,#e7b767)}
+.moon.m3{background:linear-gradient(90deg,#f7dc9b 50%,#243f37 50%)}
+.mercury-now{display:flex;align-items:center;gap:24px;padding:clamp(18px,4vw,42px);background:#203e36;color:#fffdf6;border-radius:22px;margin:20px 0 32px}
+.mercury-now>span{font:76px Georgia,serif;color:#f3d697}
+.mercury-now strong{font:clamp(24px,3vw,40px)/1.16 Georgia,serif}
+.mercury-now p{margin:6px 0 0}
+.relation-links{margin:32px auto;max-width:1200px}
+.guide-links.relation-links a{overflow-wrap:anywhere;min-width:0}
+.walkthrough .story-link{grid-column:1/-1;font-size:15px}
+@media(max-width:760px){
+.phase-list{grid-template-columns:1fr}.sky .phase-filter select{font-size:16px;flex:auto;padding:10px;min-width:0}
+.sky .new-tools a{width:100%}.sky .new-tools{gap:8px}
+.hero .intro h1{font-size:clamp(30px,8.4vw,40px);line-height:1.14}
+.hero .intro .lead{font-size:16px;line-height:1.52}
+.hero .form-wrap input,.hero .form-wrap textarea,.sky input{font-size:16px}
+.hero .guide-pick,.hero .mobile-ask,.hero .calc-link{min-height:44px;overflow-wrap:anywhere;white-space:normal}
+.hero .guide-pick{font-size:15px}
+.hero .intro,.hero .form-wrap,.hero form,.guide-wrap .walkthrough,.sky .sky-clock{max-width:100%;min-width:0}
+#resultQuestion{font-size:clamp(26px,7vw,36px);line-height:1.22;overflow-wrap:anywhere}
+#resultMeta,.result-grid>*,.factor,.summary-card{min-width:0;overflow-wrap:anywhere}
+.guide-links.relation-links>div{grid-template-columns:minmax(0,1fr)}
+.sky .sky-clock button{min-height:44px}
+.sky .orbit-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sky .orbit-row time{font-size:13px}
+}

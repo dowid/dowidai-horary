@@ -58,7 +58,7 @@
       const partial=p.first_day && p.first_day<=calc.started;
       dates.textContent=date(!p.first_day||partial?calc.started:p.first_day)+' – '+date(p.last_day)+(partial?' · неполный период':'')+' · '+count(p.charts)+' карт';
       breakdown(p);
-      const labels={'planetary-positions':'Положение планет','void-of-course-moon':'Луна без курса','retrograde-planets-2027':'Ретроградность 2027'};
+      const labels={'planetary-positions':'Положение планет','void-of-course-moon':'Луна без курса','retrograde-planets-2027':'Ретроградность 2027','moon-calendar-2027':'Лунный календарь','mercury-retrograde-today':'Меркурий сегодня'};
       for(const item of p.sky||[]){
         const tr=node('tr','');
         tr.append(...[labels[item.tool],item.language.toUpperCase(),item.opens,item.google,item.clicks].map(v=>node('td',v)));
@@ -74,11 +74,50 @@
     };
     select.onchange();
   }
+  function renderJourney(data){
+    const {groups,retention,available}=data.journey,total=groups.total?.[0];
+    const rate=(a,b)=>b?(100*a/b).toLocaleString('ru-RU',{maximumFractionDigits:1})+'%':'–';
+    const seconds=v=>v==null?'–':count(v)+' с';
+    const values=[['Открыли сайт',total?.opens],['Начали вопрос',total?.starts],['Отправили',total?.submits],['Получили ответ',total?.answers],['До отправки',seconds(total?.seconds_to_submit)],['С ответом за период',seconds(total?.seconds_read)]];
+    $('journeyCards').replaceChildren(...values.map(([k,v])=>{
+      const card=node('article','');card.className='admin-metric';
+      card.append(node('span',k),node('strong',v??'–'));return card;
+    }));
+    const select=$('journeyBy');
+    select.onchange=()=>{
+      const rows=$('journeyRows');rows.replaceChildren();
+      const display=Intl.DisplayNames?new Intl.DisplayNames(['ru'],{type:select.value==='country'?'region':'language'}):null;
+      for(const item of groups[select.value]||[]){
+        const tr=node('tr',''),td=node('td','');
+        if(item.label.startsWith('/')){
+          const a=node('a',item.label);a.href=item.label;a.target='_blank';a.rel='noopener noreferrer';td.append(a);
+        }else td.textContent=item.label==='?'?'Неизвестно':display?.of(item.label)||item.label;
+        tr.append(td,...[item.opens,item.starts,item.submits,item.answers,rate(item.answers,item.opens)].map(v=>node('td',v)));rows.append(tr);
+      }
+      if(!rows.children.length){const tr=node('tr',''),td=node('td',available?'Пока нет данных':'Статистика пока недоступна');td.colSpan=6;tr.append(td);rows.append(tr);}
+    };
+    select.onchange();
+    const reasons={limit:'Лимит',validation:'Ввод',quota:'Квота ИИ',network:'Сеть',provider:'Провайдер',service:'Сервис',format:'Сбой или формат ответа',other:'Другие'};
+    $('journeyErrors').textContent=(groups.error||[]).map(r=>reasons[r.label]+' · '+r.errors).join(' / ')||'Нет зарегистрированных ошибок';
+    $('journeyRetention').textContent=retention.map(r=>'День '+r.n+' · '+(r.eligible?r.returned+' из '+r.eligible+' ('+rate(r.returned,r.eligible)+')':'–')).join(' / ');
+  }
+  if($('sampleJourney')){
+    const sample=(label,opens,starts,submits,answers)=>({label,opens,starts,submits,answers});
+    renderJourney({journey:{available:true,retention:[{n:1,eligible:20,returned:3},{n:7,eligible:15,returned:2},{n:30,eligible:0,returned:0}],
+      groups:{total:[{...sample('all',80,43,34,31),seconds_to_submit:52,seconds_read:94}],
+        article:[sample('/tr/articles/will-my-ex-return',13,9,7,6),sample('/de/articles/methods',10,5,3,3)],
+        page:[sample('/tr/does-he-love-me',30,18,15,14),sample('/de/will-he-text-me',25,15,11,10),sample('/ja/horary-calculator',25,10,8,7)],
+        country:[sample('TR',30,18,15,14),sample('DE',25,15,11,10),sample('JP',25,10,8,7)],
+        language:[sample('tr',30,18,15,14),sample('de',25,15,11,10),sample('ja',25,10,8,7)],
+        error:[{label:'limit',errors:2},{label:'network',errors:1}]}}});
+    return;
+  }
   function render(data){
+    renderJourney(data);
     renderCalculator(data.calculator);
     const t=data.totals;
     const costs=data.costs,money=value=>value==null?'Нет данных':new Intl.NumberFormat('ru-RU',{style:'currency',currency:'USD',minimumFractionDigits:4,maximumFractionDigits:6}).format(value);
-    const costValues=[['Выбранные разборы',costs.included_reports?costs.estimated_total_usd:null],['Текущий месяц · UTC',costs.included_reports?costs.estimated_month_usd:null],['В среднем на разбор',costs.estimated_average_usd]];
+    const costValues=[['ИИ на архив за всё время',t.browser_archives&&costs.included_reports?costs.estimated_total_usd/t.browser_archives:null],['Выбранные разборы',costs.included_reports?costs.estimated_total_usd:null],['Текущий месяц · UTC',costs.included_reports?costs.estimated_month_usd:null],['В среднем на разбор',costs.estimated_average_usd]];
     $('costMetrics').replaceChildren(...costValues.map(([label,value])=>{const card=node('article','');card.className='admin-metric';card.append(node('span',label),node('strong',money(value)));return card;}));
     $('costCoverage').textContent=`Учтено разборов: ${costs.included_reports}. Без данных о токенах или известного тарифа: ${costs.excluded_reports}. Тарифы проверены ${costs.rates_checked}.`;
     $('costModels').replaceChildren(...costs.models.map(row=>{const p=node('p','');p.className='admin-breakdown';p.append(node('span',row.model),node('strong',money(row.estimated_usd)));return p;}));

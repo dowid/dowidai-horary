@@ -22,3 +22,4 @@
 #calculatorStats tr>:first-child{text-align:left;min-width:180px;overflow-wrap:anywhere}
 #calculatorStats .table-wrap{overflow-x:auto;margin:16px 0}
 #calculatorStats select{max-width:100%;font:inherit;border:1px solid #cad7cf;border-radius:8px;padding:8px;background:white}
+#journey table{width:100%;font-size:14px}#journey td:first-child{overflow-wrap:anywhere;min-width:160px}#journey .table-wrap{overflow-x:auto;margin:16px 0}#journey select{font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px}

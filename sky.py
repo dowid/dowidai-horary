@@ -84,3 +84,28 @@ def planetary_hour(now,city):
     order=(6,5,4,0,3,2,1)
     ruler=order[(order.index((1,4,2,5,3,6,0)[weekday])+offset+n)%7]
     return ruler,utc(start+n*length),utc(start+(n+1)*length)
+
+@lru_cache(maxsize=2)
+def phases(year):
+    def elongation(t):
+        return position(t,1)[0]-position(t,0)[0]
+    start=swe.julday(year,1,1,0)
+    events=[]
+    for k in range(int(swe.julday(year+1,1,1,0)-start)):
+        t=start+k
+        a,b=elongation(t),elongation(t+1)
+        for index,target in enumerate((0,90,180,270)):
+            if delta(a,target)<=0<delta(b,target) and crossing(delta(a,target),delta(b,target)):
+                events.append((utc(root(lambda x:delta(elongation(x),target),t,t+1)),index))
+    return events
+
+@lru_cache(maxsize=16)
+def mercury_turns(day):
+    t=swe.julday(day.year,day.month,day.day,0)
+    def speed(x):
+        return position(x,2)[3]
+    turns=[]
+    for i in range(125):
+        if (speed(t+i)<0)!=(speed(t+i+1)<0):
+            turns.append(root(speed,t+i,t+i+1))
+    return turns

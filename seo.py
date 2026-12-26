@@ -2,10 +2,10 @@
 import json
 import re
 from html import escape, unescape
-from editorial import SKY, TIME_GUIDE, TIME_LANGS, TIME_PATH, translations, TOOLS, ARTICLE_SLUGS, NEW_SLUGS, ARTICLE_DATES, ARTICLE_UPDATES
+from editorial import RELATIONS, SKY, TIME_GUIDE, TIME_LANGS, TIME_PATH, translations, TOOLS, ARTICLE_SLUGS, NEW_SLUGS, ARTICLE_DATES, ARTICLE_UPDATES
 
 BASE = 'https://www.askhorary.app'
-PATHS = ('', '/about', '/technical', '/articles') + tuple('/articles/'+s for s in ARTICLE_SLUGS) + tuple('/' + slug for slug in TOOLS+SKY)
+PATHS = ('', '/about', '/technical', '/articles') + tuple('/articles/'+s for s in ARTICLE_SLUGS) + tuple('/' + slug for slug in TOOLS+SKY+RELATIONS)
 
 
 def enhance(html, lang, path, languages=('ru','en')):
@@ -46,11 +46,8 @@ def sitemap(languages):
             links=''.join(f'<xhtml:link rel="alternate" hreflang="{code}" href="{BASE}/{code}{path}"/>' for code in codes)
             links+=f'<xhtml:link rel="alternate" hreflang="x-default" href="{BASE}/{default}{path}"/>'
             date = ARTICLE_UPDATES.get((lang,path.removeprefix('/articles/')), ARTICLE_DATES.get(path.removeprefix('/articles/')))
-            if path in ('', '/horary-calculator'):
-                # The calculator and home entry point launched together in all locales.
-                date = '2026-12-21'
-            if path.strip('/') in SKY or not path:
-                date = '2026-12-22'
+            if path.strip('/') in RELATIONS+SKY or path in ('','/relationship-horary','/horary-calculator'):
+                date = '2026-12-25'
             modified = f'<lastmod>{date}</lastmod>' if date else ''
             rows.append(f'<url><loc>{BASE}/{lang}{path}</loc>{modified}{links}</url>')
     return '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'+''.join(rows)+'</urlset>'

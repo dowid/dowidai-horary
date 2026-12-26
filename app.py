@@ -1,7 +1,7 @@
 from typing import Literal
 import hashlib
 import calculator
-from editorial import SKY, ARTICLE_SLUGS, TOOLS, TIME_GUIDE, TIME_LANGS
+from editorial import RELATIONS, SKY, ARTICLE_SLUGS, TOOLS, TIME_GUIDE, TIME_LANGS
 import hmac
 import json
 import os
@@ -37,6 +37,8 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 ROOT=Path(__file__).parent
 app=FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 app.mount('/static',StaticFiles(directory=ROOT/'static'),name='static')
+import journey
+app.include_router(journey.router)
 app.include_router(admin_router)
 MODEL='gpt-4.1-mini-2025-04-14'
 MODELS = {
@@ -353,10 +355,10 @@ def reading(body:Question,request:Request):
     except HTTPException:raise
     except httpx.HTTPStatusError as exc:
         if exc.response.status_code==429:
-            raise HTTPException(503,'ИИ-сервис временно недоступен из-за квоты провайдера. Пример и архив доступны.')
-        raise HTTPException(503,'ИИ-сервис временно недоступен. Пример и архив доступны.')
+            raise HTTPException(503,'ИИ-сервис временно недоступен из-за квоты провайдера. Пример и архив доступны.',headers={'X-Reading-Failure':'quota'})
+        raise HTTPException(503,'ИИ-сервис временно недоступен. Пример и архив доступны.',headers={'X-Reading-Failure':'provider'})
     except (httpx.HTTPError,ValueError,KeyError,IndexError,TypeError):
-        raise HTTPException(503,'Не удалось получить проверяемый разбор. Расход зарезервирован; автоматического повтора нет. Попробуйте завтра.')
+        raise HTTPException(503,'Не удалось получить проверяемый разбор. Расход зарезервирован; автоматического повтора нет. Попробуйте завтра.',headers={'X-Reading-Failure':'format'})
     rid=secrets.token_urlsafe(18)
     with storage.connect() as db:
         db.execute('INSERT INTO reports(id,owner,question,topic,city,data) VALUES (%s,%s,%s,%s,%s,%s)',(rid,own,question,topic,city['name'],Jsonb(data)))
@@ -491,6 +493,18 @@ def example_chart(lang:str):
     svg = svg.replace('Нью-Йорк · учебный пример', 'New York')
     return Response(i18n.localize_svg(svg,lang), media_type='image/svg+xml')
 
+@app.get('/preview-engagement',include_in_schema=False)
+def preview_engagement():
+    if os.getenv('VERCEL_ENV')!='preview':
+        raise HTTPException(404,'Not found')
+    # Static sample only. Never open the database or create an admin session.
+    template=(ROOT/'static/admin.html').read_text(encoding='utf8')
+    header=template.split('<main')[0]
+    block=template.split('id="journey">',1)[1].split('</section>',1)[0]
+    return HTMLResponse(header+'<main class="admin-page" id="sampleJourney">'
+        '<h1>Демо · вымышленные данные</h1><section class="admin-panel" id="journey">'+block+
+        '</section></main></body></html>',headers={'Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow'})
+
 @app.get('/{lang}')
 @app.get('/{lang}/')
 def language_home(lang:str,request:Request):
@@ -503,7 +517,7 @@ def language_home(lang:str,request:Request):
 def language_page(request:Request,lang:str,section:str,slug:str=''):
     if lang not in i18n.LANGUAGES:
         raise HTTPException(404)
-    if section in TOOLS+SKY and not slug:
+    if section in TOOLS+SKY+RELATIONS and not slug:
         return localized_home(request, lang, '/'+section)
     if section in ('about','technical') and not slug:
         return description_page(section+'.html',lang)

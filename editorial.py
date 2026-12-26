@@ -1,5 +1,7 @@
 """Registry for public editorial pages. Keep routes, sitemap and metadata in sync."""
-SKY = ('planetary-positions','void-of-course-moon','retrograde-planets-2027')
+RELATIONS = ('does-he-love-me','will-he-text-me','when-will-we-meet','will-we-be-together',
+             'should-i-reconcile','will-i-get-married','does-he-miss-me','relationship-future')
+SKY = ('planetary-positions','void-of-course-moon','retrograde-planets-2027','moon-calendar-2027','mercury-retrograde-today')
 LEGACY_SLUGS = ('what-is-horary', 'history', 'methods', 'evidence')
 NEW_SLUGS = ('horary-question-examples', 'mercury-retrograde-explained', 'zodiac-signs-and-constellations', 'horary-vs-natal', 'how-to-read-horary-chart')
 TOOLS = ('horary-calculator','ai-interpretation','relationship-horary','career-horary','lost-items','yes-or-no')

@@ -1,0 +1,117 @@
+[ru]
+Любит ли он меня?|Когда слова расходятся с поступками, выберите один признак взаимности. Например, кто предлагает провести время вместе и выполняет договорённость?|Предложит ли партнёр встретиться на этой неделе?
+Напишет ли он мне первым?|Отделите личное сообщение от лайка или ответа в общем чате. До построения карты решите, какой контакт будет ответом на ваш вопрос.|Получу ли я личное сообщение от него до воскресенья?
+Когда мы встретимся?|Договориться о встрече и действительно увидеться можно в разные дни. Выберите одно событие и укажите реальное окно времени.|Состоится ли наша встреча до конца месяца?
+Будем ли мы вместе?|У каждого может быть своё представление о паре. Определите, какой разговор или общий шаг подтвердит взаимное решение.|Договоримся ли мы на следующей встрече о том, что мы пара?
+Стоит ли возобновлять отношения?|Вспомните причину расставания. Что должно измениться, чтобы новый разговор был для вас желанным и безопасным?|Сможем ли мы в этом месяце обсудить, что изменилось после расставания?
+Выйду ли я замуж?|Предложение, помолвка и свадьба — разные события. Если вы уже обсуждали брак, начните с ближайшего совместного решения.|Выберем ли мы дату свадьбы в ближайшие три месяца?
+Скучает ли он по мне?|Чужие чувства нельзя проверить по карте. Если для вас важно возобновление контакта, сформулируйте вопрос о конкретном приглашении.|Предложит ли он созвониться в ближайшие две недели?
+Есть ли будущее у наших отношений?|Выберите общий план, для которого нужны усилия обоих. Подумайте, по какому результату вы поймёте, что движетесь в одном направлении.|Составим ли мы до лета общий план переезда?
+[en]
+Does he love me?|When words and actions differ, pick one sign of reciprocity. Who makes plans and follows through?|Will my partner suggest meeting this week?
+Will he text me first?|Decide whether you mean a private message, a reaction or a reply in a group chat. Only count the kind of contact you actually want.|Will he send me a personal message by Sunday?
+When will we meet?|Making a plan and actually meeting are two different events. Choose one and give it a realistic time frame.|Will we meet in person before the end of the month?
+Will we be together?|Being a couple can mean different things to each person. Which conversation would make a mutual commitment clear?|Will we agree to be a couple the next time we meet?
+Should I get back with my ex?|Recall why you separated. What would need to change for another conversation to feel welcome and safe?|Will we discuss what has changed since the breakup this month?
+Will I get married?|A proposal, an engagement and a wedding are separate milestones. If marriage has come up, focus on your next joint decision.|Will we choose a wedding date in the next three months?
+Does he miss me?|A chart cannot verify someone’s feelings. If you hope to reconnect, ask about a specific invitation.|Will he suggest a call in the next two weeks?
+Does our relationship have a future?|Choose a shared plan that takes effort from both of you. What outcome would show you are working toward the same goal?|Will we plan our move together by summer?
+[tr]
+Beni seviyor mu?|Sözlerle davranışlar uyuşmadığında karşılıklı ilginin bir işaretine odaklanın. Kim plan yapıyor ve sözünü tutuyor?|Partnerim bu hafta buluşmayı teklif edecek mi?
+İlk mesajı o mu atacak?|Özel mesaj, beğeni ve grup sohbetindeki yanıt farklı şeylerdir. Hangi iletişimi beklediğinizi önceden belirleyin.|Pazar gününe kadar bana özel mesaj atacak mı?
+Ne zaman buluşacağız?|Buluşma sözü vermek ve yüz yüze gelmek ayrı olaylardır. Birini seçip gerçekçi bir süre belirleyin.|Ay sonuna kadar yüz yüze görüşecek miyiz?
+Birlikte olacak mıyız?|Sevgili olmak ikiniz için farklı anlamlar taşıyabilir. Karşılıklı kararı hangi konuşma netleştirir?|Bir sonraki buluşmada ilişkiye başlamaya karar verecek miyiz?
+Eski sevgilimle barışmalı mıyım?|Ayrılma nedeninizi düşünün. Yeniden konuşmayı istemeniz ve güvende hissetmeniz için ne değişmeli?|Bu ay ayrılıktan beri nelerin değiştiğini konuşabilecek miyiz?
+Evlenecek miyim?|Evlilik teklifi, nişan ve düğün ayrı adımlardır. Evliliği konuştuysanız sıradaki ortak karara odaklanın.|Önümüzdeki üç ay içinde düğün tarihi belirleyecek miyiz?
+Beni özlüyor mu?|Bir harita başkasının duygularını doğrulayamaz. Yeniden iletişim kurmak istiyorsanız somut bir daveti sorun.|Önümüzdeki iki hafta içinde telefonda konuşmayı önerecek mi?
+İlişkimizin geleceği var mı?|İkinizin de emek vereceği bir plan seçin. Aynı hedefe ilerlediğinizi hangi sonuç gösterir?|Yaza kadar birlikte taşınma planı yapacak mıyız?
+[de]
+Liebt er mich?|Wenn Worte und Taten auseinandergehen, achten Sie auf Gegenseitigkeit. Wer macht Pläne und hält sich daran?|Wird mein Partner diese Woche ein Treffen vorschlagen?
+Schreibt er mir zuerst?|Eine private Nachricht, ein Like und eine Antwort im Gruppenchat sind verschieden. Legen Sie vorher fest, was zählt.|Schickt er mir bis Sonntag eine persönliche Nachricht?
+Wann treffen wir uns?|Ein Treffen zu vereinbaren und sich tatsächlich zu sehen sind zwei Ereignisse. Wählen Sie eines und setzen Sie einen Zeitraum.|Sehen wir uns bis Ende des Monats persönlich?
+Werden wir ein Paar?|Eine Beziehung kann für beide etwas anderes bedeuten. Welches Gespräch würde die gemeinsame Entscheidung klären?|Entscheiden wir uns beim nächsten Treffen für eine feste Beziehung?
+Soll ich zu meinem Ex zurückkehren?|Denken Sie an den Grund der Trennung. Was müsste sich ändern, damit Sie sich bei einem Gespräch sicher und wohl fühlen?|Sprechen wir diesen Monat darüber, was sich seit der Trennung geändert hat?
+Werde ich heiraten?|Antrag, Verlobung und Hochzeit sind eigene Schritte. Wenn Sie schon über Heirat sprechen, wählen Sie die nächste gemeinsame Entscheidung.|Legen wir in den nächsten drei Monaten den Hochzeitstermin fest?
+Vermisst er mich?|Ein Horoskop kann fremde Gefühle nicht bestätigen. Wenn Sie wieder Kontakt möchten, fragen Sie nach einer konkreten Einladung.|Wird er in den nächsten zwei Wochen ein Telefonat vorschlagen?
+Hat unsere Beziehung eine Zukunft?|Wählen Sie ein Vorhaben, das Einsatz von beiden verlangt. Woran erkennen Sie ein gemeinsames Ziel?|Planen wir bis zum Sommer gemeinsam unseren Umzug?
+[ja]
+彼は私のことが好き？|言葉と行動が違うときは、互いの関心が表れる行動を一つ選びましょう。会う約束をして守るのはどちらですか。|今週、相手から会おうと誘われますか？
+彼から先に連絡が来る？|個別のメッセージと「いいね」、グループでの返信は別のものです。何を連絡とするか先に決めましょう。|日曜日までに彼から個別のメッセージが届きますか？
+次に会えるのはいつ？|約束をする日と実際に会う日は違います。どちらか一つを選び、現実的な期限を決めましょう。|今月末までに直接会えますか？
+私たちは付き合える？|交際の意味は人によって異なります。どんな会話で二人の意思を確認できるでしょうか。|次に会うとき、二人で交際を始めると決めますか？
+元恋人と復縁すべき？|別れた理由を振り返りましょう。安心してもう一度話したいと思うには何が変わる必要がありますか。|今月中に別れてから変わったことを二人で話せますか？
+私は結婚できる？|プロポーズ、婚約、結婚式はそれぞれ別の段階です。結婚の話が出ているなら次に二人で決めることに絞りましょう。|今後3か月以内に結婚式の日取りを決めますか？
+彼は私に会いたい？|チャートで他人の感情を確かめることはできません。再び話したいなら具体的な誘いについて尋ねましょう。|2週間以内に彼から電話で話そうと誘われますか？
+二人の関係に将来はある？|二人の協力が必要な計画を選びます。どんな結果なら同じ目標に向かっていると言えますか。|夏までに二人で引っ越しの計画を立てますか？
+[it]
+Mi ama davvero?|Se parole e azioni divergono, scegli un segno di reciprocità. Chi propone un incontro e mantiene la parola?|Il mio partner proporrà di vederci questa settimana?
+Mi scriverà per primo?|Un messaggio privato è diverso da un like o da una risposta in un gruppo. Decidi prima quale contatto conta.|Mi invierà un messaggio privato entro domenica?
+Quando ci vedremo?|Fissare un incontro e vedersi davvero sono eventi diversi. Scegline uno e indica un periodo realistico.|Ci vedremo di persona entro fine mese?
+Staremo insieme?|Essere una coppia può avere significati diversi. Quale conversazione chiarirebbe la vostra scelta comune?|Al prossimo incontro decideremo di diventare una coppia?
+Dovrei tornare con il mio ex?|Ripensa al motivo della rottura. Cosa dovrebbe cambiare per desiderare un dialogo e sentirti al sicuro?|Questo mese parleremo di cosa è cambiato dopo la separazione?
+Mi sposerò?|Proposta, fidanzamento e nozze sono tappe diverse. Se avete già parlato di matrimonio, scegli la prossima decisione comune.|Fisseremo la data delle nozze nei prossimi tre mesi?
+Gli manco?|Una carta non può verificare i sentimenti altrui. Se vuoi riprendere i contatti, chiedi di un invito preciso.|Mi proporrà di sentirci al telefono nelle prossime due settimane?
+La nostra relazione ha un futuro?|Scegli un progetto che richieda impegno da entrambi. Quale risultato mostrerebbe una direzione comune?|Pianificheremo insieme il trasloco entro l’estate?
+[es]
+¿Me ama?|Si las palabras y los actos difieren, busca una señal de reciprocidad. ¿Quién hace planes y los cumple?|¿Mi pareja propondrá vernos esta semana?
+¿Me escribirá primero?|Distingue un mensaje privado de una reacción o una respuesta en un grupo. Decide qué contacto cuenta.|¿Me enviará un mensaje privado antes del domingo?
+¿Cuándo nos veremos?|Quedar y verse en persona son hechos distintos. Elige uno y fija un plazo realista.|¿Nos veremos en persona antes de fin de mes?
+¿Estaremos juntos?|Ser pareja puede significar cosas distintas para cada uno. ¿Qué conversación aclararía el compromiso mutuo?|¿Decidiremos ser pareja en nuestra próxima cita?
+¿Debería volver con mi ex?|Recuerda por qué terminó la relación. ¿Qué tendría que cambiar para que volver a hablar te resulte seguro y deseable?|¿Hablaremos este mes de lo que ha cambiado desde la ruptura?
+¿Me casaré?|Una propuesta, un compromiso y una boda son pasos distintos. Si ya habláis de matrimonio, elige la próxima decisión conjunta.|¿Fijaremos la fecha de la boda en los próximos tres meses?
+¿Me echa de menos?|Una carta no confirma los sentimientos de otra persona. Si quieres retomar el contacto, pregunta por una invitación concreta.|¿Me propondrá hablar por teléfono en las próximas dos semanas?
+¿Tiene futuro nuestra relación?|Elige un proyecto que requiera esfuerzo de ambos. ¿Qué resultado demostraría que compartís una meta?|¿Planearemos juntos la mudanza antes del verano?
+[fr]
+Est-ce qu’il m’aime ?|Si les mots et les actes divergent, cherchez un signe de réciprocité. Qui propose des sorties et tient ses engagements ?|Mon partenaire proposera-t-il de nous voir cette semaine ?
+Va-t-il m’écrire en premier ?|Un message privé, une réaction et une réponse dans un groupe sont différents. Précisez le contact attendu.|M’enverra-t-il un message personnel d’ici dimanche ?
+Quand allons-nous nous revoir ?|Fixer un rendez-vous et se voir sont deux événements distincts. Choisissez-en un avec un délai réaliste.|Allons-nous nous voir en personne avant la fin du mois ?
+Allons-nous former un couple ?|Être en couple peut avoir un sens différent pour chacun. Quelle discussion clarifierait votre engagement mutuel ?|Déciderons-nous de former un couple lors de notre prochain rendez-vous ?
+Dois-je me remettre avec mon ex ?|Repensez à la rupture. Que faudrait-il changer pour avoir envie de reparler en toute sécurité ?|Parlerons-nous ce mois-ci de ce qui a changé depuis la rupture ?
+Vais-je me marier ?|La demande, les fiançailles et le mariage sont des étapes distinctes. Choisissez votre prochaine décision commune.|Fixerons-nous la date du mariage dans les trois prochains mois ?
+Est-ce que je lui manque ?|Une carte ne confirme pas les sentiments d’autrui. Pour renouer le contact, posez une question sur une invitation précise.|Me proposera-t-il de nous téléphoner dans les deux semaines ?
+Notre relation a-t-elle un avenir ?|Choisissez un projet qui demande des efforts à chacun. Quel résultat montrerait que vous avancez ensemble ?|Préparerons-nous ensemble notre déménagement avant l’été ?
+[pt]
+Ele me ama?|Quando palavras e ações divergem, escolha um sinal de reciprocidade. Quem faz planos e cumpre o combinado?|Meu parceiro vai propor um encontro esta semana?
+Ele vai me mandar mensagem primeiro?|Uma mensagem privada é diferente de uma curtida ou resposta em grupo. Defina o contato esperado.|Ele vai me enviar uma mensagem privada até domingo?
+Quando vamos nos encontrar?|Marcar um encontro e se ver pessoalmente são eventos distintos. Escolha um e defina um prazo realista.|Vamos nos encontrar pessoalmente até o fim do mês?
+Vamos ficar juntos?|Namorar pode ter significados diferentes. Que conversa deixaria clara a decisão dos dois?|Vamos decidir começar a namorar no próximo encontro?
+Devo voltar com meu ex?|Lembre o motivo da separação. O que teria de mudar para você querer conversar de novo com segurança?|Vamos conversar este mês sobre o que mudou desde a separação?
+Vou me casar?|O pedido, o noivado e o casamento são etapas distintas. Se o assunto já surgiu, escolha a próxima decisão conjunta.|Vamos marcar a data do casamento nos próximos três meses?
+Ele sente minha falta?|Um mapa não comprova o que outra pessoa sente. Se quiser retomar contato, pergunte sobre um convite específico.|Ele vai sugerir uma ligação nas próximas duas semanas?
+Nosso relacionamento tem futuro?|Escolha um plano que exija esforço dos dois. Que resultado mostraria que vocês têm o mesmo objetivo?|Vamos planejar juntos a mudança até o verão?
+[uk]
+Чи кохає він мене?|Якщо слова й учинки розходяться, оберіть одну ознаку взаємності. Хто пропонує зустрічі та дотримується домовленостей?|Чи запропонує партнер зустрітися цього тижня?
+Чи напише він першим?|Особисте повідомлення, вподобайка та відповідь у групі мають різне значення. Визначте, якого контакту ви чекаєте.|Чи отримаю я від нього особисте повідомлення до неділі?
+Коли ми зустрінемося?|Домовитися про зустріч і побачитися можна в різні дні. Оберіть одну подію та реальний термін.|Чи побачимося ми наживо до кінця місяця?
+Чи будемо ми разом?|Кожен може по-своєму розуміти стосунки. Яка розмова прояснить ваше спільне рішення?|Чи вирішимо ми на наступній зустрічі стати парою?
+Чи варто відновлювати стосунки?|Згадайте причину розриву. Що має змінитися, щоб вам було комфортно й безпечно знову поговорити?|Чи обговоримо ми цього місяця зміни після розриву?
+Чи вийду я заміж?|Пропозиція, заручини та весілля є окремими подіями. Якщо йшлося про шлюб, оберіть найближче спільне рішення.|Чи визначимо ми дату весілля в найближчі три місяці?
+Чи сумує він за мною?|Карта не може підтвердити чужих почуттів. Якщо хочете відновити зв’язок, запитайте про конкретну пропозицію.|Чи запропонує він зателефонувати протягом двох тижнів?
+Чи мають наші стосунки майбутнє?|Оберіть спільний план, що потребує зусиль обох. Який результат покаже, що ви маєте спільну мету?|Чи сплануємо ми разом переїзд до літа?
+[pl]
+Czy on mnie kocha?|Gdy słowa i czyny się różnią, wybierz oznakę wzajemności. Kto proponuje spotkania i dotrzymuje słowa?|Czy partner zaproponuje spotkanie w tym tygodniu?
+Czy napisze pierwszy?|Prywatna wiadomość różni się od reakcji czy odpowiedzi w grupie. Ustal, jakiego kontaktu oczekujesz.|Czy do niedzieli wyśle mi prywatną wiadomość?
+Kiedy się spotkamy?|Ustalenie terminu i samo spotkanie to dwa wydarzenia. Wybierz jedno i określ realny termin.|Czy zobaczymy się osobiście do końca miesiąca?
+Czy będziemy razem?|Bycie parą może dla każdego znaczyć coś innego. Jaka rozmowa wyjaśni waszą wspólną decyzję?|Czy na kolejnym spotkaniu zdecydujemy się na związek?
+Czy wrócić do byłego partnera?|Przypomnij sobie przyczynę rozstania. Co musi się zmienić, by rozmowa była bezpieczna i chciana?|Czy w tym miesiącu omówimy zmiany od czasu rozstania?
+Czy wyjdę za mąż?|Oświadczyny, zaręczyny i ślub to osobne etapy. Wybierz następną wspólną decyzję.|Czy ustalimy datę ślubu w ciągu trzech miesięcy?
+Czy on za mną tęskni?|Horoskop nie potwierdzi cudzych uczuć. Jeśli chcesz odnowić kontakt, zapytaj o konkretną propozycję.|Czy zaproponuje rozmowę telefoniczną w ciągu dwóch tygodni?
+Czy nasz związek ma przyszłość?|Wybierz plan, który wymaga wysiłku obu stron. Jaki wynik pokaże, że macie wspólny cel?|Czy do lata razem zaplanujemy przeprowadzkę?
+[nl]
+Houdt hij van mij?|Als woorden en daden verschillen, kijk dan naar wederkerigheid. Wie maakt plannen en komt ze na?|Stelt mijn partner deze week voor om af te spreken?
+Stuurt hij als eerste een bericht?|Een privébericht is iets anders dan een like of een reactie in een groep. Bepaal wat voor jou telt.|Stuurt hij me voor zondag een persoonlijk bericht?
+Wanneer zien we elkaar?|Een afspraak maken en elkaar zien zijn verschillende gebeurtenissen. Kies er één en bepaal een haalbare termijn.|Zien we elkaar voor het einde van de maand in het echt?
+Worden we een stel?|Een relatie kan voor ieder iets anders betekenen. Welk gesprek zou de gezamenlijke keuze duidelijk maken?|Besluiten we bij onze volgende afspraak een stel te worden?
+Moet ik terug naar mijn ex?|Denk aan de reden voor de breuk. Wat moet er veranderen om weer veilig en graag te praten?|Bespreken we deze maand wat er sinds de breuk is veranderd?
+Ga ik trouwen?|Een aanzoek, verloving en bruiloft zijn aparte stappen. Kies de eerstvolgende gezamenlijke beslissing.|Prikken we binnen drie maanden een trouwdatum?
+Mist hij mij?|Een horoscoop kan andermans gevoelens niet bevestigen. Vraag naar een concrete uitnodiging als je weer contact wilt.|Stelt hij binnen twee weken voor om te bellen?
+Heeft onze relatie toekomst?|Kies een plan dat van beiden inzet vraagt. Waaraan merk je dat jullie naar hetzelfde doel werken?|Plannen we samen voor de zomer onze verhuizing?
+[cs]
+Miluje mě?|Když se slova a činy rozcházejí, zvolte jeden projev vzájemnosti. Kdo navrhuje schůzky a dodrží dohodu?|Navrhne partner tento týden schůzku?
+Napíše mi první?|Soukromá zpráva je něco jiného než reakce nebo odpověď ve skupině. Ujasněte si, jaký kontakt očekáváte.|Pošle mi do neděle osobní zprávu?
+Kdy se setkáme?|Domluvit si schůzku a opravdu se vidět jsou dvě události. Vyberte jednu a stanovte reálnou lhůtu.|Uvidíme se osobně do konce měsíce?
+Budeme spolu?|Pro každého může vztah znamenat něco jiného. Jaký rozhovor vyjasní vaše společné rozhodnutí?|Rozhodneme se na příští schůzce, že spolu začneme chodit?
+Mám se vrátit k bývalému partnerovi?|Připomeňte si důvod rozchodu. Co se musí změnit, aby pro vás další rozhovor byl vítaný a bezpečný?|Promluvíme si tento měsíc o tom, co se od rozchodu změnilo?
+Vdám se?|Žádost o ruku, zásnuby a svatba jsou různé kroky. Zaměřte se na nejbližší společné rozhodnutí.|Stanovíme v příštích třech měsících datum svatby?
+Stýská se mu po mně?|Horoskop nemůže potvrdit cizí pocity. Chcete-li obnovit kontakt, zeptejte se na konkrétní návrh.|Navrhne mi během příštích dvou týdnů telefonát?
+Má náš vztah budoucnost?|Vyberte plán, který vyžaduje úsilí obou. Jak poznáte, že míříte ke stejnému cíli?|Naplánujeme spolu do léta stěhování?

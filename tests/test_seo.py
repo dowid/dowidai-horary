@@ -51,7 +51,7 @@ def test_sitemap_and_all_public_metadata():
             url=entry.find('{*}loc').text
             assert url.startswith(seo.BASE)
             if url.endswith('/horary-calculator') or url.removeprefix(seo.BASE+'/') in i18n.LANGUAGES:
-                assert entry.find('{*}lastmod').text == ('2026-12-21' if url.endswith('/horary-calculator') else '2026-12-22')
+                assert entry.find('{*}lastmod').text == '2026-12-25'
             expected = TIME_LANGS if url.endswith(TIME_PATH) else i18n.LANGUAGES
             assert len(entry.findall('{*}link'))==len(expected)+1
             response=c.get(url.removeprefix(seo.BASE))
