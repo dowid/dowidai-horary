@@ -39,7 +39,7 @@ def digest(key, value):
 
 
 def attribution(headers):
-    from editorial import ARTICLE_SLUGS, TIME_GUIDE, TIME_LANGS
+    from editorial import ARTICLE_SLUGS, extra_articles
     from i18n import LANGUAGES
     source = headers.get('x-calculator-source')
     if source not in ('google','google_ads','bing','yandex','duckduckgo','social','ai','other','direct'):
@@ -47,7 +47,7 @@ def attribution(headers):
     path = headers.get('x-calculator-article','')
     parts = path.split('/')
     if len(parts)==4 and parts[0]=='' and parts[1] in LANGUAGES and parts[2]=='articles':
-        if parts[3] in ARTICLE_SLUGS or (parts[3]==TIME_GUIDE and parts[1] in TIME_LANGS):
+        if parts[3] in ARTICLE_SLUGS or parts[3] in extra_articles(parts[1]):
             return source, path
     return source, ''
 

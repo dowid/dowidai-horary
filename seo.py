@@ -2,7 +2,7 @@
 import json
 import re
 from html import escape, unescape
-from editorial import RELATIONS, SKY, TIME_GUIDE, TIME_LANGS, TIME_PATH, translations, TOOLS, ARTICLE_SLUGS, NEW_SLUGS, ARTICLE_DATES, ARTICLE_UPDATES
+from editorial import RELATIONS, SKY, extra_articles, PRACTICE, TIME_GUIDE, translations, TOOLS, ARTICLE_SLUGS, NEW_SLUGS, ARTICLE_DATES, ARTICLE_UPDATES
 
 BASE = 'https://www.askhorary.app'
 PATHS = ('', '/about', '/technical', '/articles') + tuple('/articles/'+s for s in ARTICLE_SLUGS) + tuple('/' + slug for slug in TOOLS+SKY+RELATIONS)
@@ -24,7 +24,7 @@ def enhance(html, lang, path, languages=('ru','en')):
     structured = {'@context':'https://schema.org','@type':'WebSite','name':'Ask Horary','url':BASE,'inLanguage':list(languages)}
     tags += '<script type="application/ld+json">'+json.dumps(structured,ensure_ascii=False).replace('<','\u003c')+'</script>'
     slug = path.removeprefix('/articles/')
-    if slug == TIME_GUIDE or slug in NEW_SLUGS or (lang, slug) in ARTICLE_UPDATES:
+    if slug in PRACTICE or slug == TIME_GUIDE or slug in NEW_SLUGS or (lang, slug) in ARTICLE_UPDATES:
         article = {'@context':'https://schema.org', '@type':'Article', 'headline':title.removesuffix(' | Ask Horary'), 'description':description, 'inLanguage':lang, 'datePublished':ARTICLE_DATES.get(slug, '2026-10-23'), 'mainEntityOfPage':url, 'author':{'@type':'Organization','name':'Ask Horary','url':BASE+'/'+lang+'/about'}, 'publisher':{'@type':'Organization','name':'Ask Horary','url':BASE}}
         if (lang, slug) in ARTICLE_UPDATES:
             article['dateModified'] = ARTICLE_UPDATES[(lang, slug)]
@@ -40,7 +40,7 @@ def enhance(html, lang, path, languages=('ru','en')):
 def sitemap(languages):
     rows=[]
     for lang in languages:
-        for path in PATHS + ((TIME_PATH,) if lang in TIME_LANGS else ()):
+        for path in PATHS + tuple('/articles/'+s for s in extra_articles(lang)):
             codes = translations(path, languages)
             default = 'en' if 'en' in codes else codes[0]
             links=''.join(f'<xhtml:link rel="alternate" hreflang="{code}" href="{BASE}/{code}{path}"/>' for code in codes)

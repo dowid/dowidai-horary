@@ -82,12 +82,12 @@ class Page(HTMLParser):
         self.parts.append(escape(data.replace(stripped, translated, 1) if stripped else data, quote=False))
 
 
-from editorial import TIME_GUIDE, TIME_PATH, TIME_LANGS, translations
+from editorial import extra_articles, translations
 
 def page(filename, lang, path=''):
     codes = translations(path, LANGUAGES)
     default = 'en' if 'en' in codes else codes[0]
-    if path.strip('/') in SKY or path == TIME_PATH or path.split('/')[-1] in guides.LESSONS:
+    if path.strip('/') in SKY or path.removeprefix('/articles/') in extra_articles(lang) or path.split('/')[-1] in guides.LESSONS:
         filename = 'articles/methods.html'
     source = ROOT / 'static' / filename
     localized = ROOT / 'static' / lang / filename
@@ -109,7 +109,7 @@ def page(filename, lang, path=''):
     scripts = f'<script src="/i18n/{lang}.js?v=2" defer></script><script src="/static/i18n.js?v=1" defer></script>'
     environment = escape(os.getenv('VERCEL_ENV', 'development'), quote=True)
     version = escape(os.getenv('VERCEL_GIT_COMMIT_SHA', 'local')[:12], quote=True)
-    articles = escape(json.dumps(seo.ARTICLE_SLUGS + ((TIME_GUIDE,) if lang in TIME_LANGS else ())), quote=True)
+    articles = escape(json.dumps(seo.ARTICLE_SLUGS + extra_articles(lang)), quote=True)
     languages = escape(json.dumps(list(LANGUAGES)), quote=True)
     scripts += f'<script src="/static/analytics.js?v=journey1" data-environment="{environment}" data-version="{version}" data-tools="{escape(json.dumps(guides.TOOLS+SKY+RELATIONS), quote=True)}" data-articles="{articles}" data-languages="{languages}" defer></script>'
     # i18n must execute before app and voice scripts.

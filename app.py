@@ -1,7 +1,7 @@
 from typing import Literal
 import hashlib
 import calculator
-from editorial import RELATIONS, SKY, ARTICLE_SLUGS, TOOLS, TIME_GUIDE, TIME_LANGS
+from editorial import RELATIONS, SKY, ARTICLE_SLUGS, TOOLS, extra_articles
 import hmac
 import json
 import os
@@ -521,6 +521,6 @@ def language_page(request:Request,lang:str,section:str,slug:str=''):
         return localized_home(request, lang, '/'+section)
     if section in ('about','technical') and not slug:
         return description_page(section+'.html',lang)
-    if section == 'articles' and (not slug or slug in ARTICLE_SLUGS or (slug == TIME_GUIDE and lang in TIME_LANGS)):
+    if section == 'articles' and (not slug or slug in ARTICLE_SLUGS or slug in extra_articles(lang)):
         return HTMLResponse(i18n.page('articles/'+(slug or 'index')+'.html',lang,'/articles'+('/'+slug if slug else '')))
     raise HTTPException(404)

@@ -5,7 +5,7 @@ from fastapi.testclient import TestClient
 import app as web
 import seo
 import i18n
-from editorial import NEW_SLUGS, ARTICLE_DATES, TIME_LANGS, TIME_PATH
+from editorial import LIMITED, NEW_SLUGS, ARTICLE_DATES, TIME_LANGS, TIME_PATH
 
 
 def test_root_redirect_preserves_campaign_and_existing_archive():
@@ -46,13 +46,13 @@ def test_sitemap_and_all_public_metadata():
         r=c.get('/sitemap.xml')
         root=ET.fromstring(r.text)
         urls=root.findall('{*}url')
-        assert len(urls)==len(seo.PATHS)*len(i18n.LANGUAGES)+len(TIME_LANGS)
+        assert len(urls)==len(seo.PATHS)*len(i18n.LANGUAGES)+sum(map(len, LIMITED.values()))
         for entry in urls:
             url=entry.find('{*}loc').text
             assert url.startswith(seo.BASE)
             if url.endswith('/horary-calculator') or url.removeprefix(seo.BASE+'/') in i18n.LANGUAGES:
                 assert entry.find('{*}lastmod').text == '2026-12-25'
-            expected = TIME_LANGS if url.endswith(TIME_PATH) else i18n.LANGUAGES
+            expected = LIMITED.get(url.split('/')[-1], i18n.LANGUAGES)
             assert len(entry.findall('{*}link'))==len(expected)+1
             response=c.get(url.removeprefix(seo.BASE))
             assert response.status_code==200

@@ -1,0 +1,184 @@
+{
+  "ru": {
+    "": [
+      "Хорарная астрология онлайн: задать вопрос",
+      "Задайте вопрос об отношениях или работе, укажите город и получите хорарную карту с разбором ИИ. Посмотрите примеры вопросов перед началом."
+    ],
+    "/horary-calculator": [
+      "Хорарная карта онлайн бесплатно с расшифровкой по желанию",
+      "Выберите город и время вопроса. Постройте хорарную карту бесплатно, скачайте PNG или SVG и при желании запросите расшифровку ИИ."
+    ],
+    "/relationship-horary": [
+      "Хорар на отношения: напишет ли он и будет ли встреча?",
+      "Выберите вопрос о переписке, встрече или примирении. Посмотрите примеры формулировок и получите символический разбор вашей карты."
+    ]
+  },
+  "en": {
+    "": [
+      "Horary Astrology Online: Ask a Question",
+      "Ask about a relationship, a job or a lost item. Enter your city to see a horary chart for the moment of your question and an AI interpretation."
+    ],
+    "/horary-calculator": [
+      "Free Horary Chart Calculator with Houses and Aspects",
+      "Cast a horary chart for any city and time. See planetary positions, houses and aspects, download a PNG or SVG, or request an optional AI reading."
+    ],
+    "/relationship-horary": [
+      "Relationship Horary: Will They Text or Meet Me?",
+      "Explore sample horary questions about a reply, a date or getting back together. Choose one or write your own for a symbolic chart reading."
+    ]
+  },
+  "tr": {
+    "": [
+      "Ücretsiz horary astroloji yorumu ve soru haritası",
+      "Aşk, iş ya da kayıp bir eşya hakkında sorunuzu yazın. Şehrinizi seçin, soru anının haritasını ve yapay zekâ yorumunu inceleyin."
+    ],
+    "/horary-calculator": [
+      "Ücretsiz horary haritası çıkarma ve hesaplama",
+      "Şehri, tarihi ve saati seçerek horary haritanızı ücretsiz çıkarın. Evleri ve açıları inceleyin, haritayı PNG veya SVG olarak indirin."
+    ],
+    "/relationship-horary": [
+      "İlişki horary haritası: Bana yazacak mı?",
+      "Mesaj, buluşma ve barışma için örnek sorulara bakın. Kendi sorunuzu yazın ve soru haritasının simgesel yorumunu okuyun."
+    ]
+  },
+  "de": {
+    "": [
+      "Stundenastrologie: Deine Frage im Horoskop",
+      "Stelle eine Frage zu Liebe, Beruf oder einem verlorenen Gegenstand. Wähle deinen Ort und erhalte ein Fragehoroskop mit KI-Deutung."
+    ],
+    "/horary-calculator": [
+      "Fragehoroskop kostenlos berechnen und herunterladen",
+      "Gib Ort und Uhrzeit deiner Frage ein. Sieh dir Häuser und Aspekte an, speichere das Horoskop als PNG oder SVG und wähle bei Bedarf eine KI-Deutung."
+    ],
+    "/relationship-horary": [
+      "Stundenastrologie für die Liebe: Meldet er sich?",
+      "Geht es um eine Nachricht, ein Treffen oder eine Versöhnung? Finde passende Beispielfragen und lass dein Fragehoroskop symbolisch deuten."
+    ]
+  },
+  "fr": {
+    "": [
+      "Astrologie horaire en ligne : posez votre question",
+      "Amour, travail ou objet perdu ? Indiquez votre ville et posez une question pour obtenir la carte du moment et son interprétation par IA."
+    ],
+    "/horary-calculator": [
+      "Calcul gratuit de carte horaire en ligne",
+      "Choisissez la ville et l’heure de la question. Consultez les maisons et les aspects, téléchargez la carte en PNG ou SVG et demandez une lecture IA si besoin."
+    ],
+    "/relationship-horary": [
+      "Astrologie horaire et amour : va-t-il me répondre ?",
+      "Découvrez comment poser une question sur un message, une rencontre ou une réconciliation et explorez la lecture symbolique de votre carte."
+    ]
+  },
+  "es": {
+    "": [
+      "Astrología horaria en línea: haz tu pregunta",
+      "Pregunta por el amor, el trabajo o un objeto perdido. Elige tu ciudad para ver la carta del momento y una interpretación con IA."
+    ],
+    "/horary-calculator": [
+      "Calculadora de carta horaria gratis en línea",
+      "Elige la ciudad y la hora de tu pregunta. Consulta las casas y los aspectos, descarga la carta en PNG o SVG y pide una lectura con IA si lo deseas."
+    ],
+    "/relationship-horary": [
+      "Astrología horaria del amor: ¿me escribirá?",
+      "Explora ejemplos de preguntas sobre mensajes, citas y reconciliaciones. Escribe la tuya para obtener una interpretación simbólica de la carta."
+    ]
+  },
+  "pt": {
+    "": [
+      "Astrologia horária online: faça sua pergunta",
+      "Pergunte sobre amor, trabalho ou um objeto perdido. Escolha sua cidade e veja o mapa do momento da pergunta com interpretação por IA."
+    ],
+    "/horary-calculator": [
+      "Mapa horário grátis: calcule e baixe online",
+      "Escolha a cidade e o horário da pergunta. Veja as casas e os aspectos, salve o mapa em PNG ou SVG e peça uma interpretação por IA se quiser."
+    ],
+    "/relationship-horary": [
+      "Astrologia horária no amor: ele vai me mandar mensagem?",
+      "Veja exemplos de perguntas sobre mensagens, encontros e reconciliação. Escreva a sua e explore a leitura simbólica do mapa horário."
+    ]
+  },
+  "it": {
+    "": [
+      "Astrologia oraria online: fai una domanda",
+      "Hai una domanda sull’amore, sul lavoro o su un oggetto smarrito? Scegli la città e leggi la carta del momento con l’interpretazione dell’IA."
+    ],
+    "/horary-calculator": [
+      "Calcolo della carta oraria gratis con case e aspetti",
+      "Inserisci città, data e ora della domanda. Calcola la carta oraria, scaricala in PNG o SVG e richiedi una lettura con l’IA se vuoi."
+    ],
+    "/relationship-horary": [
+      "Astrologia oraria in amore: mi scriverà?",
+      "Aspetti un messaggio, un incontro o una riconciliazione? Trova esempi di domande e scopri la lettura simbolica della tua carta oraria."
+    ]
+  },
+  "pl": {
+    "": [
+      "Astrologia horarna online: zadaj pytanie",
+      "Zapytaj o miłość, pracę lub zgubiony przedmiot. Wybierz miasto, aby zobaczyć horoskop na chwilę zadania pytania i interpretację AI."
+    ],
+    "/horary-calculator": [
+      "Darmowy kalkulator horoskopu horarnego",
+      "Wybierz miasto i czas zadania pytania. Sprawdź domy i aspekty, pobierz horoskop w formacie PNG lub SVG i opcjonalnie poproś AI o interpretację."
+    ],
+    "/relationship-horary": [
+      "Astrologia horarna w miłości: czy się odezwie?",
+      "Zobacz przykłady pytań o wiadomość, spotkanie lub pojednanie. Zadaj własne pytanie i poznaj symboliczną interpretację horoskopu."
+    ]
+  },
+  "uk": {
+    "": [
+      "Хорарна астрологія онлайн: поставити запитання",
+      "Запитайте про стосунки, роботу чи загублену річ. Виберіть місто, щоб отримати карту на момент запитання та пояснення ШІ."
+    ],
+    "/horary-calculator": [
+      "Хорарна карта онлайн: безкоштовний розрахунок",
+      "Укажіть місто й час запитання. Перегляньте доми та аспекти, завантажте карту у форматі PNG або SVG і за бажанням отримайте тлумачення ШІ."
+    ],
+    "/relationship-horary": [
+      "Хорар на стосунки: чи напише він мені?",
+      "Перегляньте приклади запитань про повідомлення, зустріч або примирення. Сформулюйте власне запитання й отримайте символічне тлумачення карти."
+    ]
+  },
+  "nl": {
+    "": [
+      "Uurhoekastrologie online: stel je vraag",
+      "Stel een vraag over liefde, werk of een verloren voorwerp. Kies je plaats en bekijk de uurhoekhoroscoop met uitleg van AI."
+    ],
+    "/horary-calculator": [
+      "Gratis uurhoekhoroscoop berekenen en downloaden",
+      "Vul de plaats en het tijdstip van je vraag in. Bekijk huizen en aspecten, download je horoscoop als PNG of SVG en kies eventueel voor uitleg van AI."
+    ],
+    "/relationship-horary": [
+      "Uurhoekastrologie en liefde: krijg ik nog een bericht?",
+      "Bekijk voorbeeldvragen over een bericht, een afspraak of een verzoening. Stel je eigen vraag en lees de symbolische duiding van je horoscoop."
+    ]
+  },
+  "cs": {
+    "": [
+      "Horární astrologie online: položte otázku",
+      "Zeptejte se na lásku, práci nebo ztracenou věc. Vyberte město a prohlédněte si horoskop pro okamžik otázky s výkladem pomocí AI."
+    ],
+    "/horary-calculator": [
+      "Výpočet horárního horoskopu zdarma online",
+      "Zadejte město a čas otázky. Prohlédněte si domy a aspekty, stáhněte si horoskop ve formátu PNG nebo SVG a podle potřeby si vyžádejte výklad AI."
+    ],
+    "/relationship-horary": [
+      "Horární astrologie a vztahy: ozve se mi?",
+      "Projděte si příklady otázek na zprávu, schůzku nebo usmíření. Položte vlastní otázku a přečtěte si symbolický výklad horoskopu."
+    ]
+  },
+  "ja": {
+    "": [
+      "ホラリー占星術の無料鑑定｜恋愛・仕事の質問をAIで解説",
+      "恋愛や仕事、探し物について質問し、今いる都市を選びます。質問した瞬間のホラリーチャートと、AIによる象徴的な解釈を確認できます。"
+    ],
+    "/horary-calculator": [
+      "ホラリー占星術の無料チャート作成｜天体・ハウス・アスペクト",
+      "都市と日時を指定してホラリーチャートを無料で作成。天体の位置やハウス、アスペクトを確認し、PNG・SVG形式で保存できます。AI解説は任意です。"
+    ],
+    "/relationship-horary": [
+      "恋愛のホラリー占星術｜あの人から連絡は来る？",
+      "返信や再会、復縁についての質問例を紹介します。気になることを一つ選び、自分の言葉で質問して、チャートの象徴的な解釈を読んでみましょう。"
+    ]
+  }
+}

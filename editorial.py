@@ -19,5 +19,16 @@ TIME_PATH = '/articles/' + TIME_GUIDE
 ARTICLE_DATES[TIME_GUIDE] = '2026-12-21'
 ARTICLE_UPDATES.update({('ru', slug): '2026-12-21' for slug in ('interpret-a-chart-yourself', '25-horary-questions')})
 
+PRACTICE = ('free-horary-chart-guide', 'will-they-text-question')
+LIMITED = {TIME_GUIDE: TIME_LANGS, **dict.fromkeys(PRACTICE, ('tr', 'de'))}
+ARTICLE_DATES.update(dict.fromkeys(PRACTICE, '2026-12-25'))
+
+
+def extra_articles(lang):
+    return tuple(slug for slug, codes in LIMITED.items() if lang in codes)
+
+
 def translations(path, languages):
-    return tuple(code for code in languages if path != TIME_PATH or code in TIME_LANGS)
+    if path.startswith('/articles/'):
+        return LIMITED.get(path.removeprefix('/articles/'), tuple(languages))
+    return tuple(languages)

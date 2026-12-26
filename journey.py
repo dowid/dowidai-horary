@@ -35,7 +35,7 @@ def forget():
 @router.post('/api/journey')
 def collect(request:Request, body:Event):
     from i18n import LANGUAGES
-    from editorial import TIME_LANGS,TIME_PATH
+    from editorial import extra_articles
     from seo import PATHS
     response=Response(status_code=204)
     mode=request.headers.get('x-calculator-analytics')
@@ -46,7 +46,7 @@ def collect(request:Request, body:Event):
         return response
     lang=parts[1]
     path=body.page[len(lang)+1:]
-    if path not in PATHS and not (lang in TIME_LANGS and path==TIME_PATH):
+    if path not in PATHS and path not in ('/articles/'+s for s in extra_articles(lang)):
         return response
     _,article=calculator_stats.attribution(request.headers)
     country=request.headers.get('x-vercel-ip-country','')

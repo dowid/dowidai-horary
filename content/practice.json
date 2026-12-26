@@ -1,0 +1,101 @@
+{
+  "tr": {
+    "free-horary-chart-guide": {
+      "title": "Ücretsiz horary haritası nasıl çıkarılır?",
+      "description": "İzmir’de sorulan örnek bir soruyla şehir, saat ve tarih seçimini adım adım deneyin. Haritayı yorum almadan da kaydedebilirsiniz.",
+      "lead": "Saat 21.15. İzmir’de bir kafede otururken İstanbul’daki iş görüşmenizi düşünüyorsunuz. “Cuma gününe kadar ikinci görüşme için davet alacak mıyım?” diye soruyorsunuz. Hesaplayıcıya hangi şehri yazacaksınız?",
+      "sections": [
+        [
+          "1. Soruyu sorduğunuz yeri seçin",
+          "Bu örnekte İzmir’i seçin. İşverenin merkezi İstanbul’da olabilir. Burada kullandığımız yöntem, soruyu sorduğunuz anda bulunduğunuz yeri esas alır. Listeden şehri seçtikten sonra ülkeyi de kontrol edin.",
+          "Doğum saatinizi aramanıza gerek yok. Bu harita için kaydetmek istediğiniz an, davet hakkında soruyu netleştirdiğiniz an."
+        ],
+        [
+          "2. “Şimdi” ile kayıtlı bir saat arasında karar verin",
+          "Soruyu o anda soruyorsanız güncel saat seçeneğini kullanın. Ertesi sabah notunuza dönüyorsanız tarih ve saati elle girin. Örneğin notunuzda 12 Mayıs 2026, 21.15 yazıyorsa şehir saati seçeneğiyle bu bilgileri girin.",
+          "Notunuz yerel saatle tutulduysa UTC seçmeyin. Kontrol için aynı örneği bu kez UTC seçerek 18.15 ile deneyin. İki hesapta gezegen konumları aynı olmalı."
+        ],
+        [
+          "3. Sonucu paylaşmadan önce kontrol edin",
+          "Önce başlıktaki şehir ile tarihi okuyun. Ardından haritadaki ASC işaretini ve Ay’ın derecesini bulun. Bu iki değeri kaydederseniz daha sonra aynı haritayı açıp açmadığınızı kontrol etmek kolaylaşır.",
+          "Telefonda görüntülemek için PNG, çizgileri büyütüp incelemek için SVG seçebilirsiniz. Ücretsiz hesaplama için sorunuzun metnini paylaşmanız gerekmez. Yapay zekâ yorumunu ayrıca isteyebilirsiniz."
+        ]
+      ],
+      "note": "Cuma günü geldiğinde gelen kutunuzu kontrol edin. Otomatik bir teşekkür mesajıyla ikinci görüşme davetini ayrı tutun. Haritanın simgesel yorumu, işverenin kararını doğrulamaz.",
+      "cta": "Ücretsiz harita çıkar"
+    },
+    "will-they-text-question": {
+      "title": "“Bana yazacak mı?” Horary sorusu nasıl sorulur?",
+      "description": "İlk mesaj, bir mesaja yanıt ve buluşma teklifi farklı sonuçlardır. Üç örnekle ilişkiniz hakkında tek ve açık bir horary sorusu hazırlayın.",
+      "lead": "Dün akşam “Hafta sonu kahve içelim mi?” diye yazdınız. Bugün karşı taraf bir fotoğrafınızı beğendi. Bu, beklediğiniz yanıt sayılır mı? Soruyu kurmadan önce bu ayrımı yapmak işinizi kolaylaştırır.",
+      "sections": [
+        [
+          "Beklediğiniz şey bir yanıt mı, ilk adım mı?",
+          "Son mesajı siz gönderdiyseniz “Cuma akşamına kadar kahve teklifime yanıt verecek mi?” diye sorabilirsiniz. Burada “Bu hafta gelemem” de bir yanıttır.",
+          "Konuşma günler önce sona erdiyse merak ettiğiniz şey farklı olabilir. “Ben yeni bir mesaj göndermeden pazar gününe kadar bana yazacak mı?” sorusunda ilk adımı kimin attığı önemlidir."
+        ],
+        [
+          "Buluşmak istiyorsanız bunu açıkça sorun",
+          "“Elbette, bir ara görüşelim” mesajı sizi hâlâ belirsizlikte bırakabilir. Asıl merakınız bir plan yapmaksa “Perşembe akşamına kadar ikimizin de kabul ettiği bir buluşma günü belirleyecek miyiz?” daha uygun bir soru olur.",
+          "Önce kendi ölçütünüzü yazın. Bir tarih önerilmesi yeterli mi, yoksa iki tarafın da onaylaması mı gerekiyor? Sonradan fikriniz değişirse ilk notunuzu saklayın."
+        ],
+        [
+          "Aynı soruyu tekrar sormadan önce",
+          "Bir saat sonra hâlâ yanıt gelmemişse ilk sorunun süresi dolmadı. Yeni bir mesaj geldiyse durumu yeniden okuyun. Örneğin “Ne zaman müsaitsin?” artık yanıt beklediğiniz aşamanın bittiğini gösterir."
+        ]
+      ],
+      "note": "Birinin duygularını haritadan kesin olarak öğrenemezsiniz. İletişim kurmak istemediğini söylediyse bu sınıra saygı gösterin.",
+      "cta": "Mesaj hakkında soru sor"
+    }
+  },
+  "de": {
+    "free-horary-chart-guide": {
+      "title": "Ein Fragehoroskop kostenlos berechnen: ein Beispiel",
+      "description": "Welcher Ort und welche Uhrzeit gehören ins Fragehoroskop? Rechne ein Beispiel aus Berlin nach und prüfe deine Grafik vor dem Download.",
+      "lead": "Am 8. Januar um 17:40 Uhr sitzt du in Berlin und wartest auf eine Nachricht aus Wien. Du fragst dich, ob du bis Freitag zu einem zweiten Vorstellungsgespräch eingeladen wirst. Was trägst du in den Rechner ein?",
+      "sections": [
+        [
+          "Welcher Ort gehört ins Formular?",
+          "Wähle Berlin aus der Trefferliste. Für die Berechnung bei Ask Horary zählt der Ort, an dem du die Frage stellst. Der Sitz des Unternehmens in Wien spielt bei dieser Eingabe keine Rolle.",
+          "Deine Geburtszeit brauchst du dafür nicht. Wenn du das Beispiel nachrechnen möchtest, verwende als Datum den 8. Januar 2026."
+        ],
+        [
+          "Zwei Eingaben für denselben Augenblick",
+          "Wähle die manuelle Eingabe und trage 17:40 Uhr als Ortszeit von Berlin ein. Speichere die Grafik. Stelle den Rechner anschließend auf UTC und gib am selben Datum 16:40 Uhr ein. Im Januar liegt Berlin eine Stunde vor UTC.",
+          "Vergleiche die Gradangaben beim Mond und am Aszendenten (ASC). Sie sollten übereinstimmen. Unterscheiden sie sich, prüfe zuerst den Zeitmodus und das Datum. Im Sommer gilt für Berlin ein anderer Zeitabstand."
+        ],
+        [
+          "Welche Datei ist für dich sinnvoll?",
+          "Eine PNG-Datei lässt sich direkt im Fotoalbum ansehen und als Bild verschicken. Wenn du beim Vergrößern kleine Gradzahlen lesen möchtest, probiere die SVG-Datei aus.",
+          "Du kannst die Grafik kostenlos speichern, ohne deinen Fragetext einzugeben. Falls du später eine KI-Deutung möchtest, halte die ursprüngliche Frage und den Zeitpunkt zusammen fest."
+        ]
+      ],
+      "note": "Was zählt am Freitag als Treffer? Eine automatische Eingangsbestätigung ist noch keine Einladung. Schreib vorher auf, woran du das Ergebnis erkennen wirst.",
+      "cta": "Zum kostenlosen Rechner"
+    },
+    "will-they-text-question": {
+      "title": "Meldet er sich wieder? So formulierst du die Frage",
+      "description": "Drei Beispiele aus der Stundenastrologie zeigen, wie du eine Antwort, den ersten Kontakt und eine feste Verabredung auseinanderhältst.",
+      "lead": "Am Sonntag schreibst du: „Hast du am Samstag Lust auf einen Spaziergang?“ Am Dienstag kommt ein Herz unter deinem Foto. Hat er sich damit gemeldet? Das hängt davon ab, worauf du eigentlich wartest.",
+      "sections": [
+        [
+          "Du wartest auf eine konkrete Antwort",
+          "„Antwortet er mir bis Donnerstagabend auf meine Einladung?“ Mit dieser Formulierung zählt auch eine Absage als Antwort. Ein Herz unter dem Foto lässt die Einladung offen.",
+          "Wenn dich gerade die Zusage interessiert, ändere das Verb. „Sagt er mir bis Donnerstagabend für Samstag zu?“ lässt sich anders auswerten als die Frage nach einer Antwort."
+        ],
+        [
+          "Du möchtest wissen, wer den Kontakt aufnimmt",
+          "Euer letzter Austausch ist abgeschlossen. Du hast keine offene Frage gestellt. Dann passt etwa: „Schreibt er mir bis Sonntag von sich aus eine persönliche Nachricht?“",
+          "Überlege vorher, ob ein Anruf für dich ebenfalls zählt. Falls ja, verwende „Nimmt er Kontakt auf?“ und notiere, welche Arten von Kontakt du meinst."
+        ],
+        [
+          "Dir geht es um das Treffen",
+          "„Wir sollten uns mal sehen“ kann freundlich gemeint sein und trotzdem keinen Termin ergeben. Wenn dir Planung wichtig ist, versuche es mit „Vereinbaren wir bis Freitag einen Tag und eine Uhrzeit für unser Treffen?“",
+          "Halte die Frage mit dem Zeitpunkt fest. Kommt am Mittwoch ein Vorschlag, kannst du am Freitag prüfen, ob ihr beide zugesagt habt. So bleibt der Unterschied zwischen Vorschlag und Vereinbarung sichtbar."
+        ]
+      ],
+      "note": "Ein Fragehoroskop bietet eine symbolische Lesart. Was jemand fühlt oder möchte, kann dir nur die Person selbst sagen. Respektiere den Wunsch nach Abstand.",
+      "cta": "Eine Frage zum Kontakt stellen"
+    }
+  }
+}
