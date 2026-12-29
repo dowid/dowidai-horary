@@ -13,13 +13,15 @@ def test_search_snippets_and_practice_articles(monkeypatch):
     monkeypatch.setenv('VERCEL_ENV','preview')
     with TestClient(app.app) as client:
         for lang in i18n.LANGUAGES:
-            for path in ('', '/horary-calculator', '/relationship-horary'):
+            for path in guides.SEARCH_COPY[lang]:
                 title, desc = guides.SEARCH_COPY[lang][path]
                 html = client.get('/'+lang+path).text
                 assert '<title>'+escape(title)+' | Ask Horary</title>' in html
                 assert html.count('name="description"') == 1
                 assert 'name="description" content="'+escape(desc)+'"' in html
                 assert 'property="og:description" content="'+escape(desc)+'"' in html
+            if lang in ('fr','tr'):
+                assert f'/{lang}/articles/planetary-hours-example' in client.get('/'+lang+'/planetary-hours').text
             for slug in PRACTICE:
                 url = f'/{lang}/articles/{slug}'
                 result = client.get(url)
@@ -33,6 +35,8 @@ def test_search_snippets_and_practice_articles(monkeypatch):
                 assert html.count('<h1>') == 1 and html.count('rel="alternate"') == 3
                 assert 'hreflang="en"' not in html
                 schema = [json.loads(s) for s in re.findall(r'<script type="application/ld\+json">(.*?)</script>',html)]
+                assert schema[-1]['headline'] == guides.PRACTICE_COPY[lang][slug]['title']
+                assert schema[-1]['description'] == guides.PRACTICE_COPY[lang][slug]['description']
                 assert schema[-1]['@type']=='Article' and schema[-1]['inLanguage']==lang
                 target, anchor = re.search(r'class="guide-action" href="([^#]+)#([^"]+)"',html).groups()
                 assert f'id="{anchor}"' in client.get(target).text

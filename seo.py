@@ -48,6 +48,9 @@ def sitemap(languages):
             date = ARTICLE_UPDATES.get((lang,path.removeprefix('/articles/')), ARTICLE_DATES.get(path.removeprefix('/articles/')))
             if path.strip('/') in RELATIONS+SKY or path in ('','/relationship-horary','/horary-calculator'):
                 date = '2026-12-28' if path.strip('/') in SKY or not path else '2026-12-25'
+            if (lang, path) in {('it','/horary-calculator'),('en','/horary-calculator'),
+                               ('it','/planetary-positions'),('en','/planetary-positions'),('es','/planetary-positions')}:
+                date = '2026-12-29'
             modified = f'<lastmod>{date}</lastmod>' if date else ''
             rows.append(f'<url><loc>{BASE}/{lang}{path}</loc>{modified}{links}</url>')
     return '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'+''.join(rows)+'</urlset>'

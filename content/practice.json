@@ -46,6 +46,60 @@
       ],
       "note": "Birinin duygularını haritadan kesin olarak öğrenemezsiniz. İletişim kurmak istemediğini söylediyse bu sınıra saygı gösterin.",
       "cta": "Mesaj hakkında soru sor"
+    },
+    "planetary-hours-example": {
+      "title": "Gezegen saatleri nasıl hesaplanır? İstanbul örneği",
+      "description": "İstanbul’da ilk gezegen saati neden 46 dakika sürüyor? Gün doğumu ve gün batımı saatlerinden yola çıkarak kendi şehriniz için hesaplayın.",
+      "lead": "21 Aralık 2026 Pazartesi günü İstanbul’da saat 09.10’da Ay saati, 09.12’de ise Satürn saati. İki dakika içinde ne değişti? Yanıtı bulmak için güneşin doğduğu saate bakalım.",
+      "sections": [
+        [
+          "İlk saatin nerede bittiğini bulalım",
+          "İstanbul için hesaplayıcıda gün doğumu 08.25, gün batımı 17.38 görünüyor. Arada 9 saat 13 dakika, yani yaklaşık 553 dakika var. Gündüzü 12 eşit parçaya böldüğümüzde her parça yaklaşık 46 dakika sürüyor.",
+          "İlk aralık 08.25’te başlıyor ve 09.11’de bitiyor. İkincisi 09.11’den 09.57’ye kadar sürüyor. Tabloda dakikalar gösterildiği için elle yaptığınız hesapla küçük farklar olabilir."
+        ],
+        [
+          "Neden önce Ay, sonra Satürn?",
+          "Geleneksel sıralamada pazartesi gününün ilk saati Ay’a ayrılır. Ardından Satürn, Jüpiter, Mars, Güneş, Venüs ve Merkür gelir. Sıra yeniden Ay’a döner. Gezegenin adı, o sırada gökyüzünde göründüğü anlamına gelmez."
+        ],
+        [
+          "Gece saatleri de 46 dakika mı?",
+          "Gece için gün batımından ertesi günün doğumuna kadar geçen süreyi 12’ye bölün. İstanbul’da bu kış gününde gece daha uzun olduğundan her gece saati bir saatten uzun sürer. Gece yarısından sonraki satırlarda +1 işareti ertesi takvim gününü gösterir."
+        ],
+        [
+          "Kendi şehrinizde deneyin",
+          "Listeden İstanbul’u seçip 21 Aralık 2026 tarihini girin. Ardından tarihi 21 Haziran 2026 yapın. İlk iki satırdaki süreleri karşılaştırın. Mevsimle değişen şey gündüzün uzunluğudur.",
+          "Gezegen saatleri astrolojik bir zaman bölme geleneğidir. Bir görüşmenin ya da başvurunun sonucunu bu tablodan çıkaramazsınız."
+        ]
+      ],
+      "note": "İstanbul’u bulmak için Istanbul yazabilirsiniz. Saatler seçtiğiniz şehrin yerel saatine göre gösterilir.",
+      "cta": "Gezegen saatlerini hesapla"
+    },
+    "applying-separating-aspects": {
+      "title": "Horary haritasında yaklaşan ve uzaklaşan açı nasıl ayırt edilir?",
+      "description": "Ay ile Jüpiter arasındaki kareyi dört farklı saatte inceleyin. Orb değerinin küçülmesi ve büyümesi ne anlama gelir, örnek haritada görün.",
+      "lead": "Bir haritada Ay ile Jüpiter arasında kare görüyorsunuz. Aynı gün birkaç saat sonra açtığınız ikinci haritada da kare var. Peki iki gezegen tam kareye doğru mu ilerliyor, yoksa o noktayı geçti mi?",
+      "sections": [
+        [
+          "Önce tam açıya kalan farkı bulun",
+          "Tam kare 90°’dir. İki gezegenin arasındaki açı 89° de olsa 91° de olsa tam kareden farkı 1° olur. Bu farka orb denir. Tek başına 1° değerini bilmek hareketin yönünü göstermez."
+        ],
+        [
+          "İki haritayı karşılaştırın",
+          "Ücretsiz horary hesaplayıcısında İstanbul’u seçin. Tarihi 21 Aralık 2026, saat seçimini UTC yapın. İlk haritayı 15.00 için oluşturun. Açılar bölümünde Ay ile Jüpiter arasındaki karenin orb değeri yaklaşık 1,50° çıkar.",
+          "Saati 16.00 UTC yapıp yeniden hesaplayın. Orb 0,89°’ye düşer. İki gezegen tam kareye yaklaşmıştır. UTC seçtiğiniz için bu saatlere Türkiye’nin saat farkını ayrıca eklemeyin."
+        ],
+        [
+          "Aynı gün yön değiştiğinde",
+          "18.00 UTC için orb 0,35°, 19.00 UTC için 0,97° olur. Fark bu kez büyür. Kare hâlâ tabloda görünür, ancak artık uzaklaşmaktadır.",
+          "Dikkat ederseniz 18.00’deki fark 16.00’dakinden küçüktür. Yine de 18.00’de açı uzaklaşmaktadır. En küçük sayıyı seçmek yerine birbirini izleyen iki değere bakın."
+        ],
+        [
+          "Bu bilgiden ne çıkarabilirsiniz?",
+          "Ask Horary, seçilen an ile bir saat sonrasını karşılaştırır. Tam açı bu aralığın içinde gerçekleşirse iki uçtaki değerden kesin dakikayı bulamazsınız. Bir derecelik farkı doğrudan bir gün ya da bir hafta olarak yorumlamak için de bu hesap yeterli değildir."
+        ]
+      ],
+      "note": "Aynı şehir ve tarihle başlayın. Yalnızca UTC saatini değiştirin. Karşılaştırmak için ilk haritayı indirebilirsiniz.",
+      "cta": "Ücretsiz horary haritası çıkar"
     }
   },
   "de": {
@@ -146,6 +200,60 @@
       ],
       "note": "Enregistrez la carte avec le nom du système de maisons pour pouvoir refaire le calcul.",
       "cta": "Calculer ma carte gratuitement"
+    },
+    "planetary-hours-example": {
+      "title": "Comment calculer les heures planétaires à Paris ?",
+      "description": "À Paris, le 21 décembre, la première heure planétaire dure environ 41 minutes. Retrouvez le calcul à partir du lever et du coucher du Soleil.",
+      "lead": "À Paris, le lundi 21 décembre 2026, la première heure de la Lune se termine vers 9 h 22. Pourtant, le Soleil vient de se lever à 8 h 41. Où sont passées les 19 minutes qui manquent ?",
+      "sections": [
+        [
+          "Diviser la durée du jour",
+          "Le calculateur indique un lever à 8 h 41 et un coucher à 16 h 56, en heure de Paris. Cela donne 8 h 15 de lumière, soit 495 minutes. En divisant cette durée par douze, on obtient environ 41 minutes et 15 secondes.",
+          "Ajoutez cette durée à 8 h 41. La première tranche se termine vers 9 h 22 et la deuxième vers 10 h 03. Le tableau affiche les horaires à la minute, ce qui explique les petits écarts avec un calcul fait à la main."
+        ],
+        [
+          "Pourquoi la Lune puis Saturne ?",
+          "Dans cette tradition, la première heure du lundi est attribuée à la Lune. Viennent ensuite Saturne, Jupiter, Mars, le Soleil, Vénus et Mercure, puis le cycle reprend. À 9 h 15, on lit donc encore « Lune ». À 9 h 30, on lit « Saturne »."
+        ],
+        [
+          "Après le coucher du Soleil",
+          "Pour les douze heures de nuit, on repart du coucher et on mesure le temps qui reste avant le lever du lendemain. À Paris en décembre, chaque tranche de nuit dure plus de soixante minutes. Le repère +1 indique que la date civile a changé."
+        ],
+        [
+          "Une expérience pour comparer les saisons",
+          "Sélectionnez Paris, France, puis le 21 décembre 2026. Notez la durée de la première tranche. Gardez la même ville et passez au 21 juin 2026. Comparez les durées plutôt que les noms des planètes, car les deux dates tombent sur des jours différents.",
+          "Le lever et le coucher sont calculés à partir de la position du Soleil. Le choix d’une planète pour chaque tranche relève de la tradition astrologique et ne garantit pas le succès d’une démarche."
+        ]
+      ],
+      "note": "Les horaires suivent le fuseau de la ville choisie. Pour retrouver cet exemple, sélectionnez Paris en France.",
+      "cta": "Calculer les heures planétaires"
+    },
+    "applying-separating-aspects": {
+      "title": "Astrologie horaire : aspect appliquant ou séparant ?",
+      "description": "Suivez le carré entre la Lune et Jupiter sur quatre cartes horaires. Apprenez à lire l’orbe et à repérer le moment où les deux astres s’éloignent du carré exact.",
+      "lead": "Un carré avec un orbe de 0,35° peut déjà être séparant, alors qu’un carré plus large, à 0,89°, est encore appliquant. Pour comprendre pourquoi, suivons la Lune et Jupiter au cours du même après-midi.",
+      "sections": [
+        [
+          "Ce que mesure l’orbe",
+          "Un carré exact correspond à un angle de 90°. À 89° comme à 91°, il manque un degré pour retrouver cet angle exact. Cet écart s’appelle l’orbe. Une seule valeur ne suffit donc pas pour connaître le sens du mouvement."
+        ],
+        [
+          "À 15 h puis à 16 h UTC",
+          "Dans le calculateur de carte horaire, choisissez Paris et le 21 décembre 2026. Sélectionnez UTC et saisissez 15 h 00. Dans la liste des aspects, cherchez le carré entre la Lune et Jupiter. Son orbe est d’environ 1,50°.",
+          "Refaites le calcul à 16 h 00 UTC, sans modifier la ville ni la date. L’orbe passe à 0,89°. L’écart se resserre, le carré est appliquant. Si vous utilisez l’heure locale de Paris à cette date, ces deux cartes correspondent à 16 h et 17 h."
+        ],
+        [
+          "Le même carré, deux heures plus tard",
+          "À 18 h UTC, l’orbe vaut environ 0,35°. À 19 h UTC, il remonte à 0,97°. La Lune s’éloigne désormais du carré exact avec Jupiter. On parle d’un aspect séparant.",
+          "La carte de 18 h montre un aspect plus serré que celle de 16 h. C’est pourtant celle de 16 h qui montre le rapprochement. Voilà pourquoi il est utile de comparer deux instants voisins."
+        ],
+        [
+          "Peut-on en déduire un délai ?",
+          "Ask Horary compare l’orbe à l’instant choisi et une heure plus tard. Si le passage exact se produit entre les deux mesures, cette comparaison ne donne pas sa minute précise. Elle ne permet pas non plus de transformer automatiquement un degré en un jour ou en une semaine."
+        ]
+      ],
+      "note": "Enregistrez la première carte, puis changez uniquement l’heure. Le calcul est gratuit et fonctionne sans interprétation par IA.",
+      "cta": "Calculer une carte horaire"
     }
   }
 }

@@ -5,6 +5,7 @@ from pathlib import Path
 import json
 import re
 import calculator_ui
+from guides import SEARCH_COPY, PRACTICE_COPY
 from events import NAMES,SIGNS,position
 from sky import julian,lunar_day,utc,phases,mercury_turns
 from editorial import SKY, OBSERVATORY
@@ -19,6 +20,8 @@ def meta(lang,i):
     if SKY[i] in OBSERVATORY:
         return observatory.meta(lang,SKY[i])
     if i==0:
+        if '/planetary-positions' in SEARCH_COPY[lang]:
+            return SEARCH_COPY[lang]['/planetary-positions']
         return observatory.TEXT[lang][20],LABELS[lang][4]+' '+LABELS[lang][7]+'.'
     if i<3:
         return LABELS[lang][i+1],LABELS[lang][i+4]
@@ -67,6 +70,9 @@ def render(lang,slug='',day=None):
     body=''
     if slug in OBSERVATORY:
         body=observatory.form(lang,slug)
+        guide = PRACTICE_COPY.get(lang, {}).get('planetary-hours-example')
+        if slug == observatory.HOURS and guide:
+            body += f'<p><a href="/{lang}/articles/planetary-hours-example">{e(guide["title"])} ↗</a></p>'
     elif i==0:
         body=head('☉ – ♇','0° – 30°',c[18])
         for p in range(10):

@@ -49,7 +49,10 @@ PRACTICE_COPY = json.loads((ROOT/'content/practice.json').read_text(encoding='ut
 
 def practice_guide(lang, slug, data):
     copy = PRACTICE_COPY[lang][slug]
-    destination = 'horary-calculator#chartForm' if slug != PRACTICE[1] else 'will-he-text-me#questionForm'
+    destination = {
+        'planetary-hours-example': 'planetary-hours#astroForm',
+        'will-they-text-question': 'will-he-text-me#questionForm',
+    }.get(slug, 'horary-calculator#chartForm')
     sections = []
     for heading, *paragraphs in copy['sections']:
         sections.append(f'<h2>{e(heading)}</h2>')

@@ -31,6 +31,12 @@ LIMITED[HOUSE_GUIDE] = ('fr','it')
 ARTICLE_DATES[HOUSE_GUIDE] = '2026-12-28'
 
 
+FIELD_GUIDES = ('planetary-hours-example', 'applying-separating-aspects')
+PRACTICE += FIELD_GUIDES
+LIMITED.update(dict.fromkeys(FIELD_GUIDES, ('tr', 'fr')))
+ARTICLE_DATES.update(dict.fromkeys(FIELD_GUIDES, '2026-12-29'))
+
+
 def extra_articles(lang):
     return tuple(slug for slug, codes in LIMITED.items() if lang in codes)
 

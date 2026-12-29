@@ -19,12 +19,16 @@
       "Ask about a relationship, a job or a lost item. Enter your city to see a horary chart for the moment of your question and an AI interpretation."
     ],
     "/horary-calculator": [
-      "Free Horary Chart Calculator with Houses and Aspects",
-      "Cast a horary chart for any city and time. See planetary positions, houses and aspects, download a PNG or SVG, or request an optional AI reading."
+      "Free Horary Chart Calculator: No Birth Data Needed",
+      "Enter the time and city of your question to see the 12 houses, planets and aspects. Save a PNG or SVG for free, or request an optional AI reading."
     ],
     "/relationship-horary": [
       "Relationship Horary: Will They Text or Meet Me?",
       "Explore sample horary questions about a reply, a date or getting back together. Choose one or write your own for a symbolic chart reading."
+    ],
+    "/planetary-positions": [
+      "Planetary Positions Today: Signs and Degrees",
+      "Where are the planets right now? Check the Sun, Moon and planets by zodiac sign and degree, see which are retrograde and find the next lunar aspects."
     ]
   },
   "tr": {
@@ -81,6 +85,10 @@
     "/relationship-horary": [
       "Astrología horaria del amor: ¿me escribirá?",
       "Explora ejemplos de preguntas sobre mensajes, citas y reconciliaciones. Escribe la tuya para obtener una interpretación simbólica de la carta."
+    ],
+    "/planetary-positions": [
+      "Planetas hoy: signos, grados y retrogradación",
+      "¿En qué signo está la Luna hoy? Consulta la posición del Sol, la Luna y los planetas, sus grados, los movimientos retrógrados y los próximos aspectos lunares."
     ]
   },
   "pt": {
@@ -103,12 +111,16 @@
       "Hai una domanda sull’amore, sul lavoro o su un oggetto smarrito? Scegli la città e leggi la carta del momento con l’interpretazione dell’IA."
     ],
     "/horary-calculator": [
-      "Calcolo della carta oraria gratis con case e aspetti",
-      "Inserisci città, data e ora della domanda. Calcola la carta oraria, scaricala in PNG o SVG e richiedi una lettura con l’IA se vuoi."
+      "Astrologia oraria: calcola gratis la tua carta",
+      "Scegli la città e l’ora della domanda. Scopri ascendente, case e aspetti e scarica la carta oraria in PNG o SVG, senza inserire i dati di nascita."
     ],
     "/relationship-horary": [
       "Astrologia oraria in amore: mi scriverà?",
       "Aspetti un messaggio, un incontro o una riconciliazione? Trova esempi di domande e scopri la lettura simbolica della tua carta oraria."
+    ],
+    "/planetary-positions": [
+      "Pianeti oggi: posizioni, segni e gradi",
+      "In che segno si trova la Luna oggi? Consulta la tabella con i gradi del Sole, della Luna e dei pianeti, i moti retrogradi e i prossimi aspetti lunari."
     ]
   },
   "pl": {
