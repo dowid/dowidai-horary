@@ -136,7 +136,7 @@
     const values=[['За 24 часа',t.last_24h],['За последние 7 × 24 ч',t.last_7d],['Всего сохранено',t.reports],['Архивов браузеров',t.browser_archives],['Публичных ссылок',t.shared],['Полезно / не полезно',count(t.helpful)+' / '+count(t.not_helpful)],['Входных токенов',t.input_tokens],['Выходных токенов',t.output_tokens]];
     $('metrics').replaceChildren(...values.map(([label,value])=>{const card=node('article','');card.className='admin-metric';card.append(node('span',label),node('strong',typeof value==='string'?value:count(value)));return card;}));
     $('updated').textContent='Обновлено: '+new Date(data.generated_at*1000).toLocaleString('ru-RU');
-    const languageNames={ru:'Русский',en:'English',de:'Deutsch',fr:'Français',es:'Español',pt:'Português',tr:'Türkçe',it:'Italiano',pl:'Polski',uk:'Українська',nl:'Nederlands',cs:'Čeština',ja:'日本語'};
+    const languageNames={ru:'Русский',en:'English',de:'Deutsch',fr:'Français',es:'Español',pt:'Português',tr:'Türkçe',it:'Italiano',pl:'Polski',uk:'Українська',nl:'Nederlands',cs:'Čeština',ja:'日本語',az:'Azərbaycanca',el:'Ελληνικά',ro:'Română'};
     const cards=[['Архивов с 2+ вопросами',t.returning_archives],['Повторных вопросов',t.repeat_questions],['Архивов с возвратом в другой день',t.returned_later],['Ответов с текстом',t.answers]];
     $('repeatMetrics').replaceChildren(...cards.map(([label,value])=>{
       const card=node('article','');card.className='admin-metric';

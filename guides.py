@@ -12,7 +12,7 @@ ROOT = Path(__file__).parent
 RELATED = (2, 3, 4, 0, 1)
 
 
-@lru_cache(maxsize=13)
+@lru_cache(maxsize=None)
 def copy_for(lang):
     return json.loads((ROOT / 'content' / 'guides' / (lang + '.json')).read_text(encoding='utf-8-sig'))
 

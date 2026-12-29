@@ -36,7 +36,7 @@ def test_pages():
                 page=c.get(path).text
                 assert 'id="skyData"' in page and page.count('<h1>')==1
                 assert '/'+lang+'/horary-calculator' in page and 'id="questionForm"' not in page
-                assert len(re.findall('rel="alternate"',page))==14
+                assert len(re.findall('rel="alternate"',page))==len(i18n.LANGUAGES)+1
         assert c.get('/api/sky/moon/fr/2028-02-29').status_code==200
         assert c.get('/api/sky/moon/en/2027-02-29').status_code==422
         assert c.get('/api/sky/hour/en/5128581').json()['zone']=='America/New_York'

@@ -115,3 +115,30 @@ Mám se vrátit k bývalému partnerovi?|Připomeňte si důvod rozchodu. Co se 
 Vdám se?|Žádost o ruku, zásnuby a svatba jsou různé kroky. Zaměřte se na nejbližší společné rozhodnutí.|Stanovíme v příštích třech měsících datum svatby?
 Stýská se mu po mně?|Horoskop nemůže potvrdit cizí pocity. Chcete-li obnovit kontakt, zeptejte se na konkrétní návrh.|Navrhne mi během příštích dvou týdnů telefonát?
 Má náš vztah budoucnost?|Vyberte plán, který vyžaduje úsilí obou. Jak poznáte, že míříte ke stejnému cíli?|Naplánujeme spolu do léta stěhování?
+[az]
+O məni sevirmi?|Sözlər və hərəkətlər fərqli olduqda, qarşılıqlı münasibətin bir işarəsini seçin. Kim plan qurur və onu həyata keçirir?|Tərəfdaşım bu həftə görüşməyi təklif edəcəkmi?
+O əvvəlcə mənə mesaj yazacaqmı?|Şəxsi mesaj, reaksiya və ya qrup söhbətində cavab vermək istədiyinizi qərarlaşdırın. Yalnız həqiqətən istədiyiniz əlaqə növünü sayın.|O bazar gününə qədər mənə şəxsi mesaj göndərəcəkmi?
+Nə vaxt görüşəcəyik?|Plan qurmaq və həqiqətən görüşmək iki fərqli hadisədir. Birini seçin və ona real vaxt çərçivəsi verin.|Ayın sonundan əvvəl şəxsən görüşəcəyikmi?
+Birlikdə olacağıq?|Cütlük olmaq hər kəs üçün fərqli mənalar daşıya bilər. Hansı söhbət qarşılıqlı öhdəlikləri aydın edərdi?|Növbəti görüşümüzdə cütlük olmağa razılaşacağıq?
+Keçmişimlə yenidən birləşməliyəmmi?|Niyə ayrıldığınızı xatırlayın. Başqa söhbətin xoş və təhlükəsiz hiss olunması üçün nə dəyişməlidir?|Bu ay ayrılıqdan sonra nə dəyişdiyini müzakirə edəcəyikmi?
+Evələnəcəyəmmi?|Təklif, nişan və toy ayrı mərhələlərdir. Əgər evlilik mövzusu gündəmə gəlibsə, növbəti ortaq qərarınıza diqqət yetirin.|Növbəti üç ayda toy tarixini seçəcəyikmi?
+O məni darıxırmı?|Qrafik kimin nə hiss etdiyini təsdiqləyə bilməz. Yenidən əlaqə qurmaq istəyirsinizsə, konkret dəvət haqqında soruşun.|O növbəti iki həftədə zəng təklif edəcəkmi?
+Əlaqəmizin gələcəyi varmı?|Hər ikinizin səylə iştirak etdiyi ortaq plan seçin. Hansı nəticə göstərər ki, eyni məqsədə doğru işləyirsiniz?|Yayadək birlikdə köç planı quracağıq?
+[el]
+Με αγαπάει;|Όταν οι λέξεις και οι πράξεις διαφέρουν, διάλεξε ένα σημάδι αμοιβαιότητας. Ποιος κάνει σχέδια και τα υλοποιεί;|Θα προτείνει ο σύντροφός μου να συναντηθούμε αυτή την εβδομάδα;
+Θα μου στείλει μήνυμα πρώτος;|Απόφασε αν εννοείς ιδιωτικό μήνυμα, αντίδραση ή απάντηση σε ομαδική συνομιλία. Μέτρα μόνο τον τύπο επαφής που πραγματικά θέλεις.|Θα μου στείλει προσωπικό μήνυμα μέχρι την Κυριακή;
+Πότε θα συναντηθούμε;|Το να κάνεις σχέδιο και το να συναντηθείς πραγματικά είναι δύο διαφορετικά γεγονότα. Διάλεξε ένα και δώσε ρεαλιστικό χρονικό πλαίσιο.|Θα συναντηθούμε προσωπικά πριν το τέλος του μήνα;
+Θα είμαστε μαζί;|Το να είστε ζευγάρι μπορεί να σημαίνει διαφορετικά πράγματα για τον καθένα. Ποια συζήτηση θα έκανε σαφή τη αμοιβαία δέσμευση;|Θα συμφωνήσουμε να είμαστε ζευγάρι την επόμενη φορά που θα συναντηθούμε;
+Πρέπει να ξαναγυρίσω στον πρώην μου;|Θυμήσου γιατί χωρίσατε. Τι θα έπρεπε να αλλάξει για να νιώσεις ότι μια νέα συζήτηση είναι ευπρόσδεκτη και ασφαλής;|Θα συζητήσουμε τι έχει αλλάξει από τον χωρισμό αυτόν τον μήνα;
+Θα παντρευτώ;|Η πρόταση γάμου, ο αρραβώνας και ο γάμος είναι ξεχωριστά ορόσημα. Αν έχει προκύψει ο γάμος, εστίασε στην επόμενη κοινή σας απόφαση.|Θα επιλέξουμε ημερομηνία γάμου μέσα στους επόμενους τρεις μήνες;
+Μου λείπει;|Ένα ωροσκόπιο δεν μπορεί να επιβεβαιώσει τα συναισθήματα κάποιου. Αν ελπίζεις να ξανασυνδεθείς, ρώτησε για μια συγκεκριμένη πρόσκληση.|Θα προτείνει να μιλήσουμε τηλεφωνικά μέσα στις επόμενες δύο εβδομάδες;
+Έχει μέλλον η σχέση μας;|Διάλεξε ένα κοινό σχέδιο που απαιτεί προσπάθεια και από τους δύο. Ποιο αποτέλεσμα θα έδειχνε ότι εργάζεστε προς τον ίδιο στόχο;|Θα σχεδιάσουμε τη μετακόμισή μας μαζί μέχρι το καλοκαίρι;
+[ro]
+Mă iubește?|Când cuvintele și acțiunile diferă, alege un semn de reciprocitate. Cine face planuri și le urmează?|Partenerul meu va sugera să ne întâlnim săptămâna aceasta?
+El îmi va trimite primul un mesaj?|Decide dacă te referi la un mesaj privat, o reacție sau un răspuns într-un chat de grup. Numără doar tipul de contact pe care îl dorești cu adevărat.|Îmi va trimite un mesaj personal până duminică?
+Când ne vom întâlni?|Faptul de a face un plan și de a te întâlni efectiv sunt două evenimente diferite. Alege unul și oferă-i un interval de timp realist.|Ne vom întâlni personal înainte de sfârșitul lunii?
+Vom fi împreună?|A fi cuplu poate însemna lucruri diferite pentru fiecare persoană. Ce conversație ar clarifica un angajament mutual?|Vom fi de acord să fim cuplu data viitoare când ne întâlnim?
+Ar trebui să mă împac cu fostul/fosta?|Amintește-ți de ce v-ați despărțit. Ce ar trebui să se schimbe pentru ca o altă conversație să fie binevenită și sigură?|Vom discuta ce s-a schimbat de la despărțire în această lună?
+Mă voi căsători?|O cerere în căsătorie, o logodnă și o nuntă sunt etape separate. Dacă s-a discutat despre căsătorie, concentrează-te pe următoarea decizie comună.|Vom alege o dată pentru nuntă în următoarele trei luni?
+Îi este dor de mine?|O hartă nu poate verifica sentimentele cuiva. Dacă speri să vă reconectați, întreabă despre o invitație specifică.|Va sugera un apel în următoarele două săptămâni?
+Are viitor relația noastră?|Alege un plan comun care necesită efort din partea ambilor. Ce rezultat ar arăta că lucrați spre același scop?|Vom planifica mutarea împreună până vara?

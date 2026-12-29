@@ -37,6 +37,9 @@ LIMITED.update(dict.fromkeys(FIELD_GUIDES, ('tr', 'fr')))
 ARTICLE_DATES.update(dict.fromkeys(FIELD_GUIDES, '2026-12-29'))
 
 
+LOCALE_LAUNCH = dict.fromkeys(('az','el','ro'), '2026-12-29')
+
+
 def extra_articles(lang):
     return tuple(slug for slug, codes in LIMITED.items() if lang in codes)
 

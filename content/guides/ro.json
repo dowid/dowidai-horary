@@ -1,0 +1,155 @@
+{
+  "home": "Hartă astrologică orară gratuită cu interpretare AI",
+  "description": "Puneți o întrebare, alegeți orașul și primiți o hartă orară cu o explicație AI. Nu este necesară data nașterii sau înregistrarea. Gratuit în perioada beta, cu limite de utilizare.",
+  "free": "Beta gratuit · Nu este nevoie de cont · Se aplică limite de utilizare",
+  "topics": "Ce doriți să explorați?",
+  "guides": "Ghiduri practice",
+  "ask": "Puneți propria întrebare",
+  "example": "Exemplu lucrat",
+  "chart": "New York, 23 octombrie 2026 la 12:00 UTC. O hartă fixă pentru toate exercițiile. Apăsați pentru a mări.",
+  "limit": "Pozițiile planetare pot fi verificate. Semnificațiile astrologice sunt simbolice și nu au o acuratețe predictivă stabilită.",
+  "next": "Încercați următorul",
+  "method": "Case, planete și aspecte în astrologia orară",
+  "read": "Cum să citiți o hartă orară pas cu pas",
+  "source": "Calculul hărții",
+  "intro": "Am avut un al doilea interviu. Voi primi o ofertă pentru acest job?",
+  "excerpt": "Marte reprezintă persoana care întreabă. Soarele reprezintă jobul. Jupiter este în casa carierei, dar semnul de la granița sa ne spune ce planetă o guvernează. Ce a promis de fapt angajatorul?",
+  "labels": [
+    "Întrebare",
+    "Hartă",
+    "Interpretare",
+    "Încearcă",
+    "Întrebări pe teme"
+  ],
+  "pages": [
+    [
+      "Calculator gratuit de hărți orare",
+      "Introduceți întrebarea și orașul. Ask Horary folosește timpul trimiterii pentru a calcula o hartă cu poziții planetare, case și aspecte.",
+      "Va deveni apartamentul pe care l-am vizionat următoarea mea locuință?",
+      "Ce oră ar trebui să folosesc?",
+      "Ceasul pornește când trimiteți. Alegeți orașul de unde întrebați. Nu este nevoie de ora nașterii. Pentru a compara două calcule, verificați mai întâi UTC, coordonatele și sistemul de case.",
+      "În această hartă, casa întâi începe la 7°47′ Scorpion. Căutați același grad lângă ASC. Un oraș diferit poate muta această graniță chiar dacă ceasul arată aceeași oră UTC."
+    ],
+    [
+      "Interpretare AI a hărții orare",
+      "Primiți o explicație în limbaj simplu alături de hartă. Comparați fiecare afirmație cu harta înainte de a decide cât de utilă este.",
+      "Ce ar trebui să iau în considerare înainte de a accepta noul rol?",
+      "Ce face de fapt AI-ul?",
+      "Swiss Ephemeris calculează pozițiile. Aplicația selectează factorii hărții, iar AI îi explică. Un control util este să alegeți o planetă și să-i găsiți semnul și casa în tabel.",
+      "Jupiter este în Leu în casa 10. Aceasta este o observație a hărții. A numi asta un semn de oportunitate este o interpretare. Tratați cu precauție orice afirmație că angajatorul va suna mâine."
+    ],
+    [
+      "Hartă orară pentru relații",
+      "Întrebați despre o relație specifică. Vezi cum casele întâi și a șaptea sunt folosite pentru a explora o conversație sau o posibilă reîntâlnire.",
+      "Voi vorbi din nou cu fostul meu partener în această lună?",
+      "Ce poate spune o hartă despre un partener?",
+      "Astrologia orară tradițională atribuie planete diferite celor două persoane. Folosiți această distincție pentru a separa ce doriți de ceea ce a spus de fapt cealaltă persoană. O hartă nu poate dezvălui gânduri private.",
+      "Scorpionul răsare și Taurul se află opus. Marte și Venus reprezintă cele două părți în acest exercițiu. Întrebarea utilă este dacă ambele persoane au fost de acord să vorbească."
+    ],
+    [
+      "Harta astrologiei orare pentru carieră",
+      "Explorați o aplicație, un interviu sau o promovare. Urmăriți factorii din hartă asociați cu dvs. și cu rolul respectiv.",
+      "Voi primi o ofertă după interviul final?",
+      "Despre ce job întrebați?",
+      "Numiți un rol anume și următoarea decizie. Obținerea unui interviu, primirea unei oferte și bucuria muncii sunt trei întrebări diferite.",
+      "Leul începe casa a 10-a, deci Soarele reprezintă rolul. Marte reprezintă solicitantul. Înainte de a interpreta oricare dintre ele, verificați data pe care managerul de angajare a oferit-o pentru răspuns."
+    ],
+    [
+      "Astrologie orară pentru obiecte pierdute",
+      "Explorați un exemplu tradițional de obiect pierdut și construiți un plan practic de căutare. Aplicația oferă o interpretare generală și nu poate localiza obiecte.",
+      "Am lăsat cheile în apartament după plimbare?",
+      "De unde ar trebui să încep să caut?",
+      "Notați ultimul loc în care ați avut cu siguranță obiectul. Urmăriți următoarele trei acțiuni, verificând suprafețele și buzunarele pe care le-ați folosit. Începeți cu dovezi pe care le puteți verifica.",
+      "În acest exemplu didactic, casa a 2-a începe în Săgetător. Guvernatorul său, Jupiter, apare în casa a 10-a. O geantă de serviciu este un posibil indiciu de verificat, niciodată o locație detectată de aplicație."
+    ],
+    [
+      "Întrebări cu răspuns da sau nu în astrologia orară",
+      "Transformați o preocupare largă într-o întrebare cu un rezultat clar și un interval de timp definit. Obțineți o interpretare simbolică fără un răspuns garantat da sau nu.",
+      "Înscrierea mea la curs va fi confirmată până vineri?",
+      "Ce ar conta ca un răspuns afirmativ?",
+      "Definiți un eveniment observabil. Un e-mail care confirmă înscrierea este diferit de acceptarea plății. Decideți dinainte ce veți face dacă nu primiți niciun mesaj.",
+      "Pentru un curs universitar, examinați casa a 9-a. În această hartă Marte se află în acea casă. Aceasta oferă un motiv să reflectați asupra propriilor acțiuni. Doar universitatea poate confirma locul dvs."
+    ]
+  ],
+  "articles": [
+    [
+      "Va reveni fostul meu? Un exemplu de astrologie orară pentru relații",
+      "Un mesaj după trei luni de tăcere poate ridica două întrebări simultan. Vom vorbi din nou? Dorim amândoi să reconstruim relația? Aici examinăm prima întrebare.",
+      "Începeți cu două persoane",
+      "Găsiți ASC în partea stângă a hărții și urmați linia orizontală până la DSC. Punctele opuse au același grad, 7°47′, în Scorpion și Taur. În guvernarea tradițională, asta ne dă Marte pentru persoana care întreabă și Venus pentru fostul partener.",
+      "Citiți cele două rânduri separat",
+      "Marte este la 14°14′ Leu în casa a 9-a. Venus este la 1°09′ Scorpion în casa a 12-a. R lângă Venus indică mișcare aparent retrogradă. Este tentant să interpretăm mișcarea retrogradă ca o persoană care se întoarce. Această interpretare transformă o descriere a mișcării într-o afirmație despre intențiile cuiva.",
+      "Notați un semn de interes reciproc pe care îl puteți observa efectiv, cum ar fi un răspuns care propune o întâlnire. Dacă cineva a cerut spațiu, respectați acea limită."
+    ],
+    [
+      "Voi obține jobul? Interpretarea unei hărți de interviu",
+      "Imaginați-vă un interviu final vineri. Recrutorul așteaptă o decizie săptămâna viitoare. Deschideți harta și vedeți Jupiter în casa a zecea. Este suficient pentru a aștepta o ofertă?",
+      "Găsiți guvernatorul jobului",
+      "Începeți de la linia marcată MC. Aceasta cade la 15°27′ Leu. Soarele guvernează Leul, deci Soarele reprezintă jobul. Jupiter la 23°13′ Leu ocupă acea casă. A ocupa o casă și a o guverna sunt roluri diferite.",
+      "O limită demnă de verificat",
+      "Marte la 14°14′ Leu cade cu doar 1°13′ înainte de începutul casei a 10-a. Tabelul îl plasează în casa a 9-a prin geometrie. Unii interpreți consideră planetele aproape de o limită ca aparținând casei următoare. Este un bun moment să întrebați ce convenție folosește interpretarea.",
+      "Separă aplicația de ofertă. Înregistrează data așteptată pentru răspuns și planifică un follow-up. O hartă nu poate confirma o decizie de angajare. Menține deschise și alte aplicații."
+    ],
+    [
+      "Chei pierdute și casa a doua: un exercițiu de astrologie orară",
+      "Ai descuiat ușa de la intrare, ai dus cumpărăturile în bucătărie și ți-ai schimbat geaca. Dimineața, cheile dispăruseră. Reconstruiește traseul înainte de a deschide o hartă.",
+      "Urmărește obiectul",
+      "Un exercițiu tradițional atribuie bunurile personale casei 2. Limita acesteia este aici la 3°27′ Săgetător. Găsește Jupiter, guvernatorul Săgetătorului, la 23°13′ Leu în casa 10. Acesta este un exercițiu manual. Ask Horary oferă în prezent o interpretare generală pentru obiectele pierdute.",
+      "Testează o indicație în loc să o presupui",
+      "Casa 10 este adesea asociată cu muncă. Ai putea să fi mutat cheile în geanta de serviciu? Verifică fiecare compartiment o dată. O geantă goală exclude această idee. Nu există motiv să o verifici repetat doar din cauza unui simbol.",
+      "Fă o listă în trei coloane cu locuri, acțiuni și locuri verificate. Caută la ușă, în sacoșele de cumpărături, în căptușeala gecii și în coșul de rufe, în această ordine. Întreabă pe cineva care a ajutat la despachetare ce își amintește."
+    ],
+    [
+      "25 de exemple de întrebări orare pe care le poți adapta",
+      "O întrebare utilă descrie o singură decizie sau eveniment. Înlocuiește cuvintele vagi precum „curând” cu un termen limită care contează pentru tine. Exemplele de mai jos sunt fictive. Alege unul și schimbă detaliile.",
+      "De la o idee la o întrebare",
+      "De exemplu, a întreba dacă o ofertă de muncă va sosi săptămâna aceasta îți oferă o modalitate de a verifica rezultatul. În harta exemplu, Soarele guvernează casa carierei. Schimbarea subiectului către un partener schimbă guvernatorul în Venus, chiar și cu același cer.",
+      "Cinci grupuri de câte cinci",
+      "Alege formularea cea mai apropiată. Dacă schița ta include două rezultate legate prin „și”, păstrează pe cel pe care trebuie să-l abordezi primul.",
+      "Înainte de a trimite, elimină numele complete și detaliile identificabile. Păstrează întrebarea suficient de specifică încât să recunoști un răspuns."
+    ],
+    [
+      "Cum să interpretezi singur o hartă orară gratuit",
+      "Citește o hartă de două ori. Prima dată, acoperă interpretarea și notează doar ce poți verifica. A doua oară, compară notele cu explicația.",
+      "Prima trecere: fă un scurt raport",
+      "Verifică New York și ora 12:00 UTC în exemplu. Găsește casa întâi la 7°47′ Scorpion. Notează Marte, guvernatorul său tradițional. Localizează Marte la 14°14′ Leu în casa 9. Acum poți verifica o propoziție despre persoana care întreabă fără a interpreta întregul cerc.",
+      "A doua trecere: verifică o afirmație",
+      "Presupune că o interpretare spune că Marte guvernează casa 10 pentru că este aproape de MC. Verifică semnul la MC. Este Leu, deci Soarele guvernează acea casă. Proximitatea singură nu schimbă guvernarea. Această verificare simplă prinde o greșeală plauzibilă.",
+      "Desenează trei coloane cu titlurile observație, convenție și interpretare. Plasează fiecare propoziție într-o coloană. Dacă un rezultat prezis nu are susținere independentă, lasă-l ca o întrebare deschisă."
+    ]
+  ],
+  "questions": [
+    "Ne vom înțelege asupra unei ore pentru a vorbi săptămâna aceasta?",
+    "Ne vom întâlni personal înainte de sărbători?",
+    "Partenerul meu va fi de acord să ne mutăm împreună anul acesta?",
+    "Vom relua legătura înainte de călătoria mea?",
+    "Vom rezolva neînțelegerea legată de mutare?",
+    "Voi ajunge la al doilea interviu?",
+    "Voi auzi de la recrutor săptămâna aceasta?",
+    "Compania îmi va reînnoi contractul în iunie?",
+    "Cererea mea de transfer va fi acceptată?",
+    "Voi conduce următorul proiect?",
+    "Proprietarul va accepta cererea mea?",
+    "Voi primi cheile până luni?",
+    "Reparațiile vor fi terminate înainte să mă mut?",
+    "Contractul meu de închiriere va fi prelungit vara aceasta?",
+    "Voi găsi un chiriaș înainte de iulie?",
+    "Voi fi admis la curs?",
+    "Universitatea îmi va accepta creditele?",
+    "Voi obține un loc la cursul de seară?",
+    "Propunerea mea de teză va fi aprobată în acest semestru?",
+    "Atelierul va avea loc conform planului?",
+    "Trenul meu va sosi înainte de întâlnire?",
+    "Rezervarea mea va fi confirmată astăzi?",
+    "Vom călători împreună în mai?",
+    "Va ajunge bagajul meu înainte să plec din oraș?",
+    "Voi putea să schimb data întoarcerii?"
+  ],
+  "groups": [
+    "Relații",
+    "Muncă",
+    "Acasă",
+    "Studiu",
+    "Călătorie"
+  ]
+}

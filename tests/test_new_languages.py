@@ -46,3 +46,25 @@ def test_catalogs_cover_every_public_string_and_preserve_variables(lang):
     assert copy.strings <= set(messages)
     assert set(EXTRA) <= set(messages)
     assert set(i18n.technical_catalog('en')) <= set(i18n.technical_catalog(lang))
+
+
+def test_every_registered_locale_has_complete_tools_and_journal():
+    import calculator_ui
+    import guides
+    import observatory
+    import sky_ui
+    from editorial import RELATIONS
+    journal = Path('static/journal.js').read_text(encoding='utf8')
+    admin = Path('static/admin.js').read_text(encoding='utf8')
+    for lang, meta in i18n.LANGUAGES.items():
+        assert meta['locale'].split('-')[0] == lang and meta['prompt_language']
+        assert set(calculator_ui.COPY['en']) <= set(calculator_ui.COPY[lang])
+        assert len(guides.REL_COPY[lang]) == len(RELATIONS)
+        assert all(len(row) == 3 for row in guides.REL_COPY[lang])
+        for catalog in (guides.MORE, observatory.TEXT, sky_ui.LABELS, sky_ui.EXTRA):
+            assert len(catalog[lang]) == len(catalog['en']), lang
+        assert all(key in guides.SEARCH_COPY[lang] for key in ('','/horary-calculator','/relationship-horary'))
+        journal_line = next(line for line in journal.splitlines() if line.strip().startswith(lang+':'))
+        assert journal_line.count('|') == 14, lang
+        assert lang+':' in admin and meta['name'] in admin
+        assert len(guides.copy_for(lang)['articles']) == len(guides.LESSONS)

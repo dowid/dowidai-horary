@@ -25,6 +25,9 @@ LANGUAGES = {
     'uk': {'name': 'Українська', 'locale': 'uk-UA', 'prompt_language':'украинском'},
     'nl': {'name': 'Nederlands', 'locale': 'nl-NL', 'prompt_language':'нидерландском'},
     'cs': {'name': 'Čeština', 'locale': 'cs-CZ', 'prompt_language':'чешском'},
+    'az': {'name': 'Azərbaycanca', 'locale': 'az-AZ', 'prompt_language':'азербайджанском (латиница)'},
+    'el': {'name': 'Ελληνικά', 'locale': 'el-GR', 'prompt_language':'греческом'},
+    'ro': {'name': 'Română', 'locale': 'ro-RO', 'prompt_language':'румынском'},
     'ja': {'name': '日本語', 'locale': 'ja-JP', 'prompt_language':'японском'},
 }
 
@@ -105,9 +108,9 @@ def page(filename, lang, path=''):
     html = html.replace('<button id="pngBtn"',f'<button type="button" id="safeCard" data-share="{escape(labels[22])}">{escape(labels[23])} ↓</button><button id="pngBtn"',1)
     html = html.replace('<button id="demoBtn"', f'<a class="tools-jump" href="/{lang}#freeTools">{escape(labels[0])} ↓</a><button id="demoBtn"',1)
     html = html.replace('id="questionForm"',f'id="questionForm" data-retry="{escape(labels[21])}"',1)
-    html = html.replace('/static/app.js?v=journey1','/static/app.js?v=tools1').replace('/static/voice.js?v=analytics1','/static/voice.js?v=tools1')
+    html = html.replace('/static/journal.js?v=1','/static/journal.js?v=2').replace('/static/app.js?v=journey1','/static/app.js?v=locales2').replace('/static/voice.js?v=analytics1','/static/voice.js?v=tools1')
     options = ''.join(f'<option value="{code}"'+(' selected' if code == lang else '')+f'>{info["name"]}</option>' for code, info in LANGUAGES.items() if code in codes)
-    picker_label = {'ru':'Язык','en':'Language','de':'Sprache','fr':'Langue','es':'Idioma','pt':'Idioma','tr':'Dil','it':'Lingua','pl':'Język','uk':'Мова','nl':'Taal','cs':'Jazyk','ja':'言語'}[lang]
+    picker_label = {'ru':'Язык','en':'Language','de':'Sprache','fr':'Langue','es':'Idioma','pt':'Idioma','tr':'Dil','it':'Lingua','pl':'Język','uk':'Мова','nl':'Taal','cs':'Jazyk','ja':'言語','az':'Dil','el':'Γλώσσα','ro':'Limbă'}[lang]
     switch = '<label class="language-picker"><span class="sr-only">'+picker_label+'</span><select id="languageSelect" aria-label="'+picker_label+'">'+options+'</select></label>'
     html = html.replace('</nav>', switch+'</nav>', 1)
     # Crawlable links also let visitors change language without JavaScript.

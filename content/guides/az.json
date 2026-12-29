@@ -1,0 +1,155 @@
+{
+  "home": "Pulsuz horar xəritəsi və süni intellekt şərhi",
+  "description": "Sualınızı yazın və şəhəri seçin. Sualı verdiyiniz an üçün xəritə və süni intellektin şərhini alın. Doğum tarixi və qeydiyyat tələb olunmur. Beta versiyası gündəlik limit daxilində pulsuzdur.",
+  "free": "Pulsuz beta · Hesab tələb olunmur · İstifadə limitləri mövcuddur",
+  "topics": "Nəyi araşdırmaq istəyirsiniz?",
+  "guides": "Praktiki bələdçilər",
+  "ask": "Öz sualınızı verin",
+  "example": "İşlənmiş nümunə",
+  "chart": "Nyu York, 23 oktyabr 2026, saat 12:00 UTC. Bütün məşqlər üçün bir sabit qrafik. Böyütmək üçün toxunun.",
+  "limit": "Planet mövqeləri yoxlanıla bilər. Astrologiya mənaları simvolikdir və təsdiqlənmiş proqnoz dəqiqliyi yoxdur.",
+  "next": "Sonrakını sınayın",
+  "method": "Sual astrologiyasında evlər, planetlər və aspektlər",
+  "read": "Sual astrologiyası qrafikini addım-addım necə oxumaq olar",
+  "source": "Qrafik hesablamaları",
+  "intro": "İkinci müsahibəm oldu. Bu iş üçün təklif alacağam?",
+  "excerpt": "Mars sual verəni təmsil edir. Günəş işi təmsil edir. Jupiter karyera evindədir, amma sərhəddəki bürc hansı planetin hökmdar olduğunu göstərir. İşəgötürən nə vəd edib?",
+  "labels": [
+    "Sual",
+    "Qrafik",
+    "Şərh",
+    "Sına",
+    "Mövzular üzrə suallar"
+  ],
+  "pages": [
+    [
+      "Pulsuz horar xəritəsi kalkulyatoru",
+      "Sualınızı və şəhərinizi daxil edin. Ask Horary təqdim etmə vaxtını istifadə edərək planet mövqeləri, evlər və aspektlərlə qrafik hesablayır.",
+      "Baxdığım mənzil növbəti evim olacaqmı?",
+      "Hansı vaxtı istifadə etməliyəm?",
+      "Saat təqdim etdiyiniz anda başlayır. Sual verdiyiniz şəhəri seçin. Doğum vaxtı tələb olunmur. İki hesablamanı müqayisə etmək üçün əvvəlcə UTC, koordinatlar və ev sistemi yoxlanmalıdır.",
+      "Bu qrafikdə birinci ev 7°47′ Əqrəb bürcündə başlayır. ASC yanında eyni dərəcəni axtarın. Fərqli şəhər bu sərhədi dəyişə bilər, hətta saat eyni UTC vaxtını göstərsə belə."
+    ],
+    [
+      "Süni intellektlə sual astrologiyası qrafik şərhi",
+      "Qrafikinizlə yanaşı sadə dildə izah alın. Hər bəyanatı qrafiklə müqayisə edin və faydalılığını qiymətləndirin.",
+      "Yeni rolu qəbul etməzdən əvvəl nəyi nəzərə almalıyammı?",
+      "Süni intellekt əslində nə edir?",
+      "Swiss Ephemeris mövqeləri hesablayır. Tətbiq qrafik faktorlarını seçir və süni intellekt onları izah edir. Faydalı yoxlama üçün bir planet seçin və onun bürc və evini cədvəldə tapın.",
+      "Jupiter 10-cu evdə Şir bürcündədir. Bu qrafik müşahidəsidir. Bunu fürsət işarəsi adlandırmaq şərhdir. İşəgötürənin sabah zəng edəcəyinə dair iddialara ehtiyatla yanaşın."
+    ],
+    [
+      "Əlaqə sual astrologiyası qrafiki",
+      "Müəyyən bir əlaqə barədə soruşun. Birinci və yeddinci evlərin söhbət və ya mümkün görüşü araşdırmaq üçün necə istifadə olunduğunu görün.",
+      "Əvvəlki tərəfdaşım ilə bu ay yenidən danışacağıq?",
+      "Qrafik tərəfdaş haqqında nə deyə bilər?",
+      "Ənənəvi sual astrologiyası iki şəxsə fərqli planetlər təyin edir. Bu fərqi istifadə edərək istədiyinizi və digər şəxsin əslində dediklərini ayırın. Qrafik şəxsi düşüncələri açıqlaya bilməz.",
+      "Əqrəb yüksəlir və Buğa qarşısında dayanır. Mars və Venera bu məşqdə iki tərəfi təmsil edir. Faydalı sual hər iki tərəfin danışmağa razı olub-olmamasıdır."
+    ],
+    [
+      "Karyera sual astrologiyası cədvəli",
+      "Bir müraciət, müsahibə və ya təbliğatı araşdırın. Siz və rol ilə əlaqəli cədvəl amillərini izləyin.",
+      "Son müsahibəmdən sonra təklif alacağam?",
+      "Hansı iş barədə soruşursunuz?",
+      "Xüsusi bir rolu və növbəti qərarı adlandırın. Müsahibə almaq, təklif almaq və işi bəyənmək üç fərqli sualdır.",
+      "Şir bürcü 10-cu evi başlayır, buna görə Günəş rolu təmsil edir. Mars müraciət edən şəxsi təmsil edir. Hər ikisini şərh etməzdən əvvəl işə götürən menecerin cavab üçün verdiyi tarixi yoxlayın."
+    ],
+    [
+      "İtirilmiş əşyalar üçün sual astrologiyası",
+      "Ənənəvi itirilmiş əşya nümunəsini araşdırın və praktik axtarış planı qurun. Tətbiq ümumi oxu təklif edir və əşyaların yerini müəyyən edə bilməz.",
+      "Gəzintidən sonra açarları mənzilə qoydum?",
+      "Haradan axtarmağa başlamalıyam?",
+      "Əşyanın sonuncu dəqiq olduğunuz yeri yazın. Sonrakı üç addımı izləyin, istifadə etdiyiniz səthləri və cibləri yoxlayın. Yoxlaya biləcəyiniz sübutlarla başlayın.",
+      "Bu tədris nümunəsində 2-ci ev Oxatan bürcündə başlayır. Onun hökmdarı Jupiter 10-cu evdədir. İş çantası yoxlamaq üçün mümkün bir xatırlatmadır, tətbiq tərəfindən aşkar edilən yer deyil."
+    ],
+    [
+      "Sual astrologiyasında bəli və ya xeyr sualları",
+      "Geniş narahatlığı aydın nəticə və zaman çərçivəsi olan bir suala çevirin. Zəmanətli bəli və ya xeyr olmadan simvolik oxu alın.",
+      "Qeydiyyatım cümə gününə qədər təsdiqlənəcək?",
+      "Bəli kimi nə sayılar?",
+      "Görünən bir hadisəni müəyyən edin. Qeydiyyatı təsdiqləyən e-poçt ödənişin qəbulundan fərqlidir. Mesaj gəlməzsə nə edəcəyinizi əvvəlcədən qərarlaşdırın.",
+      "Universitet kursu üçün 9-cu evi yoxlayın. Bu cədvəldə Mars həmin evdədir. Bu, öz hərəkətlərinizə baxmaq üçün səbəb verir. Yalnız universitet yerinizi təsdiqləyə bilər."
+    ]
+  ],
+  "articles": [
+    [
+      "Mənim keçmişim geri dönəcək? Münasibət sual astrologiyası nümunəsi",
+      "Üç aylıq səssizlikdən sonra mesaj iki sual doğura bilər. Yenidən danışacağıq? Hər ikimiz münasibəti bərpa etmək istəyirik? Burada birincini araşdırırıq.",
+      "İki nəfərlə başlayın",
+      "Cədvəlin solundakı ASC-ni tapın və üfüqi xətt üzrə DSC-yə qədər izləyin. Əks nöqtələr eyni dərəcədədir, 7°47′, Əqrəb və Buğa bürclərində. Ənənəvi hökmdarlıqda bu, sual verən şəxs üçün Mars, keçmiş tərəfdaş üçün Veneranı verir.",
+      "İki sətri ayrıca oxuyun",
+      "Mars 9-cu evdə 14°14′ Şir bürcündədir. Venera 12-ci evdə 1°09′ Əqrəb bürcündədir. Veneranın yanındakı R görünən retrograd hərəkəti göstərir. Geri hərəkəti bir şəxsin geri dönməsi kimi oxumaq cazibədardır. Bu sıçrayış hərəkətin təsvirini niyyət iddiasına çevirir.",
+      "Həqiqətən müşahidə edə biləcəyiniz qarşılıqlı marağın bir əlamətini yazın, məsələn, görüş vaxtı təklif edən cavab. Kimsə məkan istəyibsə, o sərhədi hörmət edin."
+    ],
+    [
+      "İşi alacağam? Müsahibə cədvəlini oxumaq",
+      "Cümə günü son müsahibəni təsəvvür edin. İşə götürən gələn həftə qərar gözləyir. Cədvəli açırsınız və Jupiterin onuncu evdə olduğunu görürsünüz. Təklif gözləmək üçün bu kifayətdirmi?",
+      "İşin hökmdarını tapın",
+      "MC ilə işarələnmiş xəttdən başlayın. O, 15°27′ Şir bürcündədir. Günəş Şiri idarə edir, buna görə Günəş işi təmsil edir. Jupiter 23°13′ Şir bürcündə həmin evi tutur. Evi tutmaq və idarə etmək fərqli rollardır.",
+      "Yoxlamağa dəyər sərhəd",
+      "Mars 14°14′ Şir bürcündə 10-cu evdən cəmi 1°13′ əvvəl düşür. Cədvəl onu həndəsi olaraq 9-cu evdə göstərir. Bəzi oxucular sərhədə yaxın planetləri növbəti evdə şərh edir. Bu, oxunun hansı konvensiyanı istifadə etdiyini soruşmaq üçün yaxşı yerdir.",
+      "Müraciəti təklifdən ayırın. Gözlənilən cavab tarixini qeyd edin və təqib planı qurun. Cədvəl işə götürmə qərarını təsdiqləyə bilməz. Digər müraciətləri açıq saxlayın."
+    ],
+    [
+      "İtmiş açarlar və ikinci ev: sual astrologiyası məşqi",
+      "Qapını açdınız, ərzaqları mətbəxə apardınız və gödəkçənizi dəyişdiniz. Səhərə açarlarınız yoxa çıxdı. Xəritəni açmazdan əvvəl marşrutu yenidən qurun.",
+      "Obyekti izləyin",
+      "Ənənəvi məşqlərdən biri şəxsi əşyaları 2-ci evə aid edir. Buradakı sərhəd 3°27′ Oxatan bürcüdür. Oxatanın hökmdarı Yupiteri 23°13′ Şir bürcündə, 10-cu evdə tapın. Bu əl işi məşqdir. Ask Horary hazırda itmiş əşyalar üçün ümumi oxu verir.",
+      "Fərz etmək əvəzinə ipucunu sınayın",
+      "10-cu ev tez-tez işlə əlaqələndirilir. Açarları iş çantanıza qoymuş ola bilərsinizmi? Hər bölməni bir dəfə yoxlayın. Boş çanta həmin fikri istisna edir. Sadəcə bir simvola görə onu təkrar-təkrar yoxlamağa ehtiyac yoxdur.",
+      "Məkanlar, hərəkətlər və yoxlanılmış yerlərin üç sütunlu siyahısını hazırlayın. Qapını, alış-veriş çantalarını, gödəkçə astarını və paltar səbətini ardıcıllıqla axtarın. Kömək edən şəxsdən nə xatırladıqlarını soruşun."
+    ],
+    [
+      "25 uyğunlaşdıra biləcəyiniz sual astrologiyası nümunəsi",
+      "Faydalı sual bir qərar və ya hadisəni təsvir edir. Tezliklə kimi qeyri-müəyyən sözləri sizin üçün önəmli olan son tarixlə əvəz edin. Aşağıdakı nümunələr uydurmadır. Birini seçin və detalları dəyişdirin.",
+      "Bir fikirdən suala",
+      "Məsələn, bu həftə iş təklifinin gələcəyini soruşmaq nəticəni yoxlamaq üçün yol verir. Nümunə xəritədə Günəş karyera evinə hökm edir. Mövzunu tərəfdaşla dəyişmək eyni səma altında hökmdarı Venera edir.",
+      "Beş qrup beş",
+      "Ən yaxın ifadəni seçin. Əgər layihənizdə iki nəticə və ilə birləşibsə, əvvəlcə həll etməli olduğunuz nəticəni saxlayın.",
+      "Göndərməzdən əvvəl tam adları və şəxsiyyəti müəyyən edən məlumatları silin. Sualı kifayət qədər konkret saxlayın ki, cavabı tanıya biləsiniz."
+    ],
+    [
+      "Sual astrologiyası xəritəsini özünüz necə pulsuz şərh etmək olar",
+      "Bir xəritəni iki dəfə oxuyun. Birinci dəfə şərhi örtün və yalnız təsdiq edə biləcəyiniz qeydləri aparın. İkinci dəfə həmin qeydləri izah ilə müqayisə edin.",
+      "Birinci keçid: qısa qeyd aparın",
+      "Nümunədə Nyu-York və 12:00 UTC-ni yoxlayın. 7°47′ Əqrəb bürcündə 1-ci evi tapın. Onun ənənəvi hökmdarı Marsı yazın. Marsı 14°14′ Şir bürcündə, 9-cu evdə yerləşdirin. İndi bütün çarxı şərh etmədən sual verənin haqqında cümləni yoxlaya bilərsiniz.",
+      "İkinci keçid: iddianı yoxlayın",
+      "Tutaq ki, oxu deyir Mars 10-cu evə hökm edir, çünki MC-yə yaxındır. MC-dəki bürcü yoxlayın. O Şirdir, ona görə də Günəş həmin evə hökm edir. Yaxınlıq təkcə hökmranlığı dəyişmir. Bu sadə yoxlama inandırıcı səslənən səhvi tutar.",
+      "Üç sütun çəkin: müşahidə, konvensiya və şərh. Hər cümləni bir sütuna yerləşdirin. Əgər proqnozlaşdırılan nəticənin müstəqil dəstəyi yoxdursa, onu açıq sual kimi saxlayın."
+    ]
+  ],
+  "questions": [
+    "Bu həftə danışmaq üçün vaxt təyin edə biləcəyikmi?",
+    "Bayramlardan əvvəl şəxsən görüşəcəyik?",
+    "Tərəfdaşım bu il birlikdə yaşamağa razı olacaq?",
+    "Səyahətimdən əvvəl əlaqəni bərpa edəcəyik?",
+    "Köçlə bağlı mübahisəmizi həll edəcəyik?",
+    "İkinci müsahibəyə çatacağam?",
+    "Bu həftə işə götürən tərəfdən xəbər alacağam?",
+    "Şirkət iyunda müqaviləmi yeniləyəcək?",
+    "Transfer üçün müraciətim qəbul olunacaq?",
+    "Növbəti layihəyə rəhbərlik edəcəyəm?",
+    "Ev sahibi müraciətimi qəbul edəcək?",
+    "Açarları bazar ertəsinə qədər alacağam?",
+    "Təmir işləri köçməzdən əvvəl bitəcək?",
+    "İcarə müqaviləm bu yay uzadılacaq?",
+    "İyuldan əvvəl kirayəçi tapacağam?",
+    "Kursa qəbul olunacağam?",
+    "Universitet kreditlərimi qəbul edəcək?",
+    "Axşam dərsinə yer alacağam?",
+    "Tezis təklifim bu semestr təsdiqlənəcək?",
+    "Seminar planlaşdırıldığı kimi keçiriləcək?",
+    "Qatarım görüşdən əvvəl çatacaq?",
+    "Rezervasiyam bu gün təsdiqlənəcək?",
+    "May ayında birlikdə səyahət edəcəyikmi?",
+    "Bağlamam şəhərdən çıxmazdan əvvəl çatacaqmı?",
+    "Qayıdış tariximi dəyişə biləcəyəmmi?"
+  ],
+  "groups": [
+    "Əlaqələr",
+    "İş",
+    "Ev",
+    "Təhsil",
+    "Səyahət"
+  ]
+}

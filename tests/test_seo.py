@@ -5,7 +5,7 @@ from fastapi.testclient import TestClient
 import app as web
 import seo
 import i18n
-from editorial import LIMITED, NEW_SLUGS, ARTICLE_DATES, TIME_LANGS, TIME_PATH
+from editorial import LOCALE_LAUNCH, LIMITED, NEW_SLUGS, ARTICLE_DATES, TIME_LANGS, TIME_PATH
 
 
 def test_root_redirect_preserves_campaign_and_existing_archive():
@@ -54,7 +54,7 @@ def test_sitemap_and_all_public_metadata():
                 expected_date = '2026-12-25' if url.endswith('/horary-calculator') else '2026-12-28'
                 if url.endswith(('/en/horary-calculator','/it/horary-calculator')):
                     expected_date = '2026-12-29'
-                assert entry.find('{*}lastmod').text == expected_date
+                assert entry.find('{*}lastmod').text == max(expected_date, LOCALE_LAUNCH.get(url.split('/')[3], ''))
             expected = LIMITED.get(url.split('/')[-1], i18n.LANGUAGES)
             assert len(entry.findall('{*}link'))==len(expected)+1
             response=c.get(url.removeprefix(seo.BASE))
@@ -88,7 +88,7 @@ def test_new_articles_are_linked_localized_and_structured():
                 assert article['inLanguage']==lang
                 assert article['mainEntityOfPage']==seo.BASE+path
                 assert article['headline'] in text
-                assert ARTICLE_DATES[slug] == article['datePublished']
+                assert max(ARTICLE_DATES[slug], LOCALE_LAUNCH.get(lang,'')) == article['datePublished']
                 assert text.count('<h1>')==1
                 assert 'https://' in text
                 assert 'href="/'+lang+'"' in text

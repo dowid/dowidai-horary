@@ -2,7 +2,7 @@
 import json
 import re
 from html import escape, unescape
-from editorial import RELATIONS, SKY, extra_articles, PRACTICE, TIME_GUIDE, translations, TOOLS, ARTICLE_SLUGS, NEW_SLUGS, ARTICLE_DATES, ARTICLE_UPDATES
+from editorial import LOCALE_LAUNCH, RELATIONS, SKY, extra_articles, PRACTICE, TIME_GUIDE, translations, TOOLS, ARTICLE_SLUGS, NEW_SLUGS, ARTICLE_DATES, ARTICLE_UPDATES
 
 BASE = 'https://www.askhorary.app'
 PATHS = ('', '/about', '/technical', '/articles') + tuple('/articles/'+s for s in ARTICLE_SLUGS) + tuple('/' + slug for slug in TOOLS+SKY+RELATIONS)
@@ -26,6 +26,8 @@ def enhance(html, lang, path, languages=('ru','en')):
     slug = path.removeprefix('/articles/')
     if slug in PRACTICE or slug == TIME_GUIDE or slug in NEW_SLUGS or (lang, slug) in ARTICLE_UPDATES:
         article = {'@context':'https://schema.org', '@type':'Article', 'headline':title.removesuffix(' | Ask Horary'), 'description':description, 'inLanguage':lang, 'datePublished':ARTICLE_DATES.get(slug, '2026-10-23'), 'mainEntityOfPage':url, 'author':{'@type':'Organization','name':'Ask Horary','url':BASE+'/'+lang+'/about'}, 'publisher':{'@type':'Organization','name':'Ask Horary','url':BASE}}
+        if lang in LOCALE_LAUNCH:
+            article['datePublished'] = max(article['datePublished'], LOCALE_LAUNCH[lang])
         if (lang, slug) in ARTICLE_UPDATES:
             article['dateModified'] = ARTICLE_UPDATES[(lang, slug)]
             article['image'] = BASE+'/static/articles/demo-career-chart.svg'
@@ -51,6 +53,8 @@ def sitemap(languages):
             if (lang, path) in {('it','/horary-calculator'),('en','/horary-calculator'),
                                ('it','/planetary-positions'),('en','/planetary-positions'),('es','/planetary-positions')}:
                 date = '2026-12-29'
+            if lang in LOCALE_LAUNCH:
+                date = max(date or '', LOCALE_LAUNCH[lang])
             modified = f'<lastmod>{date}</lastmod>' if date else ''
             rows.append(f'<url><loc>{BASE}/{lang}{path}</loc>{modified}{links}</url>')
     return '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'+''.join(rows)+'</urlset>'

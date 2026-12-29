@@ -13,6 +13,9 @@
     uk:'Щоденник запитань|Що сталося?|Без позначки|Поки невідомо|Сталося|Не сталося|Чи був розбір корисним?|Так|Ні|Збережено|Не вдалося зберегти. Спробуйте ще раз.|Усі запитання|Позначки не видно за публічним посиланням.|Завантаження…|Останні 100 запитань',
     nl:'Vragendagboek|Wat is er gebeurd?|Niet gemarkeerd|Nog onbekend|Gebeurd|Niet gebeurd|Was de duiding nuttig?|Ja|Nee|Opgeslagen|Opslaan mislukt. Probeer opnieuw.|Alle vragen|Je keuzes zijn niet zichtbaar via de openbare link.|Laden…|Laatste 100 vragen',
     cs:'Deník otázek|Co se stalo?|Bez označení|Zatím nevím|Stalo se|Nestalo se|Byl výklad užitečný?|Ano|Ne|Uloženo|Uložení se nezdařilo. Zkuste to znovu.|Všechny otázky|Vaše volby nejsou vidět ve veřejném odkazu.|Načítání…|Posledních 100 otázek',
+    az:"Sual jurnalı|Nə baş verdi?|Qeydsiz|Hələ məlum deyil|Baş verdi|Baş vermədi|Şərh faydalı oldumu?|Bəli|Xeyr|Saxlanıldı|Saxlanmadı. Yenidən cəhd edin.|Bütün suallar|Sizin işarələriniz ictimai keçidlərdən gizlidir.|Yüklənir…|Son 100 sual",
+    el:"Ημερολόγιο ερωτήσεων|Τι συνέβη;|Χωρίς σήμανση|Ακόμα άγνωστο|Συνέβη|Δεν συνέβη|Ήταν χρήσιμη αυτή η ανάγνωση;|Ναι|Όχι|Αποθηκεύτηκε|Δεν ήταν δυνατή η αποθήκευση. Προσπάθησε ξανά.|Όλες οι ερωτήσεις|Οι σημειώσεις σου είναι κρυφές από δημόσιους συνδέσμους.|Φόρτωση…|Τελευταίες 100 ερωτήσεις",
+    ro:"Jurnalul întrebărilor|Ce s-a întâmplat?|Nemarcat|Încă necunoscut|S-a întâmplat|Nu s-a întâmplat|A fost această interpretare utilă?|Da|Nu|Salvat|Nu s-a putut salva. Încearcă din nou.|Toate întrebările|Marcajele tale sunt ascunse din linkurile publice.|Se încarcă…|Ultimele 100 întrebări",
     ja:'質問日記|結果はどうでしたか？|未記入|まだ不明|起きた|起きなかった|解説は役に立ちましたか？|はい|いいえ|保存しました|保存できませんでした。再試行してください。|すべての質問|記録した結果や評価は公開リンクには表示されません。|読み込み中…|最新の100件'
   };
   const s = strings[language].split('|');

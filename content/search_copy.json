@@ -192,5 +192,59 @@
       "恋愛のホラリー占星術｜あの人から連絡は来る？",
       "返信や再会、復縁についての質問例を紹介します。気になることを一つ選び、自分の言葉で質問して、チャートの象徴的な解釈を読んでみましょう。"
     ]
+  },
+  "az": {
+    "": [
+      "Onlayn Sual Astrologiyası: Sual Verin",
+      "Əlaqə, iş və ya itirilmiş əşya haqqında sual verin. Sual anının sual şəhərini daxil edin və süni intellekt şərhini görmək üçün sual astrologiyası qrafikinə baxın."
+    ],
+    "/horary-calculator": [
+      "Pulsuz horar xəritəsi: sualın vaxtı və şəhəri",
+      "Sualın verildiyi vaxtı və şəhəri seçin. Xəritədə 12 evi, planetləri və aspektləri görün. Xəritəni PNG və ya SVG formatında pulsuz endirin."
+    ],
+    "/relationship-horary": [
+      "Əlaqə Sual Astrologiyası: Mənə Mesaj Yazacaq, Yoxsa Görüşəcəyik?",
+      "Cavab, görüş və ya yenidən birləşmə ilə bağlı nümunə sual astrologiyası suallarını araşdırın. Birini seçin və ya simvolik qrafik oxuması üçün öz sualınızı yazın."
+    ],
+    "/planetary-positions": [
+      "Bugünkü Planet Mövqeləri: Bürclər və Dərəcələr",
+      "Planetlər indi haradadır? Günəş, Ay və planetləri bürc və dərəcə ilə yoxlayın, hansılar geriyə hərəkətdədir və növbəti ay aspektlərini tapın."
+    ]
+  },
+  "el": {
+    "": [
+      "Ωριαία Αστρολογία Online: Κάντε μια Ερώτηση",
+      "Ρωτήστε για μια σχέση, μια δουλειά ή ένα χαμένο αντικείμενο. Εισάγετε την πόλη σας για να δείτε έναν ωριαίο χάρτη για τη στιγμή της ερώτησής σας και μια ερμηνεία AI."
+    ],
+    "/horary-calculator": [
+      "Δωρεάν ωριαίος χάρτης χωρίς στοιχεία γέννησης",
+      "Εισάγετε την ώρα και την πόλη της ερώτησής σας για να δείτε τους 12 οίκους, τους πλανήτες και τις όψεις. Αποθηκεύστε δωρεάν σε PNG ή SVG ή ζητήστε προαιρετική ανάγνωση AI."
+    ],
+    "/relationship-horary": [
+      "Ωριαία Σχέσεων: Θα μου στείλουν μήνυμα ή θα με συναντήσουν;",
+      "Εξερευνήστε δείγματα ωριαίων ερωτήσεων για απάντηση, ραντεβού ή επανασύνδεση. Επιλέξτε μία ή γράψτε τη δική σας για συμβολική ανάγνωση χάρτη."
+    ],
+    "/planetary-positions": [
+      "Θέσεις πλανητών σήμερα: Ζώδια και μοίρες",
+      "Πού βρίσκονται οι πλανήτες τώρα; Ελέγξτε τον Ήλιο, τη Σελήνη και τους πλανήτες ανά ζώδιο και μοίρα, δείτε ποιοι είναι ανάδρομοι και βρείτε τις επόμενες σεληνιακές όψεις."
+    ]
+  },
+  "ro": {
+    "": [
+      "Astrologie Orară Online: Pune o întrebare",
+      "Întreabă despre o relație, un job sau un obiect pierdut. Introdu orașul tău pentru a vedea o hartă orară pentru momentul întrebării și o interpretare AI."
+    ],
+    "/horary-calculator": [
+      "Calculator de astrologie orară fără date de naștere",
+      "Introdu ora și orașul întrebării pentru a vedea cele 12 case, planetele și aspectele. Salvează gratuit un PNG sau SVG, sau solicită o interpretare AI opțională."
+    ],
+    "/relationship-horary": [
+      "Astrologie Orară pentru Relații: Îmi va scrie sau mă va întâlni?",
+      "Explorează întrebări orare exemplu despre un răspuns, o întâlnire sau împăcare. Alege una sau scrie-ți propria întrebare pentru o interpretare simbolică a hărții."
+    ],
+    "/planetary-positions": [
+      "Pozițiile planetare astăzi: semne și grade",
+      "Unde sunt planetele acum? Verifică Soarele, Luna și planetele după semnul zodiacal și grad, vezi care sunt retrograde și află următoarele aspecte lunare."
+    ]
   }
 }

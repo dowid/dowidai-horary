@@ -11,3 +11,6 @@ uk|Ще приклади запитань|Чи запропонують мені
 nl|Meer voorbeeldvragen|Krijg ik dit kwartaal promotie?|Krijg ik mijn borg voor vrijdag terug?|Tekenen we in juni het huurcontract voor dit appartement?|Heb ik mijn portemonnee thuis laten liggen?
 cs|Další příklady otázek|Povýší mě v tomto čtvrtletí?|Vrátí mi kauci do pátku?|Podepíšeme v červnu nájemní smlouvu na tento byt?|Zůstala moje peněženka doma?
 ja|ほかの質問例|今四半期に昇進できますか？|金曜日までに敷金は戻ってきますか？|6月にこの部屋の賃貸契約を結べますか？|財布を家に置いてきましたか？
+az|Daha çox nümunə suallar|Bu dörddəbirdə təbliğat alacağam?|Cümə gününə qədər depozitimi geri alacağam?|İyunda bu mənzilin icarə müqaviləsini imzalayacağıq?|Pulqabımı evdə qoydummu?
+el|Περισσότερες δείγματα ερωτήσεων|Θα πάρω προαγωγή αυτό το τρίμηνο;|Θα πάρω πίσω την προκαταβολή μου μέχρι την Παρασκευή;|Θα υπογράψουμε το μισθωτήριο για αυτό το διαμέρισμα τον Ιούνιο;|Άφησα το πορτοφόλι μου στο σπίτι;
+ro|Mai multe întrebări exemplu|Voi primi o promovare în acest trimestru?|Voi primi înapoi avansul până vineri?|Vom semna contractul pentru acest apartament în iunie?|Am uitat portofelul acasă?
