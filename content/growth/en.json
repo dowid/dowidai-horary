@@ -1,0 +1,209 @@
+{
+  "ui": [
+    "Yesterday",
+    "Today",
+    "Tomorrow",
+    "Date and time",
+    "Local time",
+    "Show positions",
+    "Retrograde",
+    "Direct",
+    "Select a planet on the wheel to see its position. Degrees refer to the tropical zodiac. The interpretations below are symbolic.",
+    "Worked example",
+    "Try this question",
+    "Ask a horary question",
+    "Moon phase today",
+    "Approximate illuminated fraction based on the angle between the Moon and the Sun in the zodiac.",
+    "Waxing",
+    "Waning",
+    "Retrograde planets today",
+    "Which planets appear to move backwards? Check their signs and daily motion, or compare another date.",
+    "Planetary positions today: live zodiac wheel and degrees",
+    "See the current sign, degree and daily motion of each planet. Compare yesterday and tomorrow in your time zone.",
+    "Love compatibility by birth chart",
+    "Moon without major aspects until the next sign change",
+    "Choose a time that exists in your time zone.",
+    "Daily motion in degrees",
+    "Mercury retrograde calendar 2027",
+    "See all planetary positions",
+    "No planets are retrograde at this time.",
+    "Today in the sky",
+    "Check the chart",
+    "A question to try",
+    "New moon",
+    "Waxing crescent",
+    "First quarter",
+    "Waxing gibbous",
+    "Full moon",
+    "Waning gibbous",
+    "Last quarter",
+    "Waning crescent"
+  ],
+  "planets": [
+    [
+      "Sun sign today",
+      "The Sun marks the annual cycle. In a symbolic reading, ask which goal deserves your attention. Compare the same time tomorrow to see how far the Sun moves."
+    ],
+    [
+      "Moon sign today",
+      "The Moon changes signs quickly. Compare two times on the same date before drawing conclusions about its sign. A sign change and a change of phase are separate events."
+    ],
+    [
+      "Mercury sign today",
+      "Mercury is associated with messages and decisions. Compare its daily motion on nearby dates. A minus sign means apparent backward motion, not a failed conversation."
+    ],
+    [
+      "Venus sign today",
+      "Venus is associated with affection and values. Use it to reflect on what you enjoy sharing. A placement cannot confirm how another person feels."
+    ],
+    [
+      "Mars sign today",
+      "Mars is associated with action and conflict. Ask which step is yours to take. Check the daily motion before assuming Mars is moving toward a particular degree."
+    ],
+    [
+      "Jupiter sign today",
+      "Jupiter is associated with growth. Compare dates a month apart to see how slowly it travels. A long stay in a sign is shared by many people."
+    ],
+    [
+      "Saturn sign today",
+      "Saturn is associated with boundaries and commitments. Compare the same date next year. Notice how much less ground Saturn covers than the Sun."
+    ],
+    [
+      "Uranus sign today",
+      "Uranus is associated with disruption in modern astrology. It moves slowly, so compare different years. Its sign alone says little about a particular day."
+    ],
+    [
+      "Neptune sign today",
+      "Neptune is associated with imagination in modern astrology. Watch how small changes in degree accumulate over months. Separate what you imagine from what you can check."
+    ],
+    [
+      "Pluto sign today",
+      "Pluto is associated with long changes in modern astrology. Near a sign boundary it can cross the same degree several times. Compare the direction on different dates."
+    ]
+  ],
+  "relations": [
+    [
+      "Does my ex still love me?",
+      "A familiar gesture can bring back hope. Separate what happened from what you wish it meant.",
+      "Will my ex ask to discuss our relationship this month?"
+    ],
+    [
+      "Is he seeing someone else?",
+      "A chart cannot establish infidelity. If you need clarity, choose a question about an agreement you can discuss together.",
+      "Will we talk about exclusivity when we meet this week?"
+    ],
+    [
+      "Should I text him first?",
+      "Consider what you want from the exchange and whether contact is welcome. Respect any request for space.",
+      "If I send one invitation today, will we agree on a time to meet by Friday?"
+    ]
+  ],
+  "cases": [
+    [
+      "He remembers your birthday but rarely makes plans. Instead of treating one greeting as proof of love, choose a gesture that requires follow-through.",
+      "Will he arrange our next date this week?"
+    ],
+    [
+      "You sent a message at noon. Decide whether an emoji counts before checking your phone. If you mean a written reply, a reaction alone leaves the question open.",
+      "Will he text me today before midnight my time?"
+    ],
+    [
+      "When will I meet my soulmate? Start with a meeting you could recognize. If you are going to a gathering, decide what would count as a real connection.",
+      "Will I meet someone at the gathering this weekend and exchange numbers?"
+    ],
+    [
+      "Will we get back together? A coffee after a breakup may be friendly. A decision to start dating again would answer a different question.",
+      "Will we both agree to try dating again this month?"
+    ],
+    [
+      "Will my ex come back this month? Decide whether you mean getting in touch or restarting the relationship. Record those outcomes separately.",
+      "Will my ex invite me to meet in person this month?"
+    ],
+    [
+      "You have spoken about a wedding but have no date. Choosing a venue together is a smaller step you can check without guessing a wedding year.",
+      "Will we visit a wedding venue together before next month?"
+    ],
+    [
+      "Is he thinking about me right now? A story view cannot tell you why someone opened it. Choose a sign of initiative you can actually observe.",
+      "Will he start a conversation this weekend?"
+    ],
+    [
+      "You have discussed moving. A shared search for an apartment gives you something more concrete to review than a general hope about the future.",
+      "Will we view an apartment together this month?"
+    ],
+    [
+      "An ex sends a song you both liked. It may bring back memories without being an invitation to reunite. Look for a direct request to talk.",
+      "Will my ex suggest a call about us by Sunday?"
+    ],
+    [
+      "A change in weekend plans has several possible explanations. A useful next step is to ask what each of you understands by being exclusive.",
+      "Will we agree on what exclusivity means to us this week?"
+    ],
+    [
+      "You want to suggest coffee. If contact is welcome, choose one straightforward invitation and decide how long you are comfortable waiting.",
+      "If I ask today, will he suggest a day for coffee this week?"
+    ]
+  ],
+  "articles": {
+    "how-to-read-horary-chart": [
+      "How to read a horary chart step by step",
+      "Start by writing down the event that would settle your question. Then open the chart and read the sign on the first house.",
+      "Suppose the first house starts in Scorpio and the seventh in Taurus. In traditional horary you would follow Mars for yourself and Venus for the other person. Find each symbol and note its degree before looking for a connection.",
+      "If the two are approaching a major aspect, check whether either changes sign or reverses direction first. A line on the wheel alone cannot tell you which event comes next."
+    ],
+    "lost-keys-horary": [
+      "How to look for a lost object with horary astrology",
+      "Reconstruct your last confirmed sighting before opening the chart. Write down which places you have already checked.",
+      "Imagine you put down a bag after getting home. For personal belongings, find the ruler of the second house. If it falls in the fourth, a traditional association with home might prompt you to revisit the entrance.",
+      "Turn that association into a short search list. Empty every pocket, lift the bag lining and check the shelf where you dropped the mail. Record where the item actually turned up, even if that contradicts the reading."
+    ],
+    "mercury-retrograde-explained": [
+      "What does Mercury retrograde actually mean?",
+      "Compare the degree at the same hour on consecutive days. Within one sign, a move from 12°10′ to 11°55′ is a decrease of 15 minutes of arc.",
+      "Near a boundary, read the sign too. Moving from 29° Pisces to 0° Aries is forward motion even though the displayed number drops. Use the signed daily speed to check the direction.",
+      "If a message goes missing, verify the address and delivery status. The apparent motion gives you a date to compare, but cannot diagnose what happened to a message."
+    ],
+    "evidence": [
+      "How accurate is horary astrology?",
+      "A successful anecdote gives no estimate of accuracy. For a personal check, write one observable outcome, a deadline and your interpretation before anything happens.",
+      "Suppose you expect a reply by Friday. A reply on Saturday is a miss under that rule. Keep misses and unclear cases alongside successes, without moving the deadline.",
+      "Compare the record with a simple baseline such as how often this person usually replies within that time. A small personal diary can expose hindsight bias, but cannot establish predictive accuracy."
+    ],
+    "horary-vs-tarot": [
+      "Horary astrology vs tarot: what is the difference?",
+      "Take one question, “Will we meet on Friday?” A horary reader starts with a chart for a time and place. A tarot reader might draw cards for the situation, an obstacle and a possible next step.",
+      "What can you reproduce?",
+      "With the same time, coordinates and house system, two readers can calculate the same chart. They may still disagree about which planet represents the meeting. With cards, record the deck, spread, order and orientation to preserve the original draw.",
+      "How would you compare two readings?",
+      "Write down each interpretation before Friday. “We will meet” is a claim you can check. “I should confirm the time” is a suggestion you can act on. Keep those two types of statement separate.",
+      "If you prefer a calculation you can inspect, open the chart. If you use either method for reflection, let the other person confirm the plan. Neither method speaks for them."
+    ],
+    "void-of-course-moon-meaning": [
+      "What is a void of course Moon?",
+      "In this calendar the interval begins after the Moon’s final exact major aspect to a traditional planet in its current sign. It ends when the Moon enters the next sign.",
+      "Which aspects count here?",
+      "We check conjunctions, sextiles, squares, trines and oppositions with the Sun, Mercury, Venus, Mars, Jupiter and Saturn. If there is no such aspect during the sign, the whole passage is marked. Other calendars may use different bodies or rules.",
+      "How to read a window across midnight",
+      "Imagine a final trine at 23:40 and a sign change at 02:10 the next morning. The interval lasts two and a half hours. At 01:00 it is still in progress even if the first date is no longer visible.",
+      "Check both dates in the same time zone. The label describes a gap between aspects. It gives no evidence that work started during the interval will fail."
+    ],
+    "will-they-contact-me": [
+      "Can astrology predict when someone will contact you?",
+      "A chart cannot guarantee a message. It can help you notice which event you are waiting for. A first message, a reply and an invitation may arrive on different days.",
+      "What would count as contact?",
+      "Suppose you asked a friend to call. On Tuesday they like a photo, on Wednesday they send a text and on Friday they call. If you wrote down “a call by Thursday”, the deadline passed without the event.",
+      "Why degrees are not a clock",
+      "A reader might see two degrees between a planet and an exact aspect. Choosing hours, days or weeks after the message arrives makes almost any result seem to fit. Write the unit and reason first, or leave the timing open.",
+      "Pick one deadline that makes sense for your situation. If someone has asked for space, respect it regardless of the reading."
+    ],
+    "horary-houses": [
+      "The twelve houses in horary astrology with examples",
+      "The same conversation can involve several houses. Choose the subject before looking at planetary positions, so that a striking symbol does not change the question.",
+      "Which house describes the subject?",
+      "Start with the first for the person asking. The second covers personal possessions, the third messages and siblings, the fourth home and the fifth children and recreation. The sixth often describes daily duties or small pets.",
+      "Where is the other person?",
+      "The seventh often represents a partner or the other party to an agreement. The eighth can describe their resources. The ninth covers long journeys and higher study, the tenth career, the eleventh friends and the twelfth hidden matters.",
+      "For “Will my friend return my camera?”, mark yourself with the first, the camera with the second and the friend with the eleventh. For “Will the buyer pay?”, the buyer is the seventh and their funds the eighth. Note your choice before interpreting any aspect."
+    ]
+  }
+}

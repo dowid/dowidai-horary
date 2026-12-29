@@ -1,0 +1,209 @@
+{
+  "ui": [
+    "Dün",
+    "Bugün",
+    "Yarın",
+    "Tarih ve saat",
+    "Yerel saat",
+    "Pozisyonları göster",
+    "Retrograd",
+    "Direkt",
+    "Pozisyonunu görmek için çark üzerindeki bir gezegeni seçin. Dereceler tropikal burca göre belirtilmiştir. Aşağıdaki yorumlar semboliktir.",
+    "Çalışılmış örnek",
+    "Bu soruyu deneyin",
+    "Bir soru astrolojisi sorusu sorun",
+    "Bugünün ay evresi",
+    "Ay ile Güneş arasındaki burç açısına göre yaklaşık aydınlanma oranı.",
+    "Büyüyen",
+    "Azalan",
+    "Bugün retrograd gezegenler",
+    "Hangi gezegenler geriye doğru hareket ediyor gibi görünüyor? Burçlarını ve günlük hareketlerini kontrol edin veya başka bir tarih ile karşılaştırın.",
+    "Bugünün gezegen pozisyonları: canlı burç çarkı ve dereceler",
+    "Her gezegenin mevcut burcunu, derecesini ve günlük hareketini görün. Saat diliminizde dün ve yarını karşılaştırın.",
+    "Doğum haritasına göre aşk uyumu",
+    "Bir sonraki burç değişimine kadar önemli açı yapmayan Ay",
+    "Saat diliminizde var olan bir zamanı seçin.",
+    "Günlük hareket (derece cinsinden)",
+    "2027 Merkür retrograd takvimi",
+    "Tüm gezegen pozisyonlarını gör",
+    "Bu anda retrograd olan gezegen yok.",
+    "Bugün gökyüzünde",
+    "Haritayı kontrol et",
+    "Denenecek bir soru",
+    "Yeni ay",
+    "Hilal",
+    "İlk dördün",
+    "Şişkin ay",
+    "Dolunay",
+    "Azalan şişkin ay",
+    "Son dördün",
+    "Azalan hilal"
+  ],
+  "planets": [
+    [
+      "Bugünün Güneş burcu",
+      "Güneş yıllık döngüyü işaret eder. Sembolik bir okumada hangi hedefin dikkatinizi hak ettiğini sorun. Güneşin ne kadar ilerlediğini görmek için aynı saatte yarını karşılaştırın."
+    ],
+    [
+      "Bugünün Ay burcu",
+      "Ay burç değişimini hızlı yapar. Sonuç çıkarmadan önce aynı tarihte iki farklı zamanı karşılaştırın. Burç değişimi ve evre değişimi ayrı olaylardır."
+    ],
+    [
+      "Bugünün Merkür burcu",
+      "Merkür mesajlar ve kararlarla ilişkilidir. Yakın tarihlerdeki günlük hareketini karşılaştırın. Eksi işareti görünürde geriye hareketi gösterir, başarısız bir konuşma değil."
+    ],
+    [
+      "Bugünün Venüs burcu",
+      "Venüs sevgi ve değerlerle ilişkilidir. Paylaşmaktan hoşlandıklarınızı düşünmek için kullanın. Bir yerleşim, başka bir kişinin nasıl hissettiğini kesin olarak gösteremez."
+    ],
+    [
+      "Bugünün Mars burcu",
+      "Mars eylem ve çatışmayla ilişkilidir. Hangi adımı atmanız gerektiğini sorun. Mars’ın belirli bir dereceye doğru hareket ettiğini varsaymadan önce günlük hareketi kontrol edin."
+    ],
+    [
+      "Bugünün Jüpiter burcu",
+      "Jüpiter büyümeyle ilişkilidir. Yavaş hareket ettiğini görmek için bir ay arayla tarihleri karşılaştırın. Bir burçta uzun süre kalması birçok kişiyle paylaşılır."
+    ],
+    [
+      "Bugünün Satürn burcu",
+      "Satürn sınırlar ve taahhütlerle ilişkilidir. Gelecek yıl aynı tarihi karşılaştırın. Satürn’ün Güneş’ten ne kadar daha az yol kat ettiğine dikkat edin."
+    ],
+    [
+      "Bugünün Uranüs burcu",
+      "Uranüs modern astrolojide bozulmayla ilişkilidir. Yavaş hareket eder, bu yüzden farklı yılları karşılaştırın. Sadece burcu belirli bir gün hakkında çok az şey söyler."
+    ],
+    [
+      "Bugünün Neptün burcu",
+      "Neptün modern astrolojide hayal gücüyle ilişkilidir. Derecedeki küçük değişikliklerin aylar içinde nasıl biriktiğine dikkat edin. Hayal ettiklerinizi kontrol edebildiklerinizden ayırın."
+    ],
+    [
+      "Bugünün Plüton burcu",
+      "Plüton modern astrolojide uzun süreli değişimlerle ilişkilidir. Bir burç sınırına yakınken aynı dereceyi birkaç kez geçebilir. Farklı tarihlerde yönünü karşılaştırın."
+    ]
+  ],
+  "relations": [
+    [
+      "Eski sevgilim hala beni seviyor mu?",
+      "Tanıdık bir jest umut getirebilir. Olanları, olmasını istediğiniz şeyden ayırın.",
+      "Eski sevgilim bu ay ilişkimizi konuşmak isteyecek mi?"
+    ],
+    [
+      "Başka biriyle mi görüşüyor?",
+      "Bir harita sadakatsizliği kesin olarak gösteremez. Netlik gerekiyorsa, birlikte tartışabileceğiniz bir anlaşmayla ilgili bir soru seçin.",
+      "Bu hafta buluştuğumuzda münhasırlığı konuşacak mıyız?"
+    ],
+    [
+      "Önce ben mesaj atmalı mıyım?",
+      "Değiş tokuştan ne istediğinizi ve iletişimin hoş karşılanıp karşılanmadığını düşünün. Herhangi bir alan talebine saygı gösterin.",
+      "Bugün bir davet gönderirsem, Cuma’ya kadar buluşma zamanında anlaşır mıyız?"
+    ]
+  ],
+  "cases": [
+    [
+      "Doğum gününüzü hatırlıyor ama nadiren plan yapıyor. Bir selamı sevgi kanıtı olarak görmek yerine, takip gerektiren bir jest seçin.",
+      "Bu hafta bir sonraki buluşmamızı o ayarlayacak mı?"
+    ],
+    [
+      "Öğle vakti bir mesaj gönderdiniz. Telefonunuzu kontrol etmeden önce bir emoji sayılıp sayılmayacağına karar verin. Yazılı bir yanıtı kastediyorsanız, sadece tepki soruyu açık bırakır.",
+      "Bugün gece yarısından önce bana mesaj atacak mı?"
+    ],
+    [
+      "Ruh eşimle ne zaman tanışacağım? Tanıyabileceğiniz bir buluşmayla başlayın. Bir toplantıya gidiyorsanız, gerçek bir bağlantı sayılacak şeyi belirleyin.",
+      "Bu hafta sonu toplantıda biriyle tanışıp numara alışverişi yapacak mıyım?"
+    ],
+    [
+      "Tekrar bir araya gelecek miyiz? Ayrılıktan sonra bir kahve dostane olabilir. Yeniden çıkmaya başlama kararı farklı bir soruyu yanıtlar.",
+      "Bu ay ikimiz de tekrar çıkmayı denemeyi kabul edecek miyiz?"
+    ],
+    [
+      "Eski sevgilim bu ay geri gelecek mi? Temas kurmayı mı yoksa ilişkiyi yeniden başlatmayı mı kastettiğinize karar verin. Bu sonuçları ayrı ayrı kaydedin.",
+      "Eski sevgilim bu ay yüz yüze buluşmaya davet edecek mi?"
+    ],
+    [
+      "Düğün hakkında konuştunuz ama tarih yok. Bir mekan seçmek, düğün yılını tahmin etmeden kontrol edebileceğiniz daha küçük bir adımdır.",
+      "Gelecek aydan önce birlikte bir düğün mekanı ziyaret edecek miyiz?"
+    ],
+    [
+      "Şu anda beni düşünüyor mu? Bir hikaye görüntüsü neden açıldığını söyleyemez. Gerçekten gözlemleyebileceğiniz bir inisiyatif işareti seçin.",
+      "Bu hafta sonu bir konuşma başlatacak mı?"
+    ],
+    [
+      "Taşınmayı konuştunuz. Ortak bir daire arayışı, geleceğe dair genel bir umuttan daha somut bir şeyi gözden geçirmenizi sağlar.",
+      "Bu ay birlikte bir daireyi gezecek miyiz?"
+    ],
+    [
+      "Eski sevgiliniz ikinizin de sevdiği bir şarkıyı gönderdi. Bu, yeniden birleşme daveti olmadan anıları geri getirebilir. Konuşma için doğrudan bir istek arayın.",
+      "Eski sevgilim Pazar gününe kadar bizimle ilgili bir telefon görüşmesi önerecek mi?"
+    ],
+    [
+      "Hafta sonu planlarındaki bir değişikliğin birkaç olası açıklaması vardır. Faydalı bir sonraki adım, her birinizin ’özel olmak’ kavramını nasıl anladığını sormaktır.",
+      "Bu hafta bizim için özel olmanın ne anlama geldiği konusunda anlaşacak mıyız?"
+    ],
+    [
+      "Kahve teklif etmek istiyorsunuz. Eğer iletişim hoş karşılanıyorsa, tek ve net bir davet seçin ve ne kadar beklemek istediğinize karar verin.",
+      "Bugün sorarsam, bu hafta için kahve içmek üzere bir gün önerecek mi?"
+    ]
+  ],
+  "articles": {
+    "how-to-read-horary-chart": [
+      "Bir soru astrolojisi haritası nasıl adım adım okunur",
+      "Sorunuzu çözecek olayı yazmakla başlayın. Sonra haritayı açın ve birinci evdeki burcu okuyun.",
+      "Birinci evin Akrep’te, yedinci evin Boğa’da başladığını varsayalım. Geleneksel soru astrolojisinde kendiniz için Mars’ı, diğer kişi için Venüs’ü takip edersiniz. Her sembolü bulun ve bağlantı aramadan önce derecesini not edin.",
+      "İkisi büyük bir açıya yaklaşırken, herhangi birinin önce burç değiştirip değiştirmediğini veya yönünü tersine çevirip çevirmediğini kontrol edin. Çark üzerindeki bir çizgi tek başına hangi olayın önce geldiğini söyleyemez."
+    ],
+    "lost-keys-horary": [
+      "Soru astrolojisi ile kayıp bir nesne nasıl bulunur",
+      "Haritayı açmadan önce son teyit edilmiş görüşünüzü yeniden oluşturun. Zaten kontrol ettiğiniz yerleri yazın.",
+      "Eve geldikten sonra bir çanta bıraktığınızı hayal edin. Kişisel eşyalar için ikinci evin yöneticisini bulun. Eğer dördüncü evdeyse, evle geleneksel bir bağlantı sizi giriş kapısını tekrar kontrol etmeye yönlendirebilir.",
+      "Bu bağlantıyı kısa bir arama listesine dönüştürün. Her cebinizi boşaltın, çanta astarını kaldırın ve postayı bıraktığınız rafı kontrol edin. Nesnenin gerçekten nerede bulunduğunu, okumayla çelişse bile kaydedin."
+    ],
+    "mercury-retrograde-explained": [
+      "Merkür retrosu aslında ne anlama gelir?",
+      "Ardışık günlerde aynı saatteki dereceyi karşılaştırın. Bir burç içinde, 12°10′’dan 11°55′’e hareket 15 yay dakikası azalmadır.",
+      "Bir sınır yakınında burcu da okuyun. 29° Balık’tan 0° Koç’a geçiş, gösterilen sayı düşse de ileri harekettir. Yönü kontrol etmek için işaretli günlük hızı kullanın.",
+      "Bir mesaj kaybolursa, adresi ve teslim durumunu doğrulayın. Görünür hareket size karşılaştırma için bir tarih verir, ancak mesajın ne olduğunu teşhis edemez."
+    ],
+    "evidence": [
+      "Soru astrolojisi ne kadar doğrudur?",
+      "Başarılı bir anekdot doğruluk hakkında bir tahmin vermez. Kişisel bir kontrol için, herhangi bir şey olmadan önce gözlemlenebilir bir sonucu, son tarihi ve yorumunuzu yazın.",
+      "Cuma’ya kadar yanıt beklediğinizi varsayın. Cumartesi gelen yanıt bu kurala göre kaçırmadır. Kaçırmaları ve belirsiz durumları başarıların yanında tutun, son tarihi değiştirmeden.",
+      "Kaydı, bu kişinin genellikle bu süre içinde ne sıklıkla yanıt verdiği gibi basit bir temel ile karşılaştırın. Küçük bir kişisel günlük geriye dönük yanlılığı ortaya çıkarabilir, ancak tahmin doğruluğunu kanıtlayamaz."
+    ],
+    "horary-vs-tarot": [
+      "Soru astrolojisi ile tarot arasındaki fark nedir?",
+      "Bir soru alın, “Cuma günü buluşacak mıyız?” Bir soru astrolojisi okuyucusu zaman ve yer için bir harita ile başlar. Bir tarot okuyucusu durumu, engeli ve olası bir sonraki adımı temsil eden kartlar çekebilir.",
+      "Neyi yeniden üretebilirsiniz?",
+      "Aynı zaman, koordinatlar ve ev sistemi ile iki okuyucu aynı haritayı hesaplayabilir. Yine de hangi gezegenin buluşmayı temsil ettiği konusunda anlaşamayabilirler. Kartlarda, orijinal çekilişi korumak için desteyi, açılımı, sıralamayı ve yönü kaydedin.",
+      "İki yorumu nasıl karşılaştırırsınız?",
+      "Her yorumu Cuma’dan önce yazın. “Buluşacağız” kontrol edebileceğiniz bir iddiadır. “Zamanı onaylamalıyım” ise harekete geçebileceğiniz bir öneridir. Bu iki tür ifadeyi ayrı tutun.",
+      "İnceleyebileceğiniz bir hesaplamayı tercih ediyorsanız, haritayı açın. Yansıtma için her iki yöntemi kullanıyorsanız, diğer kişinin planı onaylamasını sağlayın. Hiçbir yöntem onlar adına konuşmaz."
+    ],
+    "void-of-course-moon-meaning": [
+      "Boşlukta Ay (void of course Moon) nedir?",
+      "Bu takvimde aralık, Ay’ın mevcut burcunda geleneksel bir gezegene yaptığı son kesin büyük açının ardından başlar. Ay bir sonraki burca girdiğinde sona erer.",
+      "Burada hangi açılar sayılır?",
+      "Güneş, Merkür, Venüs, Mars, Jüpiter ve Satürn ile kavuşum, sekstil, kare, üçgen ve karşıtlık açılarını kontrol ederiz. Burç süresince böyle bir açı yoksa, tüm geçiş işaretlenir. Diğer takvimler farklı gök cisimleri veya kurallar kullanabilir.",
+      "Gece yarısını aşan bir zaman aralığı nasıl okunur?",
+      "23:40’ta son bir üçgen açı ve ertesi sabah 02:10’da burç değişimi olduğunu hayal edin. Aralık iki buçuk saat sürer. 01:00’de, ilk tarih görünmese bile süreç devam etmektedir.",
+      "Her iki tarihi de aynı saat diliminde kontrol edin. Etiket, açılar arasındaki boşluğu tanımlar. Aralıkta başlayan işin başarısız olacağına dair bir kanıt vermez."
+    ],
+    "will-they-contact-me": [
+      "Astroloji birinin ne zaman sizinle iletişime geçeceğini tahmin edebilir mi?",
+      "Bir harita mesaj garantisi veremez. Hangi olayı beklediğinizi fark etmenize yardımcı olabilir. İlk mesaj, yanıt ve davet farklı günlerde gelebilir.",
+      "İletişim olarak ne sayılır?",
+      "Diyelim ki bir arkadaşınızdan aramasını istediniz. Salı günü bir fotoğrafı beğendi, Çarşamba mesaj gönderdi, Cuma aradı. \"Perşembe’ye kadar bir arama\" yazdıysanız, süre doldu ve olay gerçekleşmedi.",
+      "Dereceler neden saat değildir?",
+      "Bir okuyucu, bir gezegen ile kesin açı arasında iki derece görebilir. Mesajdan sonra saat, gün veya hafta seçmek hemen her sonucu uydurur gibi gösterir. Önce birim ve nedeni yazın veya zamanı açık bırakın.",
+      "Durumunuza uygun tek bir son tarih seçin. Birisi mesafe istedi ise, okumaya bakmaksızın saygı gösterin."
+    ],
+    "horary-houses": [
+      "Soru astrolojisinde on iki ev ve örnekleri",
+      "Aynı konuşma birkaç evi içerebilir. Gezegen pozisyonlarına bakmadan önce konuyu seçin, böylece dikkat çekici bir sembol soruyu değiştirmez.",
+      "Konu hangi evle tanımlanır?",
+      "Soran kişi için birinci evle başlayın. İkinci ev kişisel mülkiyeti, üçüncü mesajları ve kardeşleri, dördüncü evi ev ve beşinciyi çocuklar ve eğlenceyi kapsar. Altıncı ev genellikle günlük görevler veya küçük evcil hayvanları anlatır.",
+      "Diğer kişi nerede?",
+      "Yedinci ev genellikle bir partneri veya anlaşmadaki diğer tarafı temsil eder. Sekizinci ev onların kaynaklarını anlatabilir. Dokuzuncu uzun yolculukları ve yüksek öğrenimi, onuncu kariyeri, on birinci arkadaşları ve on ikinci gizli işleri kapsar.",
+      "\"Arkadaşım kameramı geri verecek mi?\" sorusunda kendinizi birinci evle, kamerayı ikinci evle ve arkadaşı on birinci evle işaretleyin. \"Alıcı ödeyecek mi?\" sorusunda alıcı yedinci ev ve parası sekizinci evdir. Herhangi bir açı yorumlamadan önce seçiminizi not edin."
+    ]
+  }
+}

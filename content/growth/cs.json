@@ -1,0 +1,209 @@
+{
+  "ui": [
+    "Včera",
+    "Dnes",
+    "Zítra",
+    "Datum a čas",
+    "Místní čas",
+    "Zobrazit pozice",
+    "Retrográdní",
+    "Přímý",
+    "Vyberte planetu na kole, abyste viděli její pozici. Stupně se vztahují k tropickému zvěrokruhu. Níže uvedené interpretace jsou symbolické.",
+    "Pracovní příklad",
+    "Vyzkoušejte tuto otázku",
+    "Zeptejte se horární otázku",
+    "Fáze Měsíce dnes",
+    "Přibližný osvětlený zlomek založený na úhlu mezi Měsícem a Sluncem ve zvěrokruhu.",
+    "Dorůstající",
+    "Couvající",
+    "Retrográdní planety dnes",
+    "Které planety se zdají pohybovat zpět? Zkontrolujte jejich znamení a denní pohyb, nebo porovnejte jiné datum.",
+    "Planetární pozice dnes: živé zvěrokruhové kolo a stupně",
+    "Podívejte se na aktuální znamení, stupeň a denní pohyb každé planety. Porovnejte včerejšek a zítřek ve vašem časovém pásmu.",
+    "Láska a kompatibilita podle narození",
+    "Měsíc bez hlavních aspektů až do další změny znamení",
+    "Vyberte čas, který existuje ve vašem časovém pásmu.",
+    "Denní pohyb ve stupních",
+    "Kalendář retrográdního Merkura 2027",
+    "Zobrazit všechny planetární pozice",
+    "V tuto chvíli nejsou žádné planety retrográdní.",
+    "Dnes na obloze",
+    "Zkontrolujte horoskop",
+    "Otázka k vyzkoušení",
+    "Nov",
+    "Dorůstající srpek",
+    "První čtvrt",
+    "Dorůstající Měsíc před úplňkem",
+    "Úplněk",
+    "Ubývající Měsíc po úplňku",
+    "Poslední čtvrt",
+    "Couvající srpek"
+  ],
+  "planets": [
+    [
+      "Sluneční znamení dnes",
+      "Slunce označuje roční cyklus. V symbolickém výkladu se zeptejte, který cíl si zaslouží vaši pozornost. Porovnejte stejný čas zítra, abyste viděli, jak daleko Slunce postoupí."
+    ],
+    [
+      "Měsíční znamení dnes",
+      "Měsíc rychle mění znamení. Porovnejte dva časy ve stejný den, než vyvodíte závěry o jeho znamení. Změna znamení a změna fáze jsou samostatné události."
+    ],
+    [
+      "Merkurovo znamení dnes",
+      "Merkur je spojen se zprávami a rozhodnutími. Porovnejte jeho denní pohyb v blízkých datech. Záporné znaménko znamená zdánlivý zpětný pohyb, nikoli neúspěšný rozhovor."
+    ],
+    [
+      "Venuše ve znamení dnes",
+      "Venuše je spojována s náklonností a hodnotami. Použijte ji k zamyšlení nad tím, co rádi sdílíte. Postavení nemůže potvrdit, jak se cítí druhá osoba."
+    ],
+    [
+      "Mars dnes ve znamení",
+      "Mars je spojován s akcí a konfliktem. Zeptejte se, jaký krok je váš. Předpokládejte denní pohyb, než budete předpokládat, že Mars směřuje k určitému stupni."
+    ],
+    [
+      "Jupiter dnes ve znamení",
+      "Jupiter je spojován s růstem. Porovnejte data vzdálená měsíc, abyste viděli, jak pomalu putuje. Dlouhý pobyt ve znamení sdílí mnoho lidí."
+    ],
+    [
+      "Saturn dnes ve znamení",
+      "Saturn je spojován s hranicemi a závazky. Porovnejte stejné datum příštího roku. Všimněte si, jak mnohem méně prostoru Saturn pokrývá než Slunce."
+    ],
+    [
+      "Uran dnes ve znamení",
+      "Uran je v moderní astrologii spojován s narušením. Pohybuje se pomalu, proto porovnejte různá léta. Jeho samotné znamení o konkrétním dni říká málo."
+    ],
+    [
+      "Neptun dnes ve znamení",
+      "Neptun je v moderní astrologii spojován s představivostí. Sledujte, jak se malé změny stupně hromadí během měsíců. Oddělte to, co si představujete, od toho, co můžete ověřit."
+    ],
+    [
+      "Pluto dnes ve znamení",
+      "Pluto je v moderní astrologii spojován s dlouhodobými změnami. Blízko hranice znamení může překročit stejný stupeň několikrát. Porovnejte směr v různých datech."
+    ]
+  ],
+  "relations": [
+    [
+      "Můj ex mě ještě miluje?",
+      "Známý gest může přinést naději. Oddělte, co se stalo, od toho, co byste si přáli, aby to znamenalo.",
+      "Požádá mě ex tento měsíc o rozhovor o našem vztahu?"
+    ],
+    [
+      "Vidí se s někým jiným?",
+      "Horoskop nemůže potvrdit nevěru. Pokud potřebujete jasno, zvolte otázku o dohodě, kterou můžete společně prodiskutovat.",
+      "Budeme tento týden mluvit o výlučnosti, když se setkáme?"
+    ],
+    [
+      "Mám mu napsat první?",
+      "Zvažte, co chcete z výměny a zda je kontakt vítán. Respektujte jakoukoli žádost o prostor.",
+      "Pokud dnes pošlu jedno pozvání, do pátku se dohodneme na čase setkání?"
+    ]
+  ],
+  "cases": [
+    [
+      "Pamatuje si vaše narozeniny, ale zřídka plánuje. Místo toho, abyste jedno přání brali jako důkaz lásky, zvolte gesto, které vyžaduje následné kroky.",
+      "Zorganizuje tento týden naše další rande?"
+    ],
+    [
+      "Poslala jste zprávu v poledne. Rozhodněte, zda emoji stačí, než zkontrolujete telefon. Pokud chcete písemnou odpověď, samotná reakce nechává otázku otevřenou.",
+      "Napíše mi dnes před půlnocí podle mého času?"
+    ],
+    [
+      "Kdy potkám svou spřízněnou duši? Začněte setkáním, které byste mohli poznat. Pokud jdete na setkání, rozhodněte, co by znamenalo skutečné spojení.",
+      "Potkám na setkání o víkendu někoho a vyměníme si čísla?"
+    ],
+    [
+      "Vrátíme se k sobě? Káva po rozchodu může být přátelská. Rozhodnutí znovu chodit by odpovědělo na jinou otázku.",
+      "Oba souhlasíme, že tento měsíc zkusíme znovu chodit?"
+    ],
+    [
+      "Vrátí se můj ex tento měsíc? Rozhodněte, zda myslíte navázání kontaktu nebo obnovení vztahu. Tyto výsledky zaznamenejte zvlášť.",
+      "Pozve mě ex tento měsíc na osobní setkání?"
+    ],
+    [
+      "Mluvili jste o svatbě, ale nemáte datum. Společný výběr místa je menší krok, který můžete ověřit bez hádání roku svatby.",
+      "Navštívíme společně místo svatby před příštím měsícem?"
+    ],
+    [
+      "Myslí na mě právě teď? Pohled na příběh vám neřekne, proč někdo příběh otevřel. Zvolte znak iniciativy, který můžete skutečně pozorovat.",
+      "Začne tento víkend konverzaci?"
+    ],
+    [
+      "Diskutovali jste o stěhování. Společné hledání bytu vám dává něco konkrétnějšího k posouzení než obecnou naději na budoucnost.",
+      "Prohlédneme si společně byt tento měsíc?"
+    ],
+    [
+      "Ex posílá píseň, kterou jste oba měli rádi. Může přinést vzpomínky, aniž by to bylo pozvání k obnovení vztahu. Hledejte přímou žádost o rozhovor.",
+      "Navrhne ex do neděle hovor o nás?"
+    ],
+    [
+      "Změna víkendových plánů má několik možných vysvětlení. Užitečným dalším krokem je zeptat se, co každý z vás chápe pod pojmem exkluzivita.",
+      "Shodneme se tento týden na tom, co pro nás znamená exkluzivita?"
+    ],
+    [
+      "Chcete navrhnout kávu. Pokud je kontakt vítán, vyberte jednu jasnou pozvánku a rozhodněte se, jak dlouho jste ochotni čekat.",
+      "Pokud se zeptám dnes, navrhne on den na kávu tento týden?"
+    ]
+  ],
+  "articles": {
+    "how-to-read-horary-chart": [
+      "Jak krok za krokem číst horární horoskop",
+      "Začněte tím, že si zapíšete událost, která by vyřešila vaši otázku. Poté otevřete horoskop a přečtěte znamení na první domě.",
+      "Předpokládejme, že první dům začíná ve Štíru a sedmý v Býku. V tradiční horární astrologii byste sledovali Mars pro sebe a Venuši pro druhou osobu. Najděte každý symbol a zaznamenejte jeho stupeň předtím, než hledáte spojení.",
+      "Pokud se oba blíží k hlavnímu aspektu, zkontrolujte, zda některý z nich nejdříve nezmění znamení nebo nezmění směr. Pouhá čára na kole nemůže říct, která událost přijde jako první."
+    ],
+    "lost-keys-horary": [
+      "Jak hledat ztracený předmět pomocí horární astrologie",
+      "Před otevřením horoskopu si rekonstruujte poslední potvrzené spatření. Zapište si, která místa jste již zkontrolovali.",
+      "Představte si, že jste po příchodu domů položili tašku. Pro osobní věci najděte vládce druhého domu. Pokud spadá do čtvrtého domu, tradiční spojení s domovem vás může vést k opětovnému prohledání vchodu.",
+      "Přeměňte toto spojení na krátký seznam míst k hledání. Vyprázdněte všechny kapsy, zvedněte podšívku tašky a zkontrolujte polici, kde jste položili poštu. Zaznamenejte, kde se předmět skutečně našel, i když to odporuje výkladu."
+    ],
+    "mercury-retrograde-explained": [
+      "Co vlastně znamená Merkur v retrográdním pohybu?",
+      "Porovnejte stupeň ve stejnou hodinu po sobě jdoucích dnech. V rámci jednoho znamení je posun z 12°10′ na 11°55′ pokles o 15 úhlových minut.",
+      "Blízko hranice si přečtěte i znamení. Posun z 29° Ryb na 0° Berana je pohyb vpřed, i když zobrazené číslo klesá. Pro kontrolu směru použijte podepsanou denní rychlost.",
+      "Pokud zpráva zmizí, ověřte adresu a stav doručení. Zdánlivý pohyb vám dává datum k porovnání, ale nemůže diagnostikovat, co se se zprávou stalo."
+    ],
+    "evidence": [
+      "Jak přesná je horární astrologie?",
+      "Úspěšný příběh neposkytuje odhad přesnosti. Pro osobní kontrolu si předem zapište jeden pozorovatelný výsledek, termín a svůj výklad.",
+      "Předpokládejme, že očekáváte odpověď do pátku. Odpověď v sobotu je podle tohoto pravidla neúspěch. Uchovávejte neúspěchy a nejasné případy vedle úspěchů, aniž byste posouvali termín.",
+      "Porovnejte záznam s jednoduchou základnou, například jak často tato osoba obvykle odpovídá v daném čase. Malý osobní deník může odhalit retrospektivní zkreslení, ale nemůže stanovit prediktivní přesnost."
+    ],
+    "horary-vs-tarot": [
+      "Horární astrologie vs tarot: jaký je rozdíl?",
+      "Vezměte jednu otázku, „Setkáme se v pátek?“ Horární astrolog začíná horoskopem pro čas a místo. Tarotista může táhnout karty pro situaci, překážku a možný další krok.",
+      "Co můžete reprodukovat?",
+      "Se stejným časem, souřadnicemi a systémem domů mohou dva čtenáři vypočítat stejný horoskop. Přesto se mohou lišit v tom, která planeta představuje setkání. U karet zaznamenejte balíček, rozložení, pořadí a orientaci, abyste zachovali původní tah.",
+      "Jak byste porovnali dva výklady?",
+      "Zapište si každý výklad před pátkem. „Setkáme se“ je tvrzení, které můžete ověřit. „Měl bych potvrdit čas“ je návrh, na který můžete reagovat. Tyto dva typy výroků držte odděleně.",
+      "Pokud preferujete výpočet, který můžete zkontrolovat, otevřete horoskop. Pokud použijete kterýkoli z těchto způsobů k rozjímání, nechte druhou osobu potvrdit plán. Žádná z metod za ně nemluví."
+    ],
+    "void-of-course-moon-meaning": [
+      "Co je to Měsíc mimo kurz?",
+      "V tomto kalendáři interval začíná po posledním přesném hlavním aspektu Měsíce k tradiční planetě v jejím aktuálním znamení. Končí, když Měsíc vstoupí do dalšího znamení.",
+      "Které aspekty se zde počítají?",
+      "Kontrolujeme konjunkce, sextily, kvadratury, triny a opozice se Sluncem, Merkurem, Venuší, Marsem, Jupiterem a Saturnem. Pokud během znamení žádný takový aspekt není, je celý průchod označen. Jiné kalendáře mohou používat jiné tělesa nebo pravidla.",
+      "Jak číst časové okno přes půlnoc",
+      "Představte si poslední trigon v 23:40 a změnu znamení v 02:10 následujícího rána. Interval trvá dvě a půl hodiny. V 01:00 je stále v platnosti, i když první datum již není viditelné.",
+      "Zkontrolujte obě data ve stejném časovém pásmu. Popisek popisuje mezeru mezi aspekty. Neznamená to, že práce zahájená během intervalu selže."
+    ],
+    "will-they-contact-me": [
+      "Může astrologie předpovědět, kdy vás někdo kontaktuje?",
+      "Horoskop nemůže zaručit zprávu. Může vám pomoci všimnout si, na kterou událost čekáte. První zpráva, odpověď a pozvání mohou přijít v různé dny.",
+      "Co by se počítalo jako kontakt?",
+      "Předpokládejme, že jste požádali přítele, aby zavolal. V úterý se mu líbí fotografie, ve středu pošle SMS a v pátek zavolá. Pokud jste si zapsali „telefonát do čtvrtka“, termín uplynul bez události.",
+      "Proč stupně nejsou hodiny",
+      "Čtenář může vidět dva stupně mezi planetou a přesným aspektem. Volba hodin, dnů nebo týdnů po příchodu zprávy může téměř jakýkoli výsledek přizpůsobit. Nejprve napište jednotku a důvod, nebo nechte časování otevřené.",
+      "Vyberte jeden termín, který dává smysl pro vaši situaci. Pokud někdo požádal o prostor, respektujte to bez ohledu na výklad."
+    ],
+    "horary-houses": [
+      "Dvanáct domů v horární astrologii s příklady",
+      "Stejný rozhovor může zahrnovat několik domů. Vyberte téma před pohledem na postavení planet, aby výrazný symbol nezměnil otázku.",
+      "Který dům popisuje téma?",
+      "Začněte prvním domem pro osobu, která se ptá. Druhý dům pokrývá osobní majetek, třetí zprávy a sourozence, čtvrtý domov a pátý děti a zábavu. Šestý často popisuje každodenní povinnosti nebo malá domácí zvířata.",
+      "Kde je druhá osoba?",
+      "Sedmý dům často představuje partnera nebo druhou stranu dohody. Osmý může popisovat jejich zdroje. Devátý pokrývá dlouhé cesty a vyšší vzdělání, desátý kariéru, jedenáctý přátele a dvanáctý skryté záležitosti.",
+      "Pro „Vrátí mi přítel můj fotoaparát?“ označte sebe prvním domem, fotoaparát druhým a přítele jedenáctým. Pro „Zaplatí kupující?“ je kupující sedmý a jeho prostředky osmý. Poznamenejte si svůj výběr před interpretací jakéhokoli aspektu."
+    ]
+  }
+}

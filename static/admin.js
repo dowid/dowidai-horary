@@ -58,7 +58,10 @@
       const partial=p.first_day && p.first_day<=calc.started;
       dates.textContent=date(!p.first_day||partial?calc.started:p.first_day)+' – '+date(p.last_day)+(partial?' · неполный период':'')+' · '+count(p.charts)+' карт';
       breakdown(p);
-      const labels={'planetary-hours':'Планетарные часы','rising-sign-calculator':'Асцендент','moon-sign-calculator':'Знак Луны','sky-today':'Небо дня','birth-chart':'Натальная карта','synastry':'Синастрия','planetary-positions':'Положение планет','void-of-course-moon':'Луна без курса','retrograde-planets-2027':'Ретроградность 2027','moon-calendar-2027':'Лунный календарь','mercury-retrograde-today':'Меркурий сегодня'};
+      const labels={'moon-phase-today':'Фаза Луны сегодня','retrograde-planets-today':'Ретроградные планеты сегодня','planetary-hours':'Планетарные часы','rising-sign-calculator':'Асцендент','moon-sign-calculator':'Знак Луны','sky-today':'Небо дня','birth-chart':'Натальная карта','synastry':'Синастрия','planetary-positions':'Положение планет','void-of-course-moon':'Луна без курса','retrograde-planets-2027':'Ретроградность 2027','moon-calendar-2027':'Лунный календарь','mercury-retrograde-today':'Меркурий сегодня'};
+      'sun moon mercury venus mars jupiter saturn uranus neptune pluto'.split(' ').forEach((name,i)=>{
+        labels[name+'-sign-today']='Солнце Луна Меркурий Венера Марс Юпитер Сатурн Уран Нептун Плутон'.split(' ')[i]+' · знак сегодня';
+      });
       for(const item of p.sky||[]){
         const tr=node('tr','');
         tr.append(...[labels[item.tool],item.language.toUpperCase(),item.opens,item.google,item.calculated??0,item.clicks].map(v=>node('td',v)));

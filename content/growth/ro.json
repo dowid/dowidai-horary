@@ -1,0 +1,209 @@
+{
+  "ui": [
+    "Ieri",
+    "Astăzi",
+    "Mâine",
+    "Dată și oră",
+    "Ora locală",
+    "Afișează pozițiile",
+    "Retrograd",
+    "Direct",
+    "Selectați o planetă pe roată pentru a vedea poziția sa. Gradele se referă la zodiacul tropical. Interpretările de mai jos sunt simbolice.",
+    "Exemplu lucrat",
+    "Încearcă această întrebare",
+    "Pune o întrebare astrologică orară",
+    "Faza Lunii astăzi",
+    "Fracția aproximativ iluminată bazată pe unghiul dintre Lună și Soare în zodiac.",
+    "În creștere",
+    "În descreștere",
+    "Planete retrograde astăzi",
+    "Care planete par să se miște înapoi? Verifică semnele și mișcarea zilnică, sau compară cu o altă dată.",
+    "Pozițiile planetare astăzi: roată zodiacală live și grade",
+    "Vezi semnul curent, gradul și mișcarea zilnică a fiecărei planete. Compară cu ieri și mâine în fusul tău orar.",
+    "Compatibilitate în dragoste după harta natală",
+    "Lună fără aspecte majore până la următoarea schimbare de semn",
+    "Alege o oră care există în fusul tău orar.",
+    "Mișcare zilnică în grade",
+    "Calendar Mercur retrograd 2027",
+    "Vezi toate pozițiile planetare",
+    "Nicio planetă nu este retrogradă în acest moment.",
+    "Astăzi pe cer",
+    "Verifică harta",
+    "O întrebare de încercat",
+    "Lună nouă",
+    "Semilună în creștere",
+    "Primul pătrar",
+    "Gibos în creștere",
+    "Lună plină",
+    "Gibos în descreștere",
+    "Ultimul pătrar",
+    "Semilună în descreștere"
+  ],
+  "planets": [
+    [
+      "Semnul Soarelui astăzi",
+      "Soarele marchează ciclul anual. Într-o lectură simbolică, întreabă ce scop merită atenția ta. Compară aceeași oră mâine pentru a vedea cât se mișcă Soarele."
+    ],
+    [
+      "Semnul Lunii astăzi",
+      "Luna schimbă semnele rapid. Compară două ore în aceeași zi înainte de a trage concluzii despre semnul său. O schimbare de semn și o schimbare de fază sunt evenimente separate."
+    ],
+    [
+      "Semnul lui Mercur astăzi",
+      "Mercur este asociat cu mesaje și decizii. Compară mișcarea sa zilnică în date apropiate. Un semn minus înseamnă mișcare aparentă înapoi, nu o conversație eșuată."
+    ],
+    [
+      "Semnul lui Venus astăzi",
+      "Venus este asociată cu afecțiunea și valorile. Folosește-o pentru a reflecta asupra a ceea ce îți place să împărtășești. O poziție nu poate confirma cum se simte o altă persoană."
+    ],
+    [
+      "Zodia lui Marte astăzi",
+      "Marte este asociat cu acțiunea și conflictul. Întreabă care este pasul tău de făcut. Verifică mișcarea zilnică înainte de a presupune că Marte se îndreaptă spre un anumit grad."
+    ],
+    [
+      "Zodia lui Jupiter astăzi",
+      "Jupiter este asociat cu creșterea. Compară date la o lună distanță pentru a vedea cât de încet călătorește. O ședere lungă într-o zodie este împărtășită de mulți oameni."
+    ],
+    [
+      "Zodia lui Saturn astăzi",
+      "Saturn este asociat cu limitele și angajamentele. Compară aceeași dată anul viitor. Observă cât de mult mai puțin teren acoperă Saturn față de Soare."
+    ],
+    [
+      "Zodia lui Uranus astăzi",
+      "Uranus este asociat cu perturbarea în astrologia modernă. Se mișcă încet, așa că compară ani diferiți. Doar zodia sa spune puțin despre o zi anume."
+    ],
+    [
+      "Zodia lui Neptun astăzi",
+      "Neptun este asociat cu imaginația în astrologia modernă. Observă cum schimbările mici de grad se acumulează în luni. Separă ceea ce îți imaginezi de ceea ce poți verifica."
+    ],
+    [
+      "Zodia lui Pluto astăzi",
+      "Pluto este asociat cu schimbări pe termen lung în astrologia modernă. Aproape de o limită de zodie poate traversa același grad de mai multe ori. Compară direcția în date diferite."
+    ]
+  ],
+  "relations": [
+    [
+      "Mă mai iubește fostul meu?",
+      "Un gest familiar poate aduce înapoi speranța. Separă ce s-a întâmplat de ceea ce dorești să însemne.",
+      "Fostul meu va cere să discutăm relația noastră în această lună?"
+    ],
+    [
+      "Se vede cu altcineva?",
+      "O hartă nu poate stabili infidelitatea. Dacă ai nevoie de claritate, alege o întrebare despre un acord pe care îl puteți discuta împreună.",
+      "Vom vorbi despre exclusivitate când ne întâlnim săptămâna aceasta?"
+    ],
+    [
+      "Ar trebui să îi trimit eu primul mesaj?",
+      "Gândește-te ce vrei de la schimb și dacă contactul este binevenit. Respectă orice cerere de spațiu.",
+      "Dacă trimit o invitație astăzi, vom cădea de acord asupra unei ore pentru întâlnire până vineri?"
+    ]
+  ],
+  "cases": [
+    [
+      "Își amintește de ziua ta de naștere, dar rar face planuri. În loc să tratezi o felicitare ca dovadă de iubire, alege un gest care necesită urmărire.",
+      "Va aranja el următoarea noastră întâlnire săptămâna aceasta?"
+    ],
+    [
+      "Ai trimis un mesaj la prânz. Decide dacă un emoji contează înainte să verifici telefonul. Dacă vrei un răspuns scris, o reacție singură lasă întrebarea deschisă.",
+      "Îmi va trimite mesaj astăzi înainte de miezul nopții, ora mea?"
+    ],
+    [
+      "Când îmi voi întâlni sufletul pereche? Începe cu o întâlnire pe care ai putea să o recunoști. Dacă mergi la o adunare, decide ce ar conta ca o conexiune reală.",
+      "Voi întâlni pe cineva la adunarea de weekend și vom face schimb de numere?"
+    ],
+    [
+      "Ne vom împăca? O cafea după o despărțire poate fi prietenească. O decizie de a începe să ieșim din nou ar răspunde unei întrebări diferite.",
+      "Vom fi amândoi de acord să încercăm să ieșim din nou în această lună?"
+    ],
+    [
+      "Fostul meu se va întoarce în această lună? Decide dacă te referi la a lua legătura sau la a relua relația. Înregistrează aceste rezultate separat.",
+      "Fostul meu mă va invita să ne întâlnim față în față în această lună?"
+    ],
+    [
+      "Ați vorbit despre o nuntă, dar nu aveți o dată. Alegerea împreună a unei locații este un pas mai mic pe care îl poți verifica fără să ghicești anul nunții.",
+      "Vom vizita împreună o locație de nuntă înainte de luna viitoare?"
+    ],
+    [
+      "Se gândește la mine acum? Vizualizarea poveștii nu poate spune de ce cineva a deschis-o. Alege un semn de inițiativă pe care îl poți observa efectiv.",
+      "Va începe o conversație în acest weekend?"
+    ],
+    [
+      "Ați discutat despre mutare. O căutare comună de apartament îți oferă ceva mai concret de revizuit decât o speranță generală despre viitor.",
+      "Vom viziona un apartament împreună în această lună?"
+    ],
+    [
+      "Un fost trimite o melodie care v-a plăcut amândurora. Poate aduce amintiri fără a fi o invitație la împăcare. Caută o cerere directă de a vorbi.",
+      "Fostul meu va sugera un apel despre noi până duminică?"
+    ],
+    [
+      "O schimbare în planurile de weekend are mai multe posibile explicații. Un pas util următor este să întrebați ce înțelege fiecare dintre voi prin a fi exclusivi.",
+      "Vom cădea de acord asupra a ceea ce înseamnă exclusivitatea pentru noi săptămâna aceasta?"
+    ],
+    [
+      "Vrei să sugerezi o cafea. Dacă contactul este binevenit, alege o invitație clară și decide cât timp ești confortabil să aștepți.",
+      "Dacă întreb astăzi, va sugera el o zi pentru cafea săptămâna aceasta?"
+    ]
+  ],
+  "articles": {
+    "how-to-read-horary-chart": [
+      "Cum să citești o hartă astrologică orară pas cu pas",
+      "Începe prin a nota evenimentul care ar rezolva întrebarea ta. Apoi deschide harta și citește semnul de pe prima casă.",
+      "Să presupunem că prima casă începe în Scorpion și a șaptea în Taur. În astrologia orară tradițională ai urmări Marte pentru tine și Venus pentru cealaltă persoană. Găsește fiecare simbol și notează gradul său înainte de a căuta o conexiune.",
+      "Dacă cele două se apropie de un aspect major, verifică dacă vreunul schimbă semnul sau inversează direcția primul. O linie pe roată singură nu poate spune care eveniment vine următor."
+    ],
+    "lost-keys-horary": [
+      "Cum să cauți un obiect pierdut cu astrologia orară",
+      "Reconstruiește ultima ta observare confirmată înainte de a deschide harta. Notează ce locuri ai verificat deja.",
+      "Imaginează-ți că ai pus jos o geantă după ce ai ajuns acasă. Pentru bunurile personale, găsește guvernatorul celei de-a doua case. Dacă acesta cade în a patra casă, o asociere tradițională cu casa te-ar putea determina să verifici din nou intrarea.",
+      "Transformă acea asociere într-o listă scurtă de căutare. Golește fiecare buzunar, ridică căptușeala genții și verifică raftul unde ai lăsat corespondența. Notează unde a apărut obiectul, chiar dacă asta contrazice interpretarea."
+    ],
+    "mercury-retrograde-explained": [
+      "Ce înseamnă de fapt Mercur retrograd?",
+      "Compară gradul la aceeași oră în zile consecutive. În cadrul aceluiași semn, o mișcare de la 12°10′ la 11°55′ este o scădere de 15 minute de arc.",
+      "Aproape de o limită, citește și semnul. Mișcarea de la 29° Pești la 0° Berbec este o mișcare înainte chiar dacă numărul afișat scade. Folosește viteza zilnică semnată pentru a verifica direcția.",
+      "Dacă un mesaj dispare, verifică adresa și starea livrării. Mișcarea aparentă îți oferă o dată de comparat, dar nu poate diagnostica ce s-a întâmplat cu mesajul."
+    ],
+    "evidence": [
+      "Cât de precisă este astrologia orară?",
+      "O anecdotă de succes nu oferă o estimare a preciziei. Pentru un control personal, notează un rezultat observabil, un termen limită și interpretarea ta înainte să se întâmple ceva.",
+      "Să presupunem că aștepți un răspuns până vineri. Un răspuns sâmbătă este o rată conform acelei reguli. Păstrează ratele și cazurile neclare alături de succese, fără a modifica termenul limită.",
+      "Compară înregistrarea cu o bază simplă, cum ar fi cât de des răspunde de obicei această persoană în acel interval. Un mic jurnal personal poate evidenția părtinirea retrospectivă, dar nu poate stabili precizia predictivă."
+    ],
+    "horary-vs-tarot": [
+      "Astrologia orară vs tarot: care este diferența?",
+      "Ia o întrebare, „Ne vom întâlni vineri?” Un cititor de astrologie orară începe cu o hartă pentru un timp și loc. Un cititor de tarot ar putea extrage cărți pentru situație, un obstacol și un posibil pas următor.",
+      "Ce poți reproduce?",
+      "Cu același timp, coordonate și sistem de case, doi cititori pot calcula aceeași hartă. Totuși, pot fi în dezacord asupra planetei care reprezintă întâlnirea. La cărți, notează pachetul, răspândirea, ordinea și orientarea pentru a păstra extragerea originală.",
+      "Cum ai compara două interpretări?",
+      "Notează fiecare interpretare înainte de vineri. „Ne vom întâlni” este o afirmație pe care o poți verifica. „Ar trebui să confirm ora” este o sugestie pe care poți acționa. Păstrează aceste două tipuri de afirmații separate.",
+      "Dacă preferi un calcul pe care îl poți verifica, deschide harta. Dacă folosești oricare dintre metode pentru reflecție, lasă cealaltă persoană să confirme planul. Niciuna dintre metode nu vorbește în numele lor."
+    ],
+    "void-of-course-moon-meaning": [
+      "Ce este o Lună fără cursă (void of course)?",
+      "În acest calendar, intervalul începe după ultimul aspect major exact al Lunii cu o planetă tradițională în semnul său curent. Se încheie când Luna intră în următorul semn.",
+      "Care aspecte contează aici?",
+      "Verificăm conjuncțiile, sextilele, cuadraturile, trinele și opozițiile cu Soarele, Mercur, Venus, Marte, Jupiter și Saturn. Dacă nu există un astfel de aspect în timpul semnului, întregul pasaj este marcat. Alte calendare pot folosi corpuri cerești sau reguli diferite.",
+      "Cum să citești o fereastră care trece peste miezul nopții",
+      "Imaginează-ți un trigon final la 23:40 și o schimbare de semn la 02:10 dimineața următoare. Intervalul durează două ore și jumătate. La 01:00 este încă în desfășurare chiar dacă prima dată nu mai este vizibilă.",
+      "Verifică ambele date în aceeași zonă de fus orar. Eticheta descrie un interval între aspecte. Nu oferă nicio dovadă că munca începută în interval va eșua."
+    ],
+    "will-they-contact-me": [
+      "Poate astrologia să prezică când cineva te va contacta?",
+      "O hartă nu poate garanta un mesaj. Poate ajuta să observi ce eveniment aștepți. Un prim mesaj, un răspuns și o invitație pot apărea în zile diferite.",
+      "Ce ar conta ca un contact?",
+      "Să presupunem că ai cerut unui prieten să sune. Marți îi place o fotografie, miercuri trimite un mesaj și vineri sună. Dacă ai notat „un apel până joi”, termenul a trecut fără eveniment.",
+      "De ce gradele nu sunt un ceas",
+      "Un cititor ar putea vedea două grade între o planetă și un aspect exact. Alegerea orelor, zilelor sau săptămânilor după sosirea mesajului face aproape orice rezultat să pară potrivit. Scrie mai întâi unitatea și motivul sau lasă timpul deschis.",
+      "Alege un termen care are sens pentru situația ta. Dacă cineva a cerut spațiu, respectă-l indiferent de interpretare."
+    ],
+    "horary-houses": [
+      "Cele douăsprezece case în astrologia orară cu exemple",
+      "Aceeași conversație poate implica mai multe case. Alege subiectul înainte de a privi pozițiile planetare, pentru ca un simbol izbitor să nu schimbe întrebarea.",
+      "Care casă descrie subiectul?",
+      "Începe cu prima pentru persoana care întreabă. A doua acoperă posesiunile personale, a treia mesajele și frații, a patra casa și a cincea copiii și recreerea. A șasea descrie adesea îndatoririle zilnice sau animalele de companie mici.",
+      "Unde este cealaltă persoană?",
+      "A șaptea reprezintă adesea un partener sau cealaltă parte a unui acord. A opta poate descrie resursele lor. A noua acoperă călătorii lungi și studii superioare, a zecea cariera, a unsprezecea prietenii și a douăsprezecea chestiuni ascunse.",
+      "Pentru „Îmi va returna prietenul camera foto?”, marchează-te cu prima casă, camera cu a doua și prietenul cu a unsprezecea. Pentru „Va plăti cumpărătorul?”, cumpărătorul este a șaptea și fondurile lui a opta. Notează-ți alegerea înainte de a interpreta orice aspect."
+    ]
+  }
+}

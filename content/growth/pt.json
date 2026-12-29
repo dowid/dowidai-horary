@@ -1,0 +1,209 @@
+{
+  "ui": [
+    "Ontem",
+    "Hoje",
+    "Amanhã",
+    "Data e hora",
+    "Hora local",
+    "Mostrar posições",
+    "Retrógrado",
+    "Direto",
+    "Selecione um planeta na roda para ver sua posição. Os graus referem-se ao zodíaco tropical. As interpretações abaixo são simbólicas.",
+    "Exemplo prático",
+    "Tente esta pergunta",
+    "Faça uma pergunta horária",
+    "Fase da Lua hoje",
+    "Fraçao iluminada aproximada baseada no ângulo entre a Lua e o Sol no zodíaco.",
+    "Crescente",
+    "Minguante",
+    "Planetas retrógrados hoje",
+    "Quais planetas parecem se mover para trás? Verifique seus signos e movimento diário, ou compare com outra data.",
+    "Posições planetárias hoje: roda zodiacal ao vivo e graus",
+    "Veja o signo atual, grau e movimento diário de cada planeta. Compare ontem e amanhã no seu fuso horário.",
+    "Compatibilidade amorosa pelo mapa natal",
+    "Lua sem aspectos maiores até a próxima mudança de signo",
+    "Escolha um horário que exista no seu fuso horário.",
+    "Movimento diário em graus",
+    "Calendário de Mercúrio retrógrado 2027",
+    "Veja todas as posições planetárias",
+    "Nenhum planeta está retrógrado neste momento.",
+    "Hoje no céu",
+    "Verifique o mapa",
+    "Uma pergunta para tentar",
+    "Lua nova",
+    "Crescente crescente",
+    "Quarto crescente",
+    "Gibosa crescente",
+    "Lua cheia",
+    "Gibosa minguante",
+    "Quarto minguante",
+    "Crescente minguante"
+  ],
+  "planets": [
+    [
+      "Signo solar hoje",
+      "O Sol marca o ciclo anual. Em uma leitura simbólica, pergunte qual objetivo merece sua atenção. Compare com o mesmo horário de amanhã para ver o quanto o Sol se move."
+    ],
+    [
+      "Signo lunar hoje",
+      "A Lua muda de signo rapidamente. Compare dois horários na mesma data antes de tirar conclusões sobre seu signo. A mudança de signo e a mudança de fase são eventos separados."
+    ],
+    [
+      "Signo de Mercúrio hoje",
+      "Mercúrio está associado a mensagens e decisões. Compare seu movimento diário em datas próximas. Um sinal de menos significa movimento aparente para trás, não uma conversa fracassada."
+    ],
+    [
+      "Signo de Vênus hoje",
+      "Vênus está associado ao afeto e aos valores. Use-o para refletir sobre o que você gosta de compartilhar. Uma posição não pode confirmar como outra pessoa se sente."
+    ],
+    [
+      "Signo de Marte hoje",
+      "Marte está associado à ação e ao conflito. Pergunte qual passo é seu para dar. Verifique o movimento diário antes de assumir que Marte está se movendo em direção a um grau específico."
+    ],
+    [
+      "Signo de Júpiter hoje",
+      "Júpiter está associado ao crescimento. Compare datas com um mês de diferença para ver como ele viaja lentamente. Uma longa permanência em um signo é compartilhada por muitas pessoas."
+    ],
+    [
+      "Signo de Saturno hoje",
+      "Saturno está associado a limites e compromissos. Compare a mesma data no próximo ano. Observe quanto terreno Saturno cobre a menos que o Sol."
+    ],
+    [
+      "Signo de Urano hoje",
+      "Urano está associado à ruptura na astrologia moderna. Ele se move lentamente, então compare anos diferentes. Seu signo sozinho diz pouco sobre um dia específico."
+    ],
+    [
+      "Signo de Netuno hoje",
+      "Netuno está associado à imaginação na astrologia moderna. Observe como pequenas mudanças em graus se acumulam ao longo dos meses. Separe o que você imagina do que pode verificar."
+    ],
+    [
+      "Signo de Plutão hoje",
+      "Plutão está associado a mudanças longas na astrologia moderna. Perto de uma fronteira de signo, pode cruzar o mesmo grau várias vezes. Compare a direção em datas diferentes."
+    ]
+  ],
+  "relations": [
+    [
+      "Será que meu ex ainda me ama?",
+      "Um gesto familiar pode trazer esperança de volta. Separe o que aconteceu do que você deseja que tenha significado.",
+      "Meu ex vai pedir para discutir nosso relacionamento este mês?"
+    ],
+    [
+      "Ele está vendo outra pessoa?",
+      "Um mapa não pode estabelecer infidelidade. Se você precisa de clareza, escolha uma pergunta sobre um acordo que possam discutir juntos.",
+      "Vamos falar sobre exclusividade quando nos encontrarmos esta semana?"
+    ],
+    [
+      "Devo mandar mensagem para ele primeiro?",
+      "Considere o que você quer da troca e se o contato é bem-vindo. Respeite qualquer pedido de espaço.",
+      "Se eu enviar um convite hoje, vamos concordar em um horário para nos encontrar até sexta-feira?"
+    ]
+  ],
+  "cases": [
+    [
+      "Ele lembra do seu aniversário, mas raramente faz planos. Em vez de tratar uma saudação como prova de amor, escolha um gesto que exija continuidade.",
+      "Ele vai marcar nosso próximo encontro esta semana?"
+    ],
+    [
+      "Você enviou uma mensagem ao meio-dia. Decida se um emoji conta antes de checar seu telefone. Se você quer uma resposta escrita, apenas uma reação deixa a questão em aberto.",
+      "Ele vai me mandar mensagem hoje antes da meia-noite no meu horário?"
+    ],
+    [
+      "Quando vou encontrar minha alma gêmea? Comece com um encontro que você possa reconhecer. Se for a uma reunião, decida o que contaria como uma conexão real.",
+      "Vou conhecer alguém na reunião deste fim de semana e trocar números?"
+    ],
+    [
+      "Vamos voltar a ficar juntos? Um café após uma separação pode ser amigável. A decisão de começar a namorar de novo responderia a uma pergunta diferente.",
+      "Vamos concordar em tentar namorar novamente este mês?"
+    ],
+    [
+      "Meu ex vai voltar este mês? Decida se você quer dizer entrar em contato ou recomeçar o relacionamento. Registre esses resultados separadamente.",
+      "Meu ex vai me convidar para nos encontrarmos pessoalmente este mês?"
+    ],
+    [
+      "Vocês falaram sobre casamento, mas não têm data. Escolher um local juntos é um passo menor que você pode verificar sem adivinhar o ano do casamento.",
+      "Vamos visitar um local para casamento juntos antes do próximo mês?"
+    ],
+    [
+      "Ele está pensando em mim agora? Uma visualização de história não pode dizer por que alguém a abriu. Escolha um sinal de iniciativa que você possa realmente observar.",
+      "Ele vai iniciar uma conversa neste fim de semana?"
+    ],
+    [
+      "Vocês discutiram mudar de casa. Uma busca compartilhada por um apartamento dá algo mais concreto para revisar do que uma esperança geral sobre o futuro.",
+      "Vamos visitar um apartamento juntos este mês?"
+    ],
+    [
+      "Um ex envia uma música que vocês dois gostavam. Pode trazer lembranças sem ser um convite para reatar. Procure um pedido direto para conversar.",
+      "Meu ex vai sugerir uma ligação sobre nós até domingo?"
+    ],
+    [
+      "Uma mudança nos planos do fim de semana tem várias explicações possíveis. Um próximo passo útil é perguntar o que cada um de vocês entende por ser exclusivo.",
+      "Vamos concordar sobre o que exclusividade significa para nós esta semana?"
+    ],
+    [
+      "Você quer sugerir um café. Se o contato for bem-vindo, escolha um convite direto e decida quanto tempo está confortável esperando.",
+      "Se eu perguntar hoje, ele sugerirá um dia para o café esta semana?"
+    ]
+  ],
+  "articles": {
+    "how-to-read-horary-chart": [
+      "Como ler um mapa horário passo a passo",
+      "Comece anotando o evento que resolveria sua pergunta. Depois abra o mapa e leia o signo na primeira casa.",
+      "Suponha que a primeira casa comece em Escorpião e a sétima em Touro. Na astrologia horária tradicional, você seguiria Marte para si mesmo e Vênus para a outra pessoa. Encontre cada símbolo e anote seu grau antes de procurar uma conexão.",
+      "Se os dois estiverem se aproximando de um aspecto maior, verifique se algum deles muda de signo ou inverte a direção primeiro. Uma linha no círculo sozinha não pode dizer qual evento vem a seguir."
+    ],
+    "lost-keys-horary": [
+      "Como procurar um objeto perdido com astrologia horária",
+      "Reconstrua sua última visão confirmada antes de abrir o mapa. Anote quais lugares você já verificou.",
+      "Imagine que você deixou uma bolsa ao chegar em casa. Para pertences pessoais, encontre o regente da segunda casa. Se ele cair na quarta, uma associação tradicional com o lar pode sugerir que você revisite a entrada.",
+      "Transforme essa associação em uma lista curta de busca. Esvazie todos os bolsos, levante o forro da bolsa e verifique a prateleira onde você deixou a correspondência. Registre onde o item realmente apareceu, mesmo que isso contradiga a leitura."
+    ],
+    "mercury-retrograde-explained": [
+      "O que Mercúrio retrógrado realmente significa?",
+      "Compare o grau na mesma hora em dias consecutivos. Dentro de um signo, um movimento de 12°10′ para 11°55′ é uma diminuição de 15 minutos de arco.",
+      "Perto de um limite, leia também o signo. Mover-se de 29° Peixes para 0° Áries é movimento direto mesmo que o número exibido diminua. Use a velocidade diária assinada para verificar a direção.",
+      "Se uma mensagem desaparecer, verifique o endereço e o status da entrega. O movimento aparente dá uma data para comparar, mas não pode diagnosticar o que aconteceu com a mensagem."
+    ],
+    "evidence": [
+      "Quão precisa é a astrologia horária?",
+      "Uma anedota de sucesso não dá uma estimativa de precisão. Para uma verificação pessoal, escreva um resultado observável, um prazo e sua interpretação antes de qualquer coisa acontecer.",
+      "Suponha que você espere uma resposta até sexta-feira. Uma resposta no sábado é um erro sob essa regra. Mantenha erros e casos incertos junto com os sucessos, sem alterar o prazo.",
+      "Compare o registro com uma linha de base simples, como a frequência com que essa pessoa normalmente responde dentro desse tempo. Um pequeno diário pessoal pode expor o viés retrospectivo, mas não pode estabelecer precisão preditiva."
+    ],
+    "horary-vs-tarot": [
+      "Astrologia horária vs tarô: qual é a diferença?",
+      "Faça uma pergunta, “Vamos nos encontrar na sexta-feira?” Um astrólogo horário começa com um mapa para um tempo e lugar. Um leitor de tarô pode tirar cartas para a situação, um obstáculo e um possível próximo passo.",
+      "O que você pode reproduzir?",
+      "Com o mesmo tempo, coordenadas e sistema de casas, dois leitores podem calcular o mesmo mapa. Ainda podem discordar sobre qual planeta representa o encontro. Com cartas, registre o baralho, a disposição, a ordem e a orientação para preservar a tiragem original.",
+      "Como você compararia duas leituras?",
+      "Anote cada interpretação antes de sexta-feira. “Nós vamos nos encontrar” é uma afirmação que você pode verificar. “Devo confirmar o horário” é uma sugestão que você pode agir. Mantenha esses dois tipos de declaração separados.",
+      "Se você prefere um cálculo que possa inspecionar, abra o mapa. Se usar qualquer método para reflexão, deixe a outra pessoa confirmar o plano. Nenhum método fala por ela."
+    ],
+    "void-of-course-moon-meaning": [
+      "O que é uma Lua Vazia de Curso?",
+      "Neste calendário, o intervalo começa após o último aspecto maior exato da Lua com um planeta tradicional em seu signo atual. Termina quando a Lua entra no próximo signo.",
+      "Quais aspectos contam aqui?",
+      "Verificamos conjunções, sextis, quadraturas, trígonos e oposições com o Sol, Mercúrio, Vênus, Marte, Júpiter e Saturno. Se não houver tal aspecto durante o signo, toda a passagem é marcada. Outros calendários podem usar corpos ou regras diferentes.",
+      "Como ler uma janela que atravessa a meia-noite",
+      "Imagine um trígono final às 23:40 e uma mudança de signo às 02:10 da manhã seguinte. O intervalo dura duas horas e meia. Às 01:00 ainda está em andamento mesmo que a primeira data não esteja mais visível.",
+      "Verifique ambas as datas no mesmo fuso horário. O rótulo descreve um intervalo entre aspectos. Não indica que o trabalho iniciado durante o intervalo falhará."
+    ],
+    "will-they-contact-me": [
+      "A astrologia pode prever quando alguém entrará em contato com você?",
+      "Um mapa não pode garantir uma mensagem. Pode ajudar a notar qual evento você está esperando. Uma primeira mensagem, uma resposta e um convite podem chegar em dias diferentes.",
+      "O que contaria como contato?",
+      "Suponha que você pediu a um amigo para ligar. Na terça ele curte uma foto, na quarta envia uma mensagem e na sexta liga. Se você anotou “uma ligação até quinta”, o prazo passou sem o evento.",
+      "Por que graus não são um relógio",
+      "Um leitor pode ver dois graus entre um planeta e um aspecto exato. Escolher horas, dias ou semanas após a mensagem chegar faz quase qualquer resultado parecer adequado. Escreva a unidade e a razão primeiro, ou deixe o tempo em aberto.",
+      "Escolha um prazo que faça sentido para sua situação. Se alguém pediu espaço, respeite independentemente da leitura."
+    ],
+    "horary-houses": [
+      "As doze casas na astrologia horária com exemplos",
+      "A mesma conversa pode envolver várias casas. Escolha o assunto antes de olhar as posições planetárias, para que um símbolo marcante não mude a pergunta.",
+      "Qual casa descreve o assunto?",
+      "Comece pela primeira para a pessoa que pergunta. A segunda cobre posses pessoais, a terceira mensagens e irmãos, a quarta lar e a quinta filhos e recreação. A sexta frequentemente descreve deveres diários ou pequenos animais de estimação.",
+      "Onde está a outra pessoa?",
+      "A sétima frequentemente representa um parceiro ou a outra parte de um acordo. A oitava pode descrever seus recursos. A nona cobre longas viagens e estudos superiores, a décima carreira, a décima primeira amigos e a décima segunda assuntos ocultos.",
+      "Para “Meu amigo vai devolver minha câmera?”, marque você com a primeira, a câmera com a segunda e o amigo com a décima primeira. Para “O comprador vai pagar?”, o comprador é a sétima e seus fundos a oitava. Anote sua escolha antes de interpretar qualquer aspecto."
+    ]
+  }
+}

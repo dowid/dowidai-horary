@@ -1,0 +1,209 @@
+{
+  "ui": [
+    "Gestern",
+    "Heute",
+    "Morgen",
+    "Datum und Uhrzeit",
+    "Ortszeit",
+    "Positionen anzeigen",
+    "Rückläufig",
+    "Direkt",
+    "Wählen Sie einen Planeten im Rad aus, um seine Position zu sehen. Die Grade beziehen sich auf das tropische Tierkreiszeichen. Die untenstehenden Deutungen sind symbolisch.",
+    "Beispiel zur Veranschaulichung",
+    "Probieren Sie diese Frage",
+    "Stellen Sie eine Stundenastrologie-Frage",
+    "Mondphase heute",
+    "Ungefähre beleuchtete Fläche basierend auf dem Winkel zwischen Mond und Sonne im Tierkreis.",
+    "Zunehmend",
+    "Abnehmend",
+    "Heute rückläufige Planeten",
+    "Welche Planeten scheinen sich rückwärts zu bewegen? Prüfen Sie ihre Zeichen und tägliche Bewegung oder vergleichen Sie ein anderes Datum.",
+    "Planetarische Positionen heute: Live-Tierkreisrad und Grade",
+    "Sehen Sie das aktuelle Zeichen, den Grad und die tägliche Bewegung jedes Planeten. Vergleichen Sie gestern und morgen in Ihrer Zeitzone.",
+    "Liebeskompatibilität anhand des Geburtshoroskops",
+    "Mond ohne größere Aspekte bis zum nächsten Zeichenwechsel",
+    "Wählen Sie eine Zeit, die in Ihrer Zeitzone existiert.",
+    "Tägliche Bewegung in Grad",
+    "Merkur-Rückläufigkeitskalender 2027",
+    "Alle planetarischen Positionen anzeigen",
+    "Zurzeit sind keine Planeten rückläufig.",
+    "Heute am Himmel",
+    "Diagramm prüfen",
+    "Eine Frage zum Ausprobieren",
+    "Neumond",
+    "Zunehmende Sichel",
+    "Erstes Viertel",
+    "Zunehmender Mond",
+    "Vollmond",
+    "Abnehmender Mond",
+    "Letztes Viertel",
+    "Abnehmende Sichel"
+  ],
+  "planets": [
+    [
+      "Sonnenzeichen heute",
+      "Die Sonne markiert den Jahreszyklus. In einer symbolischen Deutung fragen Sie, welches Ziel Ihre Aufmerksamkeit verdient. Vergleichen Sie die gleiche Zeit morgen, um zu sehen, wie weit die Sonne sich bewegt."
+    ],
+    [
+      "Mondzeichen heute",
+      "Der Mond wechselt schnell die Zeichen. Vergleichen Sie zwei Zeiten am selben Datum, bevor Sie Schlussfolgerungen über sein Zeichen ziehen. Ein Zeichenwechsel und ein Phasenwechsel sind getrennte Ereignisse."
+    ],
+    [
+      "Merkurzeichen heute",
+      "Merkur steht für Nachrichten und Entscheidungen. Vergleichen Sie seine tägliche Bewegung an nahegelegenen Daten. Ein Minuszeichen bedeutet scheinbare Rückwärtsbewegung, nicht ein gescheitertes Gespräch."
+    ],
+    [
+      "Venuszeichen heute",
+      "Venus wird mit Zuneigung und Werten assoziiert. Nutze sie, um darüber nachzudenken, was du gerne teilst. Eine Platzierung kann nicht bestätigen, wie eine andere Person fühlt."
+    ],
+    [
+      "Mars-Zeichen heute",
+      "Mars wird mit Handlung und Konflikt assoziiert. Frage, welcher Schritt dein nächster ist. Prüfe die tägliche Bewegung, bevor du annimmst, dass Mars sich auf einen bestimmten Grad zubewegt."
+    ],
+    [
+      "Jupiter-Zeichen heute",
+      "Jupiter wird mit Wachstum assoziiert. Vergleiche Daten, die einen Monat auseinanderliegen, um zu sehen, wie langsam er reist. Ein langer Aufenthalt in einem Zeichen wird von vielen Menschen geteilt."
+    ],
+    [
+      "Saturn-Zeichen heute",
+      "Saturn wird mit Grenzen und Verpflichtungen assoziiert. Vergleiche dasselbe Datum im nächsten Jahr. Beachte, wie viel weniger Strecke Saturn als die Sonne zurücklegt."
+    ],
+    [
+      "Uranus-Zeichen heute",
+      "Uranus wird in der modernen Astrologie mit Störungen assoziiert. Er bewegt sich langsam, also vergleiche verschiedene Jahre. Sein Zeichen allein sagt wenig über einen bestimmten Tag aus."
+    ],
+    [
+      "Neptun-Zeichen heute",
+      "Neptun wird in der modernen Astrologie mit Vorstellungskraft assoziiert. Beobachte, wie kleine Gradänderungen sich über Monate ansammeln. Trenne, was du dir vorstellst, von dem, was du überprüfen kannst."
+    ],
+    [
+      "Pluto-Zeichen heute",
+      "Pluto wird in der modernen Astrologie mit langfristigen Veränderungen assoziiert. Nahe einer Zeichen-Grenze kann er denselben Grad mehrmals überqueren. Vergleiche die Richtung an verschiedenen Daten."
+    ]
+  ],
+  "relations": [
+    [
+      "Liebt mich mein Ex noch?",
+      "Eine vertraute Geste kann Hoffnung zurückbringen. Trenne, was passiert ist, von dem, was du dir wünschst, dass es bedeutet.",
+      "Wird mein Ex diesen Monat um ein Gespräch über unsere Beziehung bitten?"
+    ],
+    [
+      "Sieht er jemand anderen?",
+      "Ein Horoskop kann keinen Betrug feststellen. Wenn du Klarheit brauchst, wähle eine Frage zu einer Vereinbarung, die ihr gemeinsam besprechen könnt.",
+      "Werden wir diese Woche über Exklusivität sprechen, wenn wir uns treffen?"
+    ],
+    [
+      "Soll ich ihm zuerst schreiben?",
+      "Überlege, was du vom Austausch möchtest und ob Kontakt erwünscht ist. Respektiere jeden Wunsch nach Abstand.",
+      "Wenn ich heute eine Einladung sende, werden wir uns bis Freitag auf eine Zeit zum Treffen einigen?"
+    ]
+  ],
+  "cases": [
+    [
+      "Er erinnert sich an deinen Geburtstag, macht aber selten Pläne. Statt eine einzelne Begrüßung als Liebesbeweis zu werten, wähle eine Geste, die eine Fortsetzung erfordert.",
+      "Wird er diese Woche unser nächstes Date arrangieren?"
+    ],
+    [
+      "Du hast um 12 Uhr eine Nachricht gesendet. Entscheide, ob ein Emoji zählt, bevor du dein Telefon überprüfst. Wenn du eine schriftliche Antwort meinst, lässt eine Reaktion die Frage offen.",
+      "Wird er mir heute vor Mitternacht meiner Zeit schreiben?"
+    ],
+    [
+      "Wann werde ich meine Seelenverwandte treffen? Beginne mit einem Treffen, das du erkennen könntest. Wenn du zu einer Veranstaltung gehst, entscheide, was als echte Verbindung zählt.",
+      "Werde ich am Wochenende auf der Veranstaltung jemanden treffen und Nummern austauschen?"
+    ],
+    [
+      "Werden wir wieder zusammenkommen? Ein Kaffee nach einer Trennung kann freundlich sein. Eine Entscheidung, wieder zu daten, beantwortet eine andere Frage.",
+      "Werden wir beide diesen Monat zustimmen, es erneut mit dem Dating zu versuchen?"
+    ],
+    [
+      "Wird mein Ex diesen Monat zurückkommen? Entscheide, ob du Kontaktaufnahme oder das Neustarten der Beziehung meinst. Halte diese Ergebnisse getrennt fest.",
+      "Wird mein Ex mich diesen Monat zu einem persönlichen Treffen einladen?"
+    ],
+    [
+      "Ihr habt über eine Hochzeit gesprochen, aber kein Datum. Gemeinsam einen Veranstaltungsort auszuwählen ist ein kleinerer Schritt, den du überprüfen kannst, ohne ein Hochzeitsjahr zu erraten.",
+      "Werden wir vor dem nächsten Monat gemeinsam einen Hochzeitsort besichtigen?"
+    ],
+    [
+      "Denkt er gerade an mich? Eine Story-Ansicht kann nicht sagen, warum jemand sie geöffnet hat. Wähle ein Zeichen von Initiative, das du tatsächlich beobachten kannst.",
+      "Wird er dieses Wochenende ein Gespräch beginnen?"
+    ],
+    [
+      "Ihr habt über einen Umzug gesprochen. Eine gemeinsame Wohnungssuche gibt dir etwas Konkreteres zum Überprüfen als eine allgemeine Hoffnung auf die Zukunft.",
+      "Werden wir diesen Monat gemeinsam eine Wohnung besichtigen?"
+    ],
+    [
+      "Ein Ex schickt ein Lied, das ihr beide mochtest. Es kann Erinnerungen zurückbringen, ohne eine Einladung zur Wiedervereinigung zu sein. Suche nach einer direkten Bitte um Gespräch.",
+      "Wird mein Ex bis Sonntag einen Anruf über uns vorschlagen?"
+    ],
+    [
+      "Eine Änderung der Wochenendpläne hat mehrere mögliche Erklärungen. Ein nützlicher nächster Schritt ist zu fragen, was jeder von euch unter Exklusivität versteht.",
+      "Werden wir uns diese Woche darauf einigen, was Exklusivität für uns bedeutet?"
+    ],
+    [
+      "Du möchtest Kaffee vorschlagen. Wenn Kontakt erwünscht ist, wähle eine klare Einladung und entscheide, wie lange du bereit bist zu warten.",
+      "Wenn ich heute frage, wird er dann einen Tag für Kaffee diese Woche vorschlagen?"
+    ]
+  ],
+  "articles": {
+    "how-to-read-horary-chart": [
+      "Wie man eine Stundenastrologie-Schau Schritt für Schritt liest",
+      "Beginne damit, das Ereignis aufzuschreiben, das deine Frage klären würde. Öffne dann das Horoskop und lies das Zeichen im ersten Haus.",
+      "Angenommen, das erste Haus beginnt im Skorpion und das siebte im Stier. In der traditionellen Stundenastrologie würdest du für dich Mars und für die andere Person Venus folgen. Finde jedes Symbol und notiere seinen Grad, bevor du nach einer Verbindung suchst.",
+      "Wenn die beiden sich einem Hauptaspekt nähern, prüfe, ob einer zuerst das Zeichen wechselt oder die Richtung umkehrt. Eine Linie im Rad allein kann dir nicht sagen, welches Ereignis als nächstes kommt."
+    ],
+    "lost-keys-horary": [
+      "Wie man mit Stundenastrologie nach einem verlorenen Gegenstand sucht",
+      "Rekonstruiere deine letzte bestätigte Sichtung, bevor du das Horoskop öffnest. Schreibe auf, welche Orte du bereits durchsucht hast.",
+      "Stell dir vor, du hast eine Tasche abgelegt, nachdem du nach Hause gekommen bist. Für persönliche Gegenstände finde den Herrscher des zweiten Hauses. Fällt er ins vierte Haus, könnte eine traditionelle Verbindung zum Zuhause dich veranlassen, den Eingang erneut zu überprüfen.",
+      "Verwandle diese Verbindung in eine kurze Suchliste. Leere jede Tasche, hebe das Futter der Tasche an und überprüfe das Regal, auf dem du die Post abgelegt hast. Notiere, wo der Gegenstand tatsächlich gefunden wurde, auch wenn das der Deutung widerspricht."
+    ],
+    "mercury-retrograde-explained": [
+      "Was bedeutet Merkur rückläufig eigentlich?",
+      "Vergleiche den Grad zur gleichen Stunde an aufeinanderfolgenden Tagen. Innerhalb eines Zeichens ist eine Bewegung von 12°10′ zu 11°55′ eine Abnahme um 15 Bogenminuten.",
+      "Nahe einer Grenze lies auch das Zeichen. Eine Bewegung von 29° Fische zu 0° Widder ist eine Vorwärtsbewegung, obwohl die angezeigte Zahl sinkt. Nutze die tägliche Vorzeichen-Geschwindigkeit, um die Richtung zu prüfen.",
+      "Wenn eine Nachricht verloren geht, überprüfe Adresse und Zustellstatus. Die scheinbare Bewegung gibt dir ein Datum zum Vergleichen, kann aber nicht diagnostizieren, was mit der Nachricht passiert ist."
+    ],
+    "evidence": [
+      "Wie genau ist die Stundenastrologie?",
+      "Eine erfolgreiche Anekdote gibt keine Genauigkeitsschätzung. Für eine persönliche Überprüfung schreibe ein beobachtbares Ergebnis, eine Frist und deine Interpretation auf, bevor etwas passiert.",
+      "Angenommen, du erwartest eine Antwort bis Freitag. Eine Antwort am Samstag ist nach dieser Regel ein Fehlschlag. Halte Fehlschläge und unklare Fälle neben Erfolgen, ohne die Frist zu verschieben.",
+      "Vergleiche die Aufzeichnung mit einer einfachen Basislinie, wie oft diese Person normalerweise innerhalb dieser Zeit antwortet. Ein kleines persönliches Tagebuch kann Rückschaufehler aufdecken, aber keine Vorhersagegenauigkeit feststellen."
+    ],
+    "horary-vs-tarot": [
+      "Stundenastrologie vs. Tarot: Was ist der Unterschied?",
+      "Nimm eine Frage: „Werden wir uns am Freitag treffen?“ Ein Stundenastrologe beginnt mit einem Horoskop für Zeit und Ort. Ein Tarot-Leser könnte Karten für die Situation, ein Hindernis und einen möglichen nächsten Schritt ziehen.",
+      "Was kannst du reproduzieren?",
+      "Mit derselben Zeit, Koordinaten und Haussystem können zwei Leser dasselbe Horoskop berechnen. Sie können sich dennoch darüber uneinig sein, welcher Planet das Treffen repräsentiert. Bei Karten notiere Deck, Legung, Reihenfolge und Ausrichtung, um die ursprüngliche Ziehung zu bewahren.",
+      "Wie würdest du zwei Deutungen vergleichen?",
+      "Schreibe jede Interpretation vor Freitag auf. „Wir werden uns treffen“ ist eine Behauptung, die du überprüfen kannst. „Ich sollte die Zeit bestätigen“ ist ein Vorschlag, den du umsetzen kannst. Halte diese beiden Arten von Aussagen getrennt.",
+      "Wenn Sie eine Berechnung bevorzugen, die Sie überprüfen können, öffnen Sie das Horoskop. Wenn Sie eine der Methoden zur Reflexion verwenden, lassen Sie die andere Person den Plan bestätigen. Keine der Methoden spricht für sie."
+    ],
+    "void-of-course-moon-meaning": [
+      "Was ist ein Leerlaufmond (Void of Course Moon)?",
+      "In diesem Kalender beginnt das Intervall nach dem letzten exakten Hauptaspekt des Mondes zu einem traditionellen Planeten in seinem aktuellen Zeichen. Es endet, wenn der Mond das nächste Zeichen betritt.",
+      "Welche Aspekte zählen hier?",
+      "Wir prüfen Konjunktionen, Sextile, Quadrate, Trigone und Oppositionen mit Sonne, Merkur, Venus, Mars, Jupiter und Saturn. Wenn es während des Zeichendurchgangs keinen solchen Aspekt gibt, wird der gesamte Zeitraum markiert. Andere Kalender können andere Himmelskörper oder Regeln verwenden.",
+      "Wie liest man ein Zeitfenster über Mitternacht hinweg?",
+      "Stellen Sie sich ein letztes Trigon um 23:40 Uhr und einen Zeichenwechsel um 02:10 Uhr am nächsten Morgen vor. Das Intervall dauert zweieinhalb Stunden. Um 01:00 Uhr ist es noch aktiv, auch wenn das erste Datum nicht mehr sichtbar ist.",
+      "Überprüfen Sie beide Daten in derselben Zeitzone. Das Label beschreibt eine Lücke zwischen Aspekten. Es gibt keinen Hinweis darauf, dass Arbeit, die während des Intervalls begonnen wird, scheitert."
+    ],
+    "will-they-contact-me": [
+      "Kann die Astrologie vorhersagen, wann jemand Sie kontaktieren wird?",
+      "Ein Horoskop kann keine Nachricht garantieren. Es kann Ihnen helfen zu erkennen, auf welches Ereignis Sie warten. Eine erste Nachricht, eine Antwort und eine Einladung können an unterschiedlichen Tagen eintreffen.",
+      "Was würde als Kontakt zählen?",
+      "Angenommen, Sie haben einen Freund gebeten anzurufen. Am Dienstag gefällt ihm ein Foto, am Mittwoch schickt er eine Nachricht und am Freitag ruft er an. Wenn Sie „ein Anruf bis Donnerstag“ notiert haben, ist die Frist ohne Ereignis verstrichen.",
+      "Warum Grad keine Uhr sind",
+      "Ein Leser könnte zwei Grad zwischen einem Planeten und einem exakten Aspekt sehen. Die Wahl von Stunden, Tagen oder Wochen nach dem Eintreffen der Nachricht lässt fast jedes Ergebnis passend erscheinen. Schreiben Sie zuerst die Einheit und den Grund oder lassen Sie die Zeitangabe offen.",
+      "Wählen Sie eine Frist, die für Ihre Situation sinnvoll ist. Wenn jemand um Abstand gebeten hat, respektieren Sie dies unabhängig von der Deutung."
+    ],
+    "horary-houses": [
+      "Die zwölf Häuser in der Stundenastrologie mit Beispielen",
+      "Dasselbe Gespräch kann mehrere Häuser betreffen. Wählen Sie das Thema, bevor Sie die Planetenpositionen betrachten, damit ein auffälliges Symbol die Frage nicht verändert.",
+      "Welches Haus beschreibt das Thema?",
+      "Beginnen Sie mit dem ersten für die fragende Person. Das zweite Haus steht für persönlichen Besitz, das dritte für Nachrichten und Geschwister, das vierte für Zuhause und das fünfte für Kinder und Freizeit. Das sechste beschreibt oft tägliche Pflichten oder kleine Haustiere.",
+      "Wo ist die andere Person?",
+      "Das siebte Haus repräsentiert oft einen Partner oder die andere Partei eines Vertrags. Das achte kann deren Ressourcen beschreiben. Das neunte steht für lange Reisen und höhere Bildung, das zehnte für Karriere, das elfte für Freunde und das zwölfte für verborgene Angelegenheiten.",
+      "Für „Wird mein Freund meine Kamera zurückgeben?“ markieren Sie sich mit dem ersten Haus, die Kamera mit dem zweiten und den Freund mit dem elften. Für „Wird der Käufer bezahlen?“ ist der Käufer das siebte Haus und seine Mittel das achte. Notieren Sie Ihre Wahl, bevor Sie einen Aspekt interpretieren."
+    ]
+  }
+}

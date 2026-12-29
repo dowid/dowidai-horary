@@ -25,7 +25,53 @@
     month.onchange=type.onchange=filter;
     month.parentElement.hidden=false;
   }
-  $('skyZone').onclick=()=>{local=!local;format();filter()};
+  const wheel=$('wheelForm'), input=$('wheelDate'), clock=root.querySelector('.sky-clock time');
+  function dateValue(date){
+    const offset=local?date.getTimezoneOffset():0;
+    return new Date(date.getTime()-offset*60000).toISOString().slice(0,16);
+  }
+  function syncWheel(){
+    if(!wheel)return;
+    input.value=dateValue(new Date(clock.dateTime));
+    $('wheelZone').textContent=local?zone:'UTC';
+  }
+  $('skyZone').onclick=()=>{local=!local;format();filter();syncWheel()};
+  if(wheel){
+    wheel.hidden=false;
+    syncWheel();
+    wheel.querySelectorAll('[data-day]').forEach(button=>button.onclick=()=>{
+      const date=new Date(), shift=Number(button.dataset.day);
+      if(local)date.setDate(date.getDate()+shift);
+      else date.setUTCDate(date.getUTCDate()+shift);
+      input.value=dateValue(date);
+      wheel.requestSubmit();
+    });
+    let pending;
+    wheel.onsubmit=async ev=>{
+      ev.preventDefault();
+      pending?.abort();
+      const controller=pending=new AbortController();
+      const output=wheel.querySelector('output');
+      const date=new Date(input.value+(local?'':'Z'));
+      if(isNaN(date)||dateValue(date)!==input.value){
+        output.textContent=wheel.dataset.invalid;return;
+      }
+      output.textContent='…';
+      try{
+        const res=await fetch('/api/sky/wheel/'+lang+'/'+tool+'?instant='+encodeURIComponent(date.toISOString()),{signal:controller.signal});
+        if(!res.ok)throw Error();
+        const html=await res.text();
+        if(controller.signal.aborted)return;
+        $('wheelPanel').innerHTML=html;
+        clock.dateTime=date.toISOString();
+        format();
+        output.textContent='';
+        event('calculated');
+      }catch(err){
+        if(!controller.signal.aborted)output.textContent=root.dataset.error;
+      }
+    };
+  }
   format();
   function event(action){
     const api=window.HoraryAnalytics,headers=api?.calculatorHeaders();
@@ -40,7 +86,7 @@
   document.addEventListener('skyConsent',()=>event('open'));
   root.querySelector('.sky-cta')?.addEventListener('click',()=>event('calculator'));
   root.addEventListener('submit',async ev=>{
-    if(ev.target.id==='astroForm')return;
+    if(ev.target===wheel||ev.target.id==='astroForm')return;
     ev.preventDefault();
     const form=ev.target,btn=form.querySelector('button');
     btn.disabled=true;

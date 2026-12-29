@@ -1,0 +1,209 @@
+{
+  "ui": [
+    "Wczoraj",
+    "Dziś",
+    "Jutro",
+    "Data i godzina",
+    "Czas lokalny",
+    "Pokaż pozycje",
+    "Retrogradacja",
+    "Progresja",
+    "Wybierz planetę na kole, aby zobaczyć jej pozycję. Stopnie odnoszą się do zodiaku tropikalnego. Poniższe interpretacje mają charakter symboliczny.",
+    "Przykład z omówieniem",
+    "Wypróbuj to pytanie",
+    "Zadaj pytanie horarne",
+    "Faza Księżyca dziś",
+    "Przybliżona oświetlona część na podstawie kąta między Księżycem a Słońcem w zodiaku.",
+    "Przybywający",
+    "Ubywający",
+    "Planety w retrogradacji dziś",
+    "Które planety pozornie poruszają się wstecz? Sprawdź ich znaki i dzienny ruch lub porównaj z inną datą.",
+    "Pozycje planet dziś: aktualne koło zodiaku i stopnie",
+    "Zobacz aktualny znak, stopień i dzienny ruch każdej planety. Porównaj wczoraj i jutro w swojej strefie czasowej.",
+    "Kompatybilność miłosna według horoskopu urodzeniowego",
+    "Księżyc bez głównych aspektów do następnej zmiany znaku",
+    "Wybierz czas obowiązujący w Twojej strefie czasowej.",
+    "Dzienny ruch w stopniach",
+    "Kalendarz retrogradacji Merkurego 2027",
+    "Zobacz wszystkie pozycje planet",
+    "W tej chwili żadna planeta nie jest w retrogradacji.",
+    "Dziś na niebie",
+    "Sprawdź wykres",
+    "Pytanie do wypróbowania",
+    "Nów",
+    "Księżyc w pierwszej kwadrze (przybywający sierp)",
+    "Pierwsza kwadra",
+    "Księżyc przybywający przed pełnią",
+    "Pełnia",
+    "Księżyc ubywający po pełni",
+    "Ostatnia kwadra",
+    "Księżyc w ostatniej fazie ubywającego sierpa"
+  ],
+  "planets": [
+    [
+      "Znak Słońca dziś",
+      "Słońce wyznacza roczny cykl. W symbolicznym odczycie zapytaj, jaki cel zasługuje na Twoją uwagę. Porównaj ten sam czas jutro, aby zobaczyć, jak daleko Słońce się przesuwa."
+    ],
+    [
+      "Znak Księżyca dziś",
+      "Księżyc szybko zmienia znaki. Porównaj dwa czasy w tym samym dniu, zanim wyciągniesz wnioski o jego znaku. Zmiana znaku i zmiana fazy to oddzielne wydarzenia."
+    ],
+    [
+      "Znak Merkurego dziś",
+      "Merkury kojarzony jest z wiadomościami i decyzjami. Porównaj jego dzienny ruch w pobliżu dat. Minus oznacza pozorny ruch wsteczny, a nie nieudane rozmowy."
+    ],
+    [
+      "Znak Wenus dziś",
+      "Wenus jest kojarzona z uczuciami i wartościami. Użyj jej, aby zastanowić się, co lubisz dzielić. Pozycja nie może potwierdzić, jak czuje się inna osoba."
+    ],
+    [
+      "Znak Marsa dzisiaj",
+      "Mars jest kojarzony z działaniem i konfliktem. Zapytaj, jaki krok należy podjąć Tobie. Sprawdź codzienny ruch, zanim założysz, że Mars zmierza ku określonemu stopniowi."
+    ],
+    [
+      "Znak Jowisza dzisiaj",
+      "Jowisz jest kojarzony ze wzrostem. Porównaj daty oddalone o miesiąc, aby zobaczyć, jak powoli się porusza. Długie przebywanie w znaku dotyczy wielu osób."
+    ],
+    [
+      "Znak Saturna dzisiaj",
+      "Saturn jest kojarzony z granicami i zobowiązaniami. Porównaj tę samą datę w przyszłym roku. Zauważ, jak dużo mniej pokrywa Saturn niż Słońce."
+    ],
+    [
+      "Znak Urana dzisiaj",
+      "Uran jest kojarzony z zakłóceniami we współczesnej astrologii. Porusza się powoli, więc porównaj różne lata. Sam znak mówi niewiele o konkretnym dniu."
+    ],
+    [
+      "Znak Neptuna dzisiaj",
+      "Neptun jest kojarzony z wyobraźnią we współczesnej astrologii. Obserwuj, jak małe zmiany stopnia kumulują się przez miesiące. Oddziel to, co wyobrażasz sobie, od tego, co możesz sprawdzić."
+    ],
+    [
+      "Znak Plutona dzisiaj",
+      "Pluton jest kojarzony z długotrwałymi zmianami we współczesnej astrologii. Blisko granicy znaku może przekraczać ten sam stopień wielokrotnie. Porównaj kierunek w różnych datach."
+    ]
+  ],
+  "relations": [
+    [
+      "Czy mój były nadal mnie kocha?",
+      "Znany gest może przywrócić nadzieję. Oddziel to, co się wydarzyło, od tego, co chciałbyś, aby to oznaczało.",
+      "Czy mój były poprosi o rozmowę o naszym związku w tym miesiącu?"
+    ],
+    [
+      "Czy spotyka się z kimś innym?",
+      "Horoskop nie może potwierdzić niewierności. Jeśli potrzebujesz jasności, wybierz pytanie o umowę, którą możecie omówić razem.",
+      "Czy porozmawiamy o wyłączności, gdy spotkamy się w tym tygodniu?"
+    ],
+    [
+      "Czy powinienem napisać do niego pierwszy?",
+      "Zastanów się, czego oczekujesz od wymiany i czy kontakt jest mile widziany. Szanuj każdą prośbę o przestrzeń.",
+      "Jeśli dziś wyślę jedno zaproszenie, czy do piątku ustalimy czas spotkania?"
+    ]
+  ],
+  "cases": [
+    [
+      "On pamięta o Twoich urodzinach, ale rzadko robi plany. Zamiast traktować jedno życzenie jako dowód miłości, wybierz gest wymagający kontynuacji.",
+      "Czy on zorganizuje nasze kolejne spotkanie w tym tygodniu?"
+    ],
+    [
+      "Wysłałeś wiadomość w południe. Zdecyduj, czy emoji się liczy, zanim sprawdzisz telefon. Jeśli oczekujesz pisemnej odpowiedzi, sama reakcja pozostawia pytanie otwarte.",
+      "Czy on napisze do mnie dzisiaj przed północą według mojego czasu?"
+    ],
+    [
+      "Kiedy spotkam swoją bratnią duszę? Zacznij od spotkania, które mógłbyś rozpoznać. Jeśli idziesz na zebranie, zdecyduj, co będzie liczyć się jako prawdziwe połączenie.",
+      "Czy spotkam kogoś na zebraniu w ten weekend i wymienimy się numerami?"
+    ],
+    [
+      "Czy wrócimy do siebie? Kawa po rozstaniu może być przyjacielska. Decyzja o ponownym randkowaniu to inna kwestia.",
+      "Czy oboje zgodzimy się spróbować ponownie randkować w tym miesiącu?"
+    ],
+    [
+      "Czy mój były wróci w tym miesiącu? Zdecyduj, czy masz na myśli nawiązanie kontaktu, czy wznowienie związku. Zapisz te wyniki oddzielnie.",
+      "Czy mój były zaprosi mnie na spotkanie osobiście w tym miesiącu?"
+    ],
+    [
+      "Rozmawialiście o ślubie, ale nie macie daty. Wspólny wybór miejsca to mniejszy krok, który możesz sprawdzić bez zgadywania roku ślubu.",
+      "Czy odwiedzimy razem miejsce ślubu przed przyszłym miesiącem?"
+    ],
+    [
+      "Czy teraz o mnie myśli? Widok historii nie powie, dlaczego ktoś ją otworzył. Wybierz znak inicjatywy, który możesz faktycznie zaobserwować.",
+      "Czy on zacznie rozmowę w ten weekend?"
+    ],
+    [
+      "Rozmawialiście o przeprowadzce. Wspólne poszukiwanie mieszkania daje coś bardziej konkretnego do oceny niż ogólna nadzieja na przyszłość.",
+      "Czy obejrzymy razem mieszkanie w tym miesiącu?"
+    ],
+    [
+      "Były wysyła piosenkę, którą oboje lubiliście. Może przywołać wspomnienia, nie będąc zaproszeniem do pojednania. Szukaj bezpośredniej prośby o rozmowę.",
+      "Czy mój były zaproponuje rozmowę o nas do niedzieli?"
+    ],
+    [
+      "Zmiana planów na weekend ma kilka możliwych wyjaśnień. Przydatnym kolejnym krokiem jest zapytanie, co każde z was rozumie przez bycie wyłącznym.",
+      "Czy zgodzimy się, co oznacza dla nas wyłączność w tym tygodniu?"
+    ],
+    [
+      "Chcesz zaproponować kawę. Jeśli kontakt jest mile widziany, wybierz jedno proste zaproszenie i zdecyduj, jak długo jesteś gotów czekać.",
+      "Jeśli zapytam dziś, czy on zasugeruje dzień na kawę w tym tygodniu?"
+    ]
+  ],
+  "articles": {
+    "how-to-read-horary-chart": [
+      "Jak krok po kroku czytać horarny wykres astrologiczny",
+      "Zacznij od zapisania wydarzenia, które rozstrzygnie twoje pytanie. Następnie otwórz wykres i przeczytaj znak na pierwszym domu.",
+      "Załóżmy, że pierwszy dom zaczyna się w Skorpionie, a siódmy w Byku. W tradycyjnej astrologii horarnej śledziłbyś Marsa dla siebie i Wenus dla drugiej osoby. Znajdź każdy symbol i zanotuj jego stopień, zanim poszukasz połączenia.",
+      "Jeśli oba planety zbliżają się do głównego aspektu, sprawdź, czy któraś z nich najpierw zmienia znak lub odwraca kierunek. Sama linia na kole nie powie ci, które zdarzenie nastąpi jako pierwsze."
+    ],
+    "lost-keys-horary": [
+      "Jak szukać zgubionego przedmiotu za pomocą astrologii horarnej",
+      "Odtwórz ostatnie potwierdzone miejsce widzenia przed otwarciem wykresu. Zapisz, które miejsca już sprawdziłeś.",
+      "Wyobraź sobie, że odłożyłeś torbę po powrocie do domu. Dla rzeczy osobistych znajdź władcę drugiego domu. Jeśli przypada on na czwarty dom, tradycyjne powiązanie z domem może skłonić cię do ponownego sprawdzenia wejścia.",
+      "Przekształć to powiązanie w krótką listę miejsc do przeszukania. Opróżnij każdą kieszeń, podnieś podszewkę torby i sprawdź półkę, na której zostawiłeś pocztę. Zanotuj, gdzie przedmiot faktycznie się znalazł, nawet jeśli przeczy to interpretacji."
+    ],
+    "mercury-retrograde-explained": [
+      "Co tak naprawdę oznacza Merkury w retrogradacji?",
+      "Porównaj stopień o tej samej godzinie w kolejnych dniach. W obrębie jednego znaku ruch z 12°10′ do 11°55′ to spadek o 15 minut łuku.",
+      "Blisko granicy przeczytaj też znak. Przesunięcie z 29° Ryb do 0° Barana to ruch do przodu, mimo że wyświetlana liczba spada. Użyj podpisanej dziennej prędkości, aby sprawdzić kierunek.",
+      "Jeśli wiadomość zaginie, zweryfikuj adres i status dostawy. Pozorny ruch daje datę do porównania, ale nie może zdiagnozować, co się stało z wiadomością."
+    ],
+    "evidence": [
+      "Jak dokładna jest astrologia horarna?",
+      "Udana anegdota nie daje oceny dokładności. Dla osobistej weryfikacji zapisz jeden obserwowalny wynik, termin i swoją interpretację przed wystąpieniem czegokolwiek.",
+      "Załóżmy, że oczekujesz odpowiedzi do piątku. Odpowiedź w sobotę to nietrafienie według tej reguły. Przechowuj nietrafienia i niejasne przypadki obok sukcesów, nie przesuwając terminu.",
+      "Porównaj zapis z prostą bazą, na przykład jak często ta osoba zwykle odpowiada w tym czasie. Mały osobisty dziennik może ujawnić efekt retrospekcji, ale nie ustali dokładności przewidywań."
+    ],
+    "horary-vs-tarot": [
+      "Astrologia horarna a tarot: jaka jest różnica?",
+      "Weź jedno pytanie: „Czy spotkamy się w piątek?” Astrolog horarny zaczyna od wykresu dla czasu i miejsca. Tarocista może wyciągnąć karty dla sytuacji, przeszkody i możliwego następnego kroku.",
+      "Co możesz odtworzyć?",
+      "Przy tych samych czasie, współrzędnych i systemie domów dwóch astrologów może obliczyć ten sam wykres. Nadal mogą się nie zgadzać, która planeta reprezentuje spotkanie. Przy kartach zapisz talię, rozkład, kolejność i orientację, aby zachować oryginalny układ.",
+      "Jak porównałbyś dwa odczyty?",
+      "Zapisz każdą interpretację przed piątkiem. „Spotkamy się” to twierdzenie, które możesz sprawdzić. „Powinienem potwierdzić czas” to sugestia, na którą możesz zareagować. Trzymaj te dwa typy wypowiedzi osobno.",
+      "Jeśli wolisz obliczenia, które możesz sprawdzić, otwórz wykres. Jeśli używasz którejkolwiek metody do refleksji, pozwól drugiej osobie potwierdzić plan. Żadna z metod nie wypowiada się za nią."
+    ],
+    "void-of-course-moon-meaning": [
+      "Co to jest Księżyc bez kursu?",
+      "W tym kalendarzu okres zaczyna się po ostatnim dokładnym głównym aspekcie Księżyca do tradycyjnej planety w jego aktualnym znaku. Kończy się, gdy Księżyc wchodzi w następny znak.",
+      "Które aspekty tutaj się liczą?",
+      "Sprawdzamy koniunkcje, sekstyle, kwadratury, trygony i opozycje ze Słońcem, Merkurym, Wenus, Marsem, Jowiszem i Saturnem. Jeśli w trakcie znaku nie ma takiego aspektu, cały okres jest zaznaczony. Inne kalendarze mogą używać innych ciał niebieskich lub zasad.",
+      "Jak czytać okno przez północ",
+      "Wyobraź sobie ostatni trygon o 23:40 i zmianę znaku o 02:10 następnego ranka. Okres trwa dwie i pół godziny. O 01:00 nadal trwa, nawet jeśli pierwsza data nie jest już widoczna.",
+      "Sprawdź obie daty w tej samej strefie czasowej. Etykieta opisuje przerwę między aspektami. Nie daje to dowodu, że praca rozpoczęta w tym okresie zakończy się niepowodzeniem."
+    ],
+    "will-they-contact-me": [
+      "Czy astrologia może przewidzieć, kiedy ktoś się z tobą skontaktuje?",
+      "Wykres nie może zagwarantować wiadomości. Może pomóc zauważyć, na które wydarzenie czekasz. Pierwsza wiadomość, odpowiedź i zaproszenie mogą nadejść w różne dni.",
+      "Co można uznać za kontakt?",
+      "Załóżmy, że poprosiłeś przyjaciela o telefon. We wtorek polubił zdjęcie, w środę wysłał SMS, a w piątek zadzwonił. Jeśli zapisałeś „telefon do czwartku”, termin minął bez zdarzenia.",
+      "Dlaczego stopnie nie są zegarem",
+      "Czytelnik może zobaczyć dwa stopnie między planetą a dokładnym aspektem. Wybierając godziny, dni lub tygodnie po nadejściu wiadomości, prawie każdy wynik wydaje się pasować. Najpierw zapisz jednostkę i powód lub pozostaw czas otwarty.",
+      "Wybierz jeden termin, który ma sens w twojej sytuacji. Jeśli ktoś poprosił o przestrzeń, uszanuj to niezależnie od odczytu."
+    ],
+    "horary-houses": [
+      "Dwanaście domów w astrologii horarnej z przykładami",
+      "Ta sama rozmowa może obejmować kilka domów. Wybierz temat przed spojrzeniem na pozycje planet, aby wyrazisty symbol nie zmienił pytania.",
+      "Który dom opisuje temat?",
+      "Zacznij od pierwszego dla pytającego. Drugi dotyczy osobistych posiadłości, trzeci wiadomości i rodzeństwa, czwarty domu, a piąty dzieci i rekreacji. Szósty często opisuje codzienne obowiązki lub małe zwierzęta.",
+      "Gdzie jest druga osoba?",
+      "Siódmy często reprezentuje partnera lub drugą stronę umowy. Ósmy może opisywać ich zasoby. Dziewiąty dotyczy długich podróży i wyższego wykształcenia, dziesiąty kariery, jedenasty przyjaciół, a dwunasty spraw ukrytych.",
+      "Dla pytania „Czy mój przyjaciel zwróci mój aparat?” oznacz siebie pierwszym domem, aparat drugim, a przyjaciela jedenastym. Dla „Czy kupujący zapłaci?” kupujący to siódmy, a jego fundusze ósmy. Zanotuj swój wybór przed interpretacją aspektu."
+    ]
+  }
+}

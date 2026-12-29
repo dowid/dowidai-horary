@@ -1,0 +1,209 @@
+{
+  "ui": [
+    "Dünən",
+    "Bu gün",
+    "Sabah",
+    "Tarix və vaxt",
+    "Yerel vaxt",
+    "Vəzifələri göstər",
+    "Retrograd",
+    "Birbaşa",
+    "Vəzifənin mövqeyini görmək üçün təkərdə bir planet seçin. Dərəcələr tropik bürcə aiddir. Aşağıdakı şərhlər simvolikdir.",
+    "İşlənmiş nümunə",
+    "Bu sualı sınayın",
+    "Sual astrologiyası sualı verin",
+    "Bu gün Ay fazası",
+    "Ay və Günəş arasındakı bucaq əsasında təxmin edilən işıqlanma fraksiyası.",
+    "Artan",
+    "Azalan",
+    "Bu gün retrograd planetlər",
+    "Hansı planetlər geriyə doğru hərəkət edir kimi görünür? Bürclərinə və gündəlik hərəkətlərinə baxın, ya da başqa bir tarixi müqayisə edin.",
+    "Bu gün planetlərin mövqeləri: canlı bürc təkəri və dərəcələr",
+    "Hər planetin cari bürcünü, dərəcəsini və gündəlik hərəkətini görün. Vaxt zonanızda dünən və sabahı müqayisə edin.",
+    "Doğum cədvəlinə görə sevgi uyğunluğu",
+    "Növbəti bürc dəyişməsinə qədər əsas aspektsiz Ay",
+    "Vaxt zonanızda mövcud olan vaxtı seçin.",
+    "Gündəlik hərəkət dərəcələrlə",
+    "Merkuri retrograd təqvimi 2027",
+    "Bütün planet mövqelərini görün",
+    "Bu vaxt heç bir planet retrograd deyil.",
+    "Bu gün səma",
+    "Cədvələ baxın",
+    "Sınamaq üçün sual",
+    "Yeni ay",
+    "Artan hilal",
+    "Birinci dörddəbir",
+    "Bədirlənən Ay",
+    "Tam ay",
+    "Bədirlənmədən sonra kiçilən Ay",
+    "Son dörddəbir",
+    "Azalan hilal"
+  ],
+  "planets": [
+    [
+      "Bu gün Günəş bürcü",
+      "Günəş illik dövrü göstərir. Simvolik oxunuşda hansı məqsədin diqqətinizi çəkdiyini soruşun. Günəşin nə qədər hərəkət etdiyini görmək üçün sabahın eyni vaxtını müqayisə edin."
+    ],
+    [
+      "Bu gün Ay bürcü",
+      "Ay bürcləri tez dəyişir. Bürc haqqında nəticə çıxarmadan əvvəl eyni tarixdə iki vaxtı müqayisə edin. Bürc dəyişməsi və faza dəyişməsi ayrı hadisələrdir."
+    ],
+    [
+      "Bu gün Merkuri bürcü",
+      "Merkuri mesajlar və qərarlarla əlaqəlidir. Yaxın tarixlərdə gündəlik hərəkətini müqayisə edin. Mənfi işarə görünən geriyə hərəkəti göstərir, uğursuz söhbət deyil."
+    ],
+    [
+      "Bu gün Venera bürcü",
+      "Venera məhəbbət və dəyərlərlə əlaqələndirilir. Paylaşmaqdan zövq aldığınız şeylər üzərində düşünmək üçün istifadə edin. Bir yerləşmə başqa bir şəxsin necə hiss etdiyini təsdiqləyə bilməz."
+    ],
+    [
+      "Mars bu gün hansı bürcdədir",
+      "Mars hərəkət və münaqişə ilə əlaqələndirilir. Hansı addımı atmalı olduğunuzu soruşun. Marsın müəyyən bir dərəcəyə doğru hərəkət etdiyini güman etməzdən əvvəl gündəlik hərəkətini yoxlayın."
+    ],
+    [
+      "Yupiter bu gün hansı bürcdədir",
+      "Yupiter böyümə ilə əlaqələndirilir. Bir ay fərqlə tarixləri müqayisə edərək onun nə qədər yavaş hərəkət etdiyini görün. Bir bürcdə uzun müddət qalmaq bir çox insanla paylaşılır."
+    ],
+    [
+      "Saturn bu gün hansı bürcdədir",
+      "Saturn sərhədlər və öhdəliklərlə əlaqələndirilir. Gələn ilin eyni tarixini müqayisə edin. Saturnun Günəşdən nə qədər az məsafə qət etdiyini müşahidə edin."
+    ],
+    [
+      "Uran bu gün hansı bürcdədir",
+      "Uran müasir astrologiyada pozulma ilə əlaqələndirilir. O, yavaş hərəkət edir, buna görə fərqli illəri müqayisə edin. Onun bürcü təkcə müəyyən bir gün haqqında az məlumat verir."
+    ],
+    [
+      "Neptun bu gün hansı bürcdədir",
+      "Neptun müasir astrologiyada təsəvvürlə əlaqələndirilir. Dərəcədəki kiçik dəyişikliklərin aylar ərzində necə yığıldığını izləyin. Təsəvvür etdiklərinizi yoxlaya bildiklərinizdən ayırın."
+    ],
+    [
+      "Pluton bu gün hansı bürcdədir",
+      "Pluton müasir astrologiyada uzunmüddətli dəyişikliklərlə əlaqələndirilir. Bürc sərhədinə yaxın bir neçə dəfə eyni dərəcəni keçə bilər. Fərqli tarixlərdə istiqaməti müqayisə edin."
+    ]
+  ],
+  "relations": [
+    [
+      "Mənim keçmişim hələ də məni sevir?",
+      "Tanış bir jest ümid gətirə bilər. Baş verənləri istədiyiniz mənadan ayırın.",
+      "Keçmişim bu ay münasibətimiz barədə danışmaq istəyəcəkmi?"
+    ],
+    [
+      "O, başqa biri ilə görüşür?",
+      "Bir cədvəl xəyanəti müəyyən edə bilməz. Əgər aydınlıq lazımdırsa, birlikdə müzakirə edə biləcəyiniz bir razılaşma haqqında sual seçin.",
+      "Bu həftə görüşəndə eksklüzivlik barədə danışacağıq?"
+    ],
+    [
+      "İlk mesajı mən göndərməliyəm?",
+      "Mübadilədən nə istədiyinizi və əlaqənin xoş qarşılanıb-qarşılanmadığını nəzərə alın. Hər hansı məkan tələbinə hörmət edin.",
+      "Bu gün bir dəvət göndərsəm, cümə gününə qədər görüş vaxtında razılaşacağıq?"
+    ]
+  ],
+  "cases": [
+    [
+      "O, ad gününüzü xatırlayır, amma nadir hallarda plan qurur. Bir təbriki sevgi sübutu kimi qəbul etmək əvəzinə, davamlılıq tələb edən bir jest seçin.",
+      "O, bu həftə növbəti görüşümüzü təşkil edəcəkmi?"
+    ],
+    [
+      "Siz günorta mesaj göndərdiniz. Telefonunuzu yoxlamazdan əvvəl emoji sayılıb-sayılmayacağına qərar verin. Yazılı cavab nəzərdə tutursunuzsa, yalnız reaksiya sualı açıq qoyur.",
+      "O, bu gün mənim vaxtıma görə gecəyarısından əvvəl mesaj göndərəcəkmi?"
+    ],
+    [
+      "Öz ruh yoldaşımı nə vaxt tanıyacağam? Tanıya biləcəyiniz bir görüşlə başlayın. Əgər bir toplaşmaya gedirsinizsə, həqiqi əlaqə sayılacaq şeyi müəyyən edin.",
+      "Bu həftəsonu toplaşmada kimsə ilə tanış olub nömrə mübadiləsi edəcəyəm?"
+    ],
+    [
+      "Biz yenidən birləşəcəyikmi? Ayrılıqdan sonra qəhvə dostcasına ola bilər. Yenidən görüşməyə başlamaq qərarı fərqli bir suala cavab verərdi.",
+      "Bu ay hər ikimiz yenidən görüşməyə çalışmağa razılaşacağıq?"
+    ],
+    [
+      "Keçmişim bu ay geri dönəcəkmi? Əlaqə qurmaq və ya münasibəti yenidən başlatmaq istədiyinizi qərarlaşdırın. Bu nəticələri ayrıca qeyd edin.",
+      "Keçmişim bu ay məni şəxsən görüşməyə dəvət edəcəkmi?"
+    ],
+    [
+      "Toy barədə danışmısınız, amma tarix yoxdur. Birgə məkan seçmək, toy ilini təxmin etmədən yoxlaya biləcəyiniz kiçik bir addımdır.",
+      "Gələn aya qədər birgə toy məkanına baxacağıq?"
+    ],
+    [
+      "O, indi məni düşünür? Bir hekayə baxışı kimin niyə açdığını deyə bilməz. Həqiqətən müşahidə edə biləcəyiniz təşəbbüs əlamətini seçin.",
+      "O, bu həftəsonu söhbətə başlayacaqmı?"
+    ],
+    [
+      "Siz köçmək barədə danışıbsınız. Birgə mənzil axtarışı gələcək barədə ümumi ümiddən daha konkret bir şey verir.",
+      "Bu ay birgə mənzilə baxacağıq?"
+    ],
+    [
+      "Keçmişiniz ikinizin bəyəndiyi bir mahnı göndərir. Bu, yenidən birləşmək dəvəti olmadan xatirələri geri gətirə bilər. Danışmaq üçün birbaşa tələb axtarın.",
+      "Keçmişim bazar gününə qədər bizim haqqımızda zəng təklif edəcəkmi?"
+    ],
+    [
+      "Həftəsonu planlarında dəyişiklik bir neçə mümkün izahı var. Növbəti faydalı addım hər birinizin eksklüzivlikdən nə başa düşdüyünü soruşmaqdır.",
+      "Bu həftə eksklüzivliyin bizim üçün nə demək olduğunu razılaşacağıq?"
+    ],
+    [
+      "Qəhvə təklif etmək istəyirsiniz. Əgər əlaqə xoş qarşılanırsa, sadə bir dəvət seçin və nə qədər gözləməkdə rahat olduğunuzu qərarlaşdırın.",
+      "Əgər bu gün soruşsam, o, bu həftə üçün qəhvə gününü təklif edəcəkmi?"
+    ]
+  ],
+  "articles": {
+    "how-to-read-horary-chart": [
+      "Sual astrologiyası cədvəlini addım-addım necə oxumaq olar",
+      "Sualınızı həll edəcək hadisəni yazmaqla başlayın. Sonra cədvəli açın və birinci evdəki bürcü oxuyun.",
+      "Tutaq ki, birinci ev Əqrəb bürcündə başlayır, yeddinci ev isə Buğa bürcündədir. Ənənəvi sual astrologiyasında özünüz üçün Marsı, digər şəxs üçün isə Veneranı izləyərdiniz. Hər simvolu tapın və əlaqə axtarmadan əvvəl onun dərəcəsini qeyd edin.",
+      "Əgər ikisi böyük aspektə yaxınlaşırsa, hər hansı birinin əvvəlcə bürc dəyişib-dəyişmədiyini və ya istiqamətini tərsinə çevirdiyini yoxlayın. Təkcə təkər üzərindəki xətt növbəti hadisənin hansının olduğunu deyə bilməz."
+    ],
+    "lost-keys-horary": [
+      "Sual astrologiyası ilə itmiş əşyanı necə axtarmaq olar",
+      "Cədvəli açmazdan əvvəl son təsdiqlənmiş görmə anınızı yenidən qurun. Hansı yerləri artıq yoxladığınızı yazın.",
+      "Tutaq ki, evə gələndən sonra çantanı yerə qoydunuz. Şəxsi əşyalar üçün ikinci evin hökmdarını tapın. Əgər o, dördüncü evdədirsə, ənənəvi evlə əlaqə sizi girişə yenidən baxmağa təşviq edə bilər.",
+      "Bu əlaqəni qısa axtarış siyahısına çevirin. Hər cibinizi boşaldın, çanta astarını qaldırın və poçtu qoyduğunuz rəfi yoxlayın. Əşyanın əslində harada tapıldığını qeyd edin, hətta bu oxunuşla ziddiyyət təşkil etsə belə."
+    ],
+    "mercury-retrograde-explained": [
+      "Merkuri retroqrad nə deməkdir?",
+      "Eyni saatda ardıcıl günlərdə dərəcəni müqayisə edin. Bir bürc daxilində 12°10′-dən 11°55′-ə hərəkət 15 dəqiqə bucaq azalmağıdır.",
+      "Sərhədə yaxın olduqda, bürcü də oxuyun. 29° Balıqlardan 0° Qoç bürcünə keçmək irəli hərəkətdir, baxmayaraq ki, göstərilən rəqəm azalır. İstiqaməti yoxlamaq üçün imzalı gündəlik sürətdən istifadə edin.",
+      "Əgər mesaj itibsə, ünvanı və çatdırılma vəziyyətini təsdiqləyin. Görünən hərəkət sizə müqayisə üçün tarix verir, amma mesajın başına nə gəldiyini diaqnoz edə bilməz."
+    ],
+    "evidence": [
+      "Sual astrologiyası nə qədər dəqiqdir?",
+      "Uğurlu bir anekdot dəqiqlik barədə heç bir qiymətləndirmə vermir. Şəxsi yoxlama üçün, heç nə baş verməzdən əvvəl bir müşahidə olunan nəticə, son tarix və öz təfsirinizi yazın.",
+      "Tutaq ki, cümə gününə cavab gözləyirsiniz. Şənbə günü cavab almaq həmin qayda üzrə uğursuzluq sayılır. Uğursuzluqları və qeyri-müəyyən halları uğurlarla yanaşı saxlayın, son tarixi dəyişmədən.",
+      "Qeydi sadə bir baza xətti ilə müqayisə edin, məsələn, bu şəxsin adətən həmin müddət ərzində nə qədər tez-tez cavab verdiyi. Kiçik şəxsi gündəlik geriyə baxış meylini aşkar edə bilər, amma proqnoz dəqiqliyini müəyyən edə bilməz."
+    ],
+    "horary-vs-tarot": [
+      "Sual astrologiyası və tarot: fərq nədir?",
+      "Bir sual götürək, “Biz cümə günü görüşəcəyikmi?” Sual astrologiyası oxucusu vaxt və məkan üçün cədvəl hazırlayır. Tarot oxucusu vəziyyət, maneə və mümkün növbəti addım üçün kartlar çəkə bilər.",
+      "Nəyi təkrar edə bilərsiniz?",
+      "Eyni vaxt, koordinatlar və ev sistemi ilə iki oxucu eyni cədvəli hesablaya bilər. Hələ də hansı planetin görüşü təmsil etdiyinə razılaşmaya bilərlər. Kartlarda isə orijinal çəkilişi qorumaq üçün dəsti, yayımı, sırasını və istiqamətini qeyd edin.",
+      "İki oxunuşu necə müqayisə edərdiniz?",
+      "Hər təfsiri cümə günündən əvvəl yazın. “Biz görüşəcəyik” yoxlamaq üçün iddiadır. “Vaxtı təsdiqləməliyəm” isə hərəkətə keçə biləcəyiniz təklifdir. Bu iki tip bəyanatı ayrı saxlayın.",
+      "Əgər hesablama üsulunu yoxlamaq istəyirsinizsə, cədvəli açın. Əks etdirmə üçün hər iki üsuldan istifadə edirsinizsə, digər şəxs planı təsdiqləsin. Heç bir üsul onların adından danışmır."
+    ],
+    "void-of-course-moon-meaning": [
+      "Boşluqda olan Ay nədir?",
+      "Bu təqvimdə interval Ayın cari bürcündə ən son dəqiq əsas aspektindən sonra başlayır. Interval Ay növbəti bürcə daxil olanda bitir.",
+      "Burada hansı aspektlər nəzərə alınır?",
+      "Biz Günəş, Merkuri, Venera, Mars, Yupiter və Saturn ilə konjunksiyalar, sekstil, kvadrat, trigon və opozisiyaları yoxlayırıq. Əgər bürc ərzində belə aspekt yoxdursa, bütün keçid qeyd olunur. Digər təqvimlər fərqli cisimlər və ya qaydalar istifadə edə bilər.",
+      "Gecəyarısı pəncərəsini necə oxumaq olar",
+      "Təsəvvür edin ki, 23:40-da son trigon və növbəti səhər 02:10-da bürc dəyişir. Interval iki yarım saat davam edir. 01:00-da interval hələ də davam edir, hətta ilk tarix artıq görünməsə belə.",
+      "Hər iki tarixi eyni vaxt zonasında yoxlayın. Etiket aspektlər arasındakı boşluğu təsvir edir. Bu, interval ərzində başlayan işin uğursuz olacağına dair heç bir sübut vermir."
+    ],
+    "will-they-contact-me": [
+      "Astrologiya kimin nə vaxt sizinlə əlaqə saxlayacağını proqnozlaşdıra bilərmi?",
+      "Cədvəl mesajın gələcəyini zəmanət verə bilməz. O, hansı hadisəni gözlədiyinizi anlamağa kömək edə bilər. İlk mesaj, cavab və dəvət fərqli günlərdə gələ bilər.",
+      "Əlaqə kimi nə sayılır?",
+      "Tutaq ki, dostunuzdan zəng etməsini istədiniz. Çərşənbə axşamı o, şəkili bəyənir, çərşənbə günü mesaj göndərir, cümə günü zəng edir. Əgər siz “cümə axşamına qədər zəng” yazmısınızsa, son tarix keçib və hadisə baş verməyib.",
+      "Niyə dərəcələr saat deyil",
+      "Oxucu planet ilə dəqiq aspekt arasında iki dərəcə görə bilər. Mesajdan sonra saatlar, günlər və ya həftələr seçmək demək olar ki, hər nəticəni uyğunlaşdırır. Əvvəlcə vahidi və səbəbi yazın, ya da vaxtı açıq saxlayın.",
+      "Vəziyyətiniz üçün məntiqli bir son tarix seçin. Kimsə məsafə istəmişsə, oxumadan asılı olmayaraq ona hörmət edin."
+    ],
+    "horary-houses": [
+      "Sual astrologiyasında on iki ev nümunələrlə",
+      "Eyni söhbət bir neçə evi əhatə edə bilər. Planet mövqelərinə baxmazdan əvvəl mövzunu seçin ki, diqqət çəkən simvol sualı dəyişdirməsin.",
+      "Mövzunu hansı ev təsvir edir?",
+      "Sual verən şəxs üçün birinci evdən başlayın. İkinci şəxsi əmlakı, üçüncü mesajları və qardaşları, dördüncü evi və beşinci uşaqları və əyləncəni əhatə edir. Altıncı ev gündəlik vəzifələri və ya kiçik ev heyvanlarını təsvir edir.",
+      "Digər şəxs haradadır?",
+      "Yeddinci ev tez-tez tərəfdaş və ya razılaşmanın digər tərəfini göstərir. Səkkizinci onların resurslarını təsvir edə bilər. Doqquzuncu uzun səfərlər və ali təhsili, onuncu karyeranı, on birinci dostları və on ikinci gizli məsələləri əhatə edir.",
+      "“Dostum kameramı qaytaracaqmı?” sualı üçün özünüzü birinci ev, kameranı ikinci ev və dostu on birinci ev ilə işarələyin. “Alıcı ödəniş edəcəkmi?” sualı üçün alıcı yeddinci ev, onun vəsaiti səkkizinci evdir. Hər hansı aspekti şərh etməzdən əvvəl seçiminizi qeyd edin."
+    ]
+  }
+}

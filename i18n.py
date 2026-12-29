@@ -91,7 +91,7 @@ def page(filename, lang, path=''):
     from observatory import TEXT
     codes = translations(path, LANGUAGES)
     default = 'en' if 'en' in codes else codes[0]
-    if path.strip('/') in SKY or path.removeprefix('/articles/') in extra_articles(lang) or path.split('/')[-1] in guides.LESSONS:
+    if path.strip('/') in SKY or path.removeprefix('/articles/') in extra_articles(lang) or path.split('/')[-1] in guides.LESSONS + guides.FEATURES:
         filename = 'articles/methods.html'
     source = ROOT / 'static' / filename
     localized = ROOT / 'static' / lang / filename

@@ -7,7 +7,7 @@ def test_localized_discovery():
     with TestClient(app.app) as client:
         for lang in i18n.LANGUAGES:
             assert len(sky_ui.EXTRA[lang])==11
-            assert len(guides.REL_COPY[lang])==8
+            assert len(guides.REL_COPY[lang])==len(RELATIONS)==11
             home=client.get('/'+lang).text
             for i,slug in enumerate(RELATIONS):
                 assert '/'+slug in seo.PATHS and f'/{lang}/{slug}' in home

@@ -150,6 +150,23 @@ ALIASES={
     'とうきょう':'東京','きょうと':'京都','おおさか':'大阪','よこはま':'横浜',
     'なごや':'名古屋','さっぽろ':'札幌','ふくおか':'福岡','こうべ':'神戸',
     'москва':'Moscow','санкт-петербург':'Saint Petersburg','нью-йорк':'New York City','киев':'Kyiv','київ':'Kyiv','минск':'Minsk','варшава':'Warsaw','бруклин':'Brooklyn','индианаполис':'Indianapolis','лондон':'London','тбилиси':'Tbilisi','алматы':'Almaty','астана':'Astana','берлин':'Berlin','тель-авив':'Tel Aviv','дубай':'Dubai','одесса':'Odesa'}
+@app.get('/api/sky/wheel/{lang}/{slug}', response_class=HTMLResponse)
+def sky_wheel(lang:str, slug:str, instant:str):
+    from datetime import datetime, timezone
+    from daily import panel
+    from editorial import DAILY
+    if lang not in i18n.LANGUAGES or slug not in DAILY+(SKY[0],):
+        raise HTTPException(404)
+    try:
+        when = datetime.fromisoformat(instant.replace('Z','+00:00'))
+        if when.tzinfo is None or not 1900 <= when.year <= 2100:
+            raise ValueError
+        when = when.astimezone(timezone.utc)
+    except (ValueError, OverflowError):
+        raise HTTPException(422,'date')
+    return panel(lang, slug, when)
+
+
 @app.get('/api/sky/moon/{lang}/{day}', response_class=HTMLResponse)
 def sky_moon(lang:str,day:str):
     from datetime import date

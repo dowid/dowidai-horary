@@ -22,3 +22,25 @@
 .orbit-row strong{font-weight:550}.orbit-row.active{background:#e3ead9}.orbit-head .orbit-row{background:#29493d;color:#fff;border-radius:14px 14px 0 0;font-size:14px}
 #skyData{margin:24px 0}#skyData h3{margin-top:32px}.sky .sky-cta{display:inline-block;background:var(--ink);color:white;border-radius:30px;padding:14px 24px;text-decoration:none}.sky-links{margin-top:32px;border-top:1px solid var(--line);padding-top:24px}
 @media(max-width:760px){.sky{font-size:14px;padding:0 16px;margin:26px auto}.sky-home{margin:28px 12px;padding:18px}.sky-cards,.sky-lower{grid-template-columns:1fr;gap:12px}.sky-cards>div{padding:16px}.sky-cards p{margin:9px 0}.orbit-row{font-size:13px;gap:6px;padding:11px 5px}.orbit-head .orbit-row{font-size:12px}.sky-clock{gap:6px;font-size:12px}.sky-page .astro-icon{display:block}.sky form input{width:145px}.sky-lower{gap:22px}}
+
+#wheelForm[hidden]{display:none}
+#wheelForm{display:grid;margin:24px 0 8px}
+#wheelForm>div{display:flex;gap:8px;align-items:end;flex-wrap:wrap;min-width:0}
+#wheelForm label{width:auto;max-width:100%;font-size:14px}
+#wheelForm input{display:block;width:100%;font:16px system-ui;box-sizing:border-box;margin-top:5px}
+#wheelForm [data-day]{background:#edf1e6;color:#184737;padding:9px 12px}
+#wheelForm [data-day]:hover{background:#dae7d7}
+.wheelGrid,.planetList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.wheelGrid{align-items:center;background:#e8eddf;padding:clamp(12px,3vw,32px);border-radius:22px}
+.wheelGrid strong{font:normal clamp(25px,3vw,38px)/1.16 Georgia,serif}
+.zodiac{display:block;width:100%;max-width:460px;margin:auto}
+.zodiac circle,.zodiac path{fill:none;stroke:#94ac99}
+.zodiac text{font:21px "Segoe UI Symbol","Apple Symbols",sans-serif;fill:#345f48;text-anchor:middle;dominant-baseline:central}
+.zodiac a circle,.zodiac a path{stroke:#386049;fill:#fffef9}
+.zodiac a:hover circle,.zodiac a:focus circle,.zodiac .chosen circle{fill:#ffe1a3}
+.planetList>div{padding:18px;border:1px solid #ccd6c8;border-radius:16px;scroll-margin-top:80px}
+.planetList>div:target{background:#fff1cd}
+.planetList small{display:block;margin-top:6px}
+.planetList p{margin-bottom:0}
+details.astro-deck summary{cursor:pointer;font-size:19px}
+@media(max-width:700px){.wheelGrid,.planetList{grid-template-columns:minmax(0,1fr)}}

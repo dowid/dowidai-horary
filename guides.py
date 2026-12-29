@@ -5,7 +5,7 @@ import re
 from functools import lru_cache
 from html import escape as e
 from pathlib import Path
-from editorial import RELATIONS, TOOLS, LESSONS, TIME_PATH, TIME_LANGS, PRACTICE, extra_articles
+from editorial import FEATURES, REVISED, RELATIONS, TOOLS, LESSONS, TIME_PATH, TIME_LANGS, PRACTICE, extra_articles
 
 ROOT = Path(__file__).parent
 # Lesson -> related interactive form. Five example groups use a common form.
@@ -66,6 +66,25 @@ def practice_guide(lang, slug, data):
     </aside></div>{links(lang,data,exclude=slug)}</article></main>'''
 
 
+def growth(lang):
+    return GROWTH[lang]
+
+
+GROWTH = {p.stem: json.loads(p.read_text(encoding='utf8')) for p in (ROOT/'content/growth').glob('*.json')}
+
+
+def feature(lang, slug, data):
+    title, lead, h2, first, h3, second, final = map(e, growth(lang)['articles'][slug])
+    target = dict(zip(FEATURES, ('horary-calculator','void-of-course-moon','will-he-text-me','horary-calculator')))[slug]
+    label = {'void-of-course-moon':growth(lang)['ui'][21], 'will-he-text-me':REL_COPY[lang][1][0]}.get(target, calculator_ui.COPY[lang]['title'])
+    return f'''<main class="lesson"><article>
+    <a href="/{lang}/articles">← {e(data['guides'])}</a><h1>{title}</h1>
+    <p class="lesson-lead">{lead}</p><div class="lesson-grid"><div>
+    <h2>{h2}</h2><p>{first}</p><h2>{h3}</h2><p>{second}</p><aside><p>{final}</p></aside>
+    <a class="guide-action" href="/{lang}/{target}">{e(label)} →</a></div>{figure(lang,data)}
+    </div></article></main>'''
+
+
 def links(lang, data, tools=False, exclude=None):
     items = data['pages' if tools else 'articles']
     routes = TOOLS if tools else LESSONS
@@ -79,6 +98,9 @@ def links(lang, data, tools=False, exclude=None):
             if slug in PRACTICE and slug != exclude:
                 title = e(PRACTICE_COPY[lang][slug]['title'])
                 cards += f'<a href="/{lang}/articles/{slug}"><span>{number:02}</span>{title}<b aria-hidden="true">↗</b></a>'
+        for number, slug in enumerate(FEATURES, 6+len(extra_articles(lang))):
+            title = e(growth(lang)['articles'][slug][0])
+            cards += f'<a href="/{lang}/articles/{slug}"><span>{number:02}</span>{title}<b aria-hidden="true">↗</b></a>'
     if tools:
         cards = cards.replace(e(items[0][0]),e(calculator_ui.COPY[lang]['title']),1)
     title = data['topics' if tools else 'guides']
@@ -131,6 +153,9 @@ def relationship_copy():
     return copy
 
 REL_COPY=relationship_copy()
+for code, items in GROWTH.items():
+    SEARCH_COPY[code]['/planetary-positions'] = items['ui'][18:20]
+    REL_COPY[code].extend(items['relations'])
 
 def relation_links(lang,data,current):
     cards=''.join(f'<a href="/{lang}/{slug}"><span>{j+1:02}</span>{e(entry[0])}<b aria-hidden="true">↗</b></a>'
@@ -141,7 +166,10 @@ def apply(html, lang, path):
     data = copy_for(lang)
     slug = path.split('/')[-1]
     title = description = None
-    if slug in PRACTICE:
+    if slug in FEATURES:
+        title, description = growth(lang)['articles'][slug][:2]
+        html = re.sub(r'<main\b.*?</main>', lambda _: feature(lang,slug,data), html, count=1, flags=re.S)
+    elif slug in PRACTICE:
         copy = PRACTICE_COPY[lang][slug]
         title, description = copy['title'], copy['description']
         html = re.sub(r'<main\b.*?</main>', lambda _: practice_guide(lang, slug, data), html, count=1, flags=re.S)
@@ -163,7 +191,8 @@ def apply(html, lang, path):
             if slug in RELATIONS:
                 title,description,sample=REL_COPY[lang][RELATIONS.index(slug)]
                 heading=data['pages'][2][0]
-                explanation=data['pages'][2][4]
+                explanation, example = growth(lang)['cases'][RELATIONS.index(slug)]
+                sample, example = example, sample
             if i == 0:
                 labels = calculator_ui.COPY[lang]
                 title, description = labels['title'], labels['intro']
@@ -176,6 +205,9 @@ def apply(html, lang, path):
         jump = f'<a class="mobile-ask" href="#question">{e(action)} ↓</a>'
         html = html.replace('<button id="demoBtn"', jump+'<button id="demoBtn"', 1)
         picks = [sample] if i is not None else [data['pages'][j][2] for j in (2,3,0)]
+        if slug in RELATIONS:
+            picks.append(example)
+            excerpt = data['pages'][2][4]
         choices = ''.join(f'<button type="button" class="guide-pick">{e(q)}</button>' for q in picks)
         html = html.replace('<details class="question-examples">', '<div class="guide-picks">'+choices+'</div><details class="question-examples">', 1)
         if i is None:
@@ -213,8 +245,15 @@ def apply(html, lang, path):
         target = 'how-to-read-horary-chart' if slug=='methods' else LESSONS[4]
         label = data['read'] if slug=='methods' else data['articles'][4][0]
         html = html.replace('</main>',f'<p><a href="/{lang}/articles/{target}">{e(label)} →</a></p></main>',1)
-    else:
+    elif slug not in REVISED:
         return html
+    if slug in REVISED:
+        heading, *paras = map(e,growth(lang)['articles'][slug])
+        target = dict(zip(REVISED, ('horary-calculator','lost-items','mercury-retrograde-today','technical')))[slug]
+        content = '<section><h2>'+heading+'</h2>'+''.join(f'<p>{p}</p>' for p in paras)
+        content += f'<a href="/{lang}/{target}">{e(growth(lang)["ui"][28])} ↗</a></section>'
+        marker = '<a class="reading-next"' if '<a class="reading-next"' in html else '</article>'
+        html = html.replace(marker,content+marker,1)
     if slug=='will-my-ex-return':
         html=html.replace('</main>',relation_links(lang,data,slug)+'</main>',1)
     if path in SEARCH_COPY[lang]:

@@ -10,6 +10,9 @@ from events import NAMES,SIGNS,position
 from sky import julian,lunar_day,utc,phases,mercury_turns
 from editorial import SKY, OBSERVATORY
 import observatory
+import daily
+from editorial import DAILY
+from guides import growth
 
 ROOT=Path(__file__).parent/'content'
 CYCLES=json.loads((ROOT/'retrogrades-2027.json').read_text())
@@ -17,12 +20,12 @@ LABELS={line.split('|')[0]:line.split('|')[1:] for line in (ROOT/'sky.txt').read
 EXTRA={line.split('|')[0]:line.split('|')[1:] for line in (ROOT/'celestial.txt').read_text(encoding='utf8').splitlines()}
 
 def meta(lang,i):
+    if i==0:
+        return SEARCH_COPY[lang]['/planetary-positions']
+    if SKY[i] in DAILY:
+        return daily.meta(lang,SKY[i])
     if SKY[i] in OBSERVATORY:
         return observatory.meta(lang,SKY[i])
-    if i==0:
-        if '/planetary-positions' in SEARCH_COPY[lang]:
-            return SEARCH_COPY[lang]['/planetary-positions']
-        return observatory.TEXT[lang][20],LABELS[lang][4]+' '+LABELS[lang][7]+'.'
     if i<3:
         return LABELS[lang][i+1],LABELS[lang][i+4]
     return EXTRA[lang][0:2] if i==3 else EXTRA[lang][6:8]
@@ -56,6 +59,9 @@ def render(lang,slug='',day=None):
         return f'<h3>{c[7]}</h3><ul>{"".join(items[:3])}</ul>'
     clock=f'<div class="sky-clock">{stamp(now)} <button type="button" id="skyZone" data-local="{e(c[12])}">UTC</button></div>'
     tools = '<div class="astro-deck" id="freeTools"><h3>'+e(observatory.TEXT[lang][0])+'</h3><div>'+''.join(link(SKY.index(name)) for name in OBSERVATORY if name!=slug)+'</div></div>'
+    u = list(map(e,growth(lang)['ui']))
+    daily_links = ''.join(link(SKY.index(name)) for name in DAILY if name!=slug)
+    tools += f'<details class="astro-deck"><summary>{u[27]}</summary><div>{daily_links}</div></details>'
     if not slug:
         rx=', '.join(planets[i] for i in range(2,10) if position(jd,i)[3]<0) or '0'
         form=f'<form id="hourForm"><label for="hourCity">{c[8]}</label><input id="hourCity" placeholder="{e(calculator_ui.COPY[lang]["city"])}" autocomplete="off" required minlength="2"><button aria-label="{e(c[8])}">→</button><div id="hourChoices"></div><output id="hourResult"></output></form>'
@@ -64,7 +70,9 @@ def render(lang,slug='',day=None):
         <div class="sky-cards"><div><b>{planet(1)} · {signs[s]}</b><p>{c[19]} · {signs[(s+1)%12]}<br>{stamp(end)}</p>{link(0)}</div>
         <div><b>{c[2]}{" · "+c[11] if jd>=start else ""}</b><p>{stamp(start)}<br>→ {stamp(end)}</p>{link(1)}</div>
         <div><b>℞ · {c[11]}</b><p>{e(rx)}</p>{link(2)}</div></div>
-        <div class="sky-links new-tools">{link(3)}{link(4)}</div>
+        <div class="sky-links new-tools"><a href="/{lang}/moon-phase-today">{u[12]} ↗</a>{link(3)}{link(4)}
+        <a href="/{lang}/retrograde-planets-today">{u[16]} ↗</a>
+        <a href="/{lang}/synastry">{u[20]} ↗</a><a href="#questionForm">{u[11]} ↑</a></div>
         <div class="sky-lower"><div>{aspects()}</div>{form}</div>{tools}</section>"""
     i=SKY.index(slug)
     body=''
@@ -73,13 +81,8 @@ def render(lang,slug='',day=None):
         guide = PRACTICE_COPY.get(lang, {}).get('planetary-hours-example')
         if slug == observatory.HOURS and guide:
             body += f'<p><a href="/{lang}/articles/planetary-hours-example">{e(guide["title"])} ↗</a></p>'
-    elif i==0:
-        body=head('☉ – ♇','0° – 30°',c[18])
-        for p in range(10):
-            lon,_,_,speed,*_=position(jd,p)
-            mins=int((lon%30)*60)
-            body+=row(planet(p),f'{signs[int(lon//30)]} {mins//60}°{mins%60:02}′',f'{speed:+.4f}'+(' R' if speed<0 else ''))
-        body+=aspects()
+    elif i==0 or slug in DAILY:
+        body=daily.controls(lang,now)+'<div id="wheelPanel">'+daily.panel(lang,slug,now)+'</div>'
     elif i==1:
         body=f"""<form id="moonForm"><label for="moonDay">{c[13]} · UTC</label>
         <input type="date" id="moonDay" required min="1900-01-01" max="2100-12-31" value="{day or now.date()}"><button>{c[13]}</button></form>
@@ -103,7 +106,7 @@ def render(lang,slug='',day=None):
         retro=position(jd,2)[3]<0
         turn=next(t for t in mercury_turns(now.date()) if t>jd)
         body=f'<div class="mercury-now"><span aria-hidden="true">☿︎</span><div><strong>{labels[8+int(retro)]}</strong><p>{labels[10]} · {stamp(turn)}</p></div></div>'
-        body+='<h3>'+e(c[3])+' · '+e(planets[2])+'</h3>'+head('℞',c[9],c[10])
+        body+='<h3>'+u[24]+'</h3>'+head('℞',c[9],c[10])
         for b,d,p in CYCLES:
             if p==2: body+=row(planet(p),stamp(b),stamp(d),b<=jd<d)
     else:
@@ -111,7 +114,10 @@ def render(lang,slug='',day=None):
         for b,d,p in CYCLES:
             body+=row(planet(p),stamp(b),stamp(d),b<=jd<d)
         body+=f'<p>{planet(3)} · 2027 · 0 ℞</p>'
-    links=''.join(link(j) for j in range(len(SKY)) if j!=i and SKY[j] not in OBSERVATORY)
+    links=''.join(link(j) for j in range(len(SKY)) if j!=i and SKY[j] not in OBSERVATORY+DAILY)
+    reading = {1:'void-of-course-moon-meaning', 4:'mercury-retrograde-explained'}.get(i)
+    if reading:
+        body += f'<p><a href="/{lang}/articles/{reading}">{e(growth(lang)["articles"][reading][0])} ↗</a></p>'
     calc=calculator_ui.COPY[lang]['title']
     return f"""<main class="sky sky-page" data-error="{c[14]}">
     <div class="sky-top"><a href="/{lang}">← {c[0]}</a>{clock}</div>
@@ -131,4 +137,4 @@ def apply(html,lang,path):
         html=html.replace('<div class="guide-wrap">',render(lang)+'<div class="guide-wrap">',1)
     else:
         return html
-    return html.replace('</head>','<link rel="stylesheet" href="/static/sky.css"><script src="/static/sky.js?v=4" defer></script></head>',1)
+    return html.replace('</head>','<link rel="stylesheet" href="/static/sky.css?v=5"><script src="/static/sky.js?v=5" defer></script></head>',1)

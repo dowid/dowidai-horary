@@ -1,16 +1,22 @@
 """Registry for public editorial pages. Keep routes, sitemap and metadata in sync."""
 RELATIONS = ('does-he-love-me','will-he-text-me','when-will-we-meet','will-we-be-together',
              'should-i-reconcile','will-i-get-married','does-he-miss-me','relationship-future')
+RELATIONS += ('does-my-ex-still-love-me','is-he-seeing-someone-else','should-i-text-him-first')
+PLANETS = tuple(name+'-sign-today' for name in 'sun moon mercury venus mars jupiter saturn uranus neptune pluto'.split())
+DAILY = PLANETS + ('retrograde-planets-today','moon-phase-today')
 OBSERVATORY = ('planetary-hours','rising-sign-calculator','moon-sign-calculator','sky-today','birth-chart','synastry')
-SKY = ('planetary-positions','void-of-course-moon','retrograde-planets-2027','moon-calendar-2027','mercury-retrograde-today') + OBSERVATORY
+SKY = ('planetary-positions','void-of-course-moon','retrograde-planets-2027','moon-calendar-2027','mercury-retrograde-today') + OBSERVATORY + DAILY
 LEGACY_SLUGS = ('what-is-horary', 'history', 'methods', 'evidence')
 NEW_SLUGS = ('horary-question-examples', 'mercury-retrograde-explained', 'zodiac-signs-and-constellations', 'horary-vs-natal', 'how-to-read-horary-chart')
 TOOLS = ('horary-calculator','ai-interpretation','relationship-horary','career-horary','lost-items','yes-or-no')
 LESSONS = ('will-my-ex-return','will-i-get-the-job','lost-keys-horary','25-horary-questions','interpret-a-chart-yourself')
-NEW_SLUGS += LESSONS
+FEATURES = ('horary-vs-tarot','void-of-course-moon-meaning','will-they-contact-me','horary-houses')
+REVISED = ('how-to-read-horary-chart','lost-keys-horary','mercury-retrograde-explained','evidence')
+NEW_SLUGS += LESSONS + FEATURES
 ARTICLE_SLUGS = LEGACY_SLUGS + NEW_SLUGS
 PUBLICATION_DATE = '2026-11-26'
 ARTICLE_DATES = {slug: ('2026-12-08' if slug in ('horary-vs-natal', 'how-to-read-horary-chart') else PUBLICATION_DATE) for slug in NEW_SLUGS}
+ARTICLE_DATES.update(dict.fromkeys(FEATURES, '2026-12-29'))
 ARTICLE_DATES.update(dict.fromkeys(LESSONS, '2026-12-16'))
 ARTICLE_UPDATES = {('ru', slug): '2026-12-09' for slug in ('methods', 'what-is-horary')}
 
