@@ -64,7 +64,7 @@
     return buffer;
   }
   el('voiceStart').onclick=()=>{el('voiceNotice').hidden=!el('voiceNotice').hidden;};
-  el('voiceCancel').onclick=cancel;
+  el('voiceCancel').onclick=()=>{if(active) window.HoraryAnalytics?.track('voice_cancelled');cancel()};
   el('voiceStop').onclick=()=>{if(active?.recorder?.state==='recording') active.recorder.stop();};
   el('voiceConfirm').onclick=async()=>{
     if(active) return;
@@ -82,8 +82,8 @@
       const type=['audio/webm;codecs=opus','audio/mp4','audio/webm','audio/ogg;codecs=opus'].find(t=>MediaRecorder.isTypeSupported(t));
       s.recorder=new MediaRecorder(s.stream,type?{mimeType:type}:undefined);
       const chunks=[]; let bytes=0;
-      s.recorder.ondataavailable=e=>{if(e.data.size){bytes+=e.data.size;chunks.push(e.data);if(bytes>8000000 && current()){cancel();el('voiceStatus').textContent=t('Запись слишком большая. Попробуйте короче.');}}};
-      s.recorder.onerror=()=>{if(current()){cancel();el('voiceStatus').textContent=t('Ошибка записи. Микрофон выключен; вопрос можно написать.');}};
+      s.recorder.ondataavailable=e=>{if(e.data.size){bytes+=e.data.size;chunks.push(e.data);if(bytes>8000000 && current()){window.HoraryAnalytics?.track('voice_failed');cancel();el('voiceStatus').textContent=t('Запись слишком большая. Попробуйте короче.');}}};
+      s.recorder.onerror=()=>{if(current()){window.HoraryAnalytics?.track('voice_failed');cancel();el('voiceStatus').textContent=t('Ошибка записи. Микрофон выключен; вопрос можно написать.');}};
       s.recorder.onstop=async()=>{
         release(s); if(!current()) return;
         state('loading',t('Микрофон выключен. Распознаём речь…'));
@@ -104,9 +104,9 @@
           const question=el('question');
           question.value=[question.value.trim(),result.text].filter(Boolean).join(' ');
           question.dispatchEvent(new Event('input'));window.HoraryAnalytics?.track('voice_completed');
-          question.focus();
+          if(question.dataset)question.dataset.dictated='yes';question.focus();
           message=question.value.length>500?t('Текст добавлен полностью. Сократите вопрос до 500 символов перед отправкой.'):t('Готово. Микрофон выключен. Проверьте текст вопроса перед отправкой.');
-        } catch(e) {message=e.name==='AbortError'?t('Распознавание не завершилось вовремя. Вопрос можно написать.'):(e.message||t('Не удалось распознать речь. Вопрос можно написать.'));}
+        } catch(e) {if(current())window.HoraryAnalytics?.track('voice_failed');message=e.name==='AbortError'?t('Распознавание не завершилось вовремя. Вопрос можно написать.'):(e.message||t('Не удалось распознать речь. Вопрос можно написать.'));}
         finally{clearTimeout(timeout);if(current()){active=null;state('idle',message);}}
       };
       s.recorder.start(250);const started=Date.now();
@@ -115,7 +115,7 @@
       state('recording',t('Записываем · 0 / 30 с'));waveform(s);
       s.timer=setInterval(()=>{const seconds=Math.floor((Date.now()-started)/1000);el('voiceStatus').textContent=t('Записываем · {seconds} / 30 с',{seconds:Math.min(seconds,30)});if(seconds>=30 && s.recorder.state==='recording') s.recorder.stop();},200);
       el('voiceStop').focus();
-    }catch{if(current()){cancel();el('voiceStatus').textContent=t('Микрофон недоступен. Разрешите доступ в настройках браузера или напишите вопрос.');}}
+    }catch{if(current()){window.HoraryAnalytics?.track('voice_failed');cancel();el('voiceStatus').textContent=t('Микрофон недоступен. Разрешите доступ в настройках браузера или напишите вопрос.');}}
   };
   document.addEventListener('horaryview',cancel);
   window.addEventListener('pagehide',cancel);

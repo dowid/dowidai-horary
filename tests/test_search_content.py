@@ -6,7 +6,7 @@ import app
 import guides
 import i18n
 from calculator_stats import attribution
-from editorial import PRACTICE
+from editorial import PRACTICE, LIMITED
 
 
 def test_search_snippets_and_practice_articles(monkeypatch):
@@ -24,7 +24,7 @@ def test_search_snippets_and_practice_articles(monkeypatch):
                 url = f'/{lang}/articles/{slug}'
                 result = client.get(url)
                 attr = attribution({'x-calculator-source':'google', 'x-calculator-article':url})
-                if lang not in ('tr','de'):
+                if lang not in LIMITED[slug]:
                     assert result.status_code == 404 and attr == ('google','')
                     continue
                 assert result.status_code == 200 and attr == ('google',url)

@@ -1,0 +1,44 @@
+.more-examples summary{cursor:pointer;padding:12px 0;font-size:15px}
+.more-examples .extra-pick{display:block;background:white;color:#214638;border:1px solid #cfd9c9;text-align:left;margin-bottom:6px;padding:12px;border-radius:12px;width:100%;white-space:normal;overflow-wrap:anywhere}
+.more-examples .extra-pick:hover{background:#e8f2dc}
+.astro-deck,#astroOutput{scroll-margin-top:2rem;overflow-wrap:anywhere}
+.astro-deck{margin-top:36px;border-top:1px solid #ced6c9;padding-top:16px}
+.astro-deck>div,.astro-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.sky .astro-deck a{display:flex;align-items:center;gap:12px;padding:16px;background:#fffdf7;border:1px solid #d9ded0;border-radius:16px;color:#194434;text-decoration:none;line-height:1.35}
+.astro-deck a:before{content:'✳';color:#956422;font-size:23px}
+.sky .astro-deck a:hover,.sky .astro-deck a:focus-visible{background:#e3efda;border-color:#68916a}
+.tools-jump{display:inline-block;padding:12px 14px 12px 0;color:#226046;font-weight:600}
+#astroForm{display:block;background:#e9eddf;border-radius:20px;padding:clamp(14px,3vw,32px);margin:22px auto}
+#astroForm :is(input,select,button),#safeCard{box-sizing:border-box;min-height:46px;min-width:0;max-width:100%;font:inherit;font-size:16px;white-space:normal;border-radius:12px;padding:10px 14px;line-height:1.4}
+#astroForm :is(input,select){background:white;border:1px solid #bbc9b8;width:100%;display:block;margin:7px 0;color:#183f35}
+#astroForm button,#safeCard{background:#184737;color:white;cursor:pointer;border:1px solid transparent}
+#astroForm .try-example,#astroForm .matches button{background:transparent;color:#184737;text-decoration:underline;text-underline-offset:4px}
+#astroForm button:hover,#safeCard:hover{background:#32644d;color:white}
+#astroForm fieldset{padding:0;min-width:0;margin:0 0 18px;border:none}
+#astroForm legend{color:#75501f;font:24px Georgia,serif;margin:12px 0}
+#astroForm label,#astroForm small{display:block;font-size:15px;color:#254a3b}
+#astroForm small{margin:0 0 12px}
+#astroForm .matches:not(:empty){background:#fff;border-radius:12px;max-height:240px;overflow:auto}
+#astroForm .matches button{display:block;width:100%;text-align:left}
+.date-step{display:grid;align-items:center;grid-template-columns:auto minmax(0,1fr) auto;gap:6px}
+#astroOutput:not(:empty){background:#fff;border-radius:18px;padding:18px;box-shadow:0 8px 34px #183a2910}
+#astroOutput h2{margin:-18px -18px 12px;padding:24px 18px;color:#fff9e6;background:#153e32;border-radius:18px 18px 0 0;font:normal clamp(24px,4vw,36px)/1.2 Georgia,serif}
+#astroOutput h2:before{content:'✴ ';color:#efc883}
+#astroOutput img{display:block;width:100%;height:auto}
+#astroOutput a{display:inline-block;padding:14px}
+#astroOutput dl>div{display:flex;gap:6px 12px;flex-wrap:wrap;justify-content:space-between;align-items:baseline;padding:12px 4px;border-bottom:1px solid #e2e5dc}
+#astroOutput dd{margin:0;font-variant-numeric:tabular-nums;font-weight:600}
+#astroOutput [aria-current]{background:#edf5dc}
+@media(max-width:620px){
+  #astroForm .date-step>*{padding:8px}
+  #astroForm>button{width:100%}
+  .sky-page,.sky-home,.chart-card,#result,.events-section{min-width:0;overflow-wrap:anywhere}
+  .sky-page h1,#resultQuestion{font-size:clamp(26px,7.5vw,34px);line-height:1.16;hyphens:auto}
+  .chart-card .text-btn,#safeCard{display:block;width:100%;margin:6px 0;min-height:44px;white-space:normal}
+  .chart-card .text-btn{border:1px solid #d4dece;border-radius:10px;font-size:15px}
+  .chart-dialog{max-width:calc(100vw - 12px);padding:8px}
+  .chart-dialog button{min-height:44px;white-space:normal}
+  #questionForm :is(input,select,textarea),.sky input{font-size:16px}
+  #resultMeta{line-height:1.5}
+  .astro-deck>div,.astro-fields{grid-template-columns:minmax(0,1fr)}
+}

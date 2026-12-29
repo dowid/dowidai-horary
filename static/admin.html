@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Хорар · Статистика</title><link rel="icon" href="/static/icon.svg?v=2"><link rel="stylesheet" href="/static/style.css?v=11"><script src="/static/admin.js?v=journey1" defer></script><link rel="stylesheet" href="/static/admin.css?v=journey1"></head>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Хорар · Статистика</title><link rel="icon" href="/static/icon.svg?v=2"><link rel="stylesheet" href="/static/style.css?v=11"><script src="/static/admin.js?v=voice2" defer></script><link rel="stylesheet" href="/static/admin.css?v=journey1"></head>
 <body class="admin-body"><header><a class="brand" href="/ru">✳ Ask Horary <span class="beta">ADMIN</span></a><nav><a href="/ru">На сайт ↗</a><button id="logout" hidden>Выйти</button></nav></header>
 <main class="admin-page"><div class="about-intro"><span class="eyebrow">ТОЛЬКО ДЛЯ ВЛАДЕЛЬЦА</span><h1>Обзор проекта</h1><p>Вопросы, результаты и расходы в одном месте.</p></div>
 <form id="adminLogin" class="admin-login" method="post" action="/api/admin/login" autocomplete="on" hidden><h2>Вход в панель</h2><p class="hint">Управление Ask Horary</p><label for="username">Логин</label><input id="username" name="username" type="text" autocomplete="username" value="admin" autocapitalize="none" spellcheck="false" required><label for="password">Пароль администратора</label><input id="password" name="password" type="password" autocomplete="current-password" maxlength="256" required><button class="primary" id="loginButton" type="submit">Войти →</button><p class="hint">Сессия действует 8 часов. После пяти попыток входа — пауза 15 минут.</p></form>
@@ -13,7 +13,7 @@
 <label for="journeyBy">Разбивка</label> <select id="journeyBy"><option value="article">Статьи</option><option value="page">Страницы</option><option value="language">Языки</option><option value="country">Страны</option></select>
 <div class="table-wrap"><table><thead><tr><th>Источник</th><th>Открыли</th><th>Начали</th><th>Отправили</th><th>Получили ответ</th><th>До ответа</th></tr></thead><tbody id="journeyRows"></tbody></table></div>
 <p class="hint">Каждый шаг считает уникальные браузеры среди открывших. Статья учитывается в течение 30 минут активности в той же вкладке. Язык страницы и страна подключения могут различаться. Прочерк означает недостаточно данных.</p>
-<h3>Ошибки отправки</h3><p id="journeyErrors"></p>
+<h3>Голосовой ввод · 28 дней</h3><p>События и уникальные браузеры с согласием. Отправки после диктовки могут включать ручные правки. Данные с момента обновления.</p><div id="voiceStats" class="admin-metrics"></div><h3>Ошибки отправки</h3><p id="journeyErrors"></p>
 <h3>Повторные разборы за всё время</h3><p id="journeyRetention"></p>
 <p class="hint">Учитываются архивы, где есть сохранённый разбор ровно на указанный день после первого. В знаменателе только архивы с полным сроком наблюдения в UTC. Метки тестовых разборов влияют на архивы. У событий свой фильтр тестового режима.</p>
 </section>
@@ -27,7 +27,7 @@
 <p id="calcRates"></p>
 <details><summary>Астрология сегодня · инструменты</summary>
 <p class="hint">За выбранный период UTC. Уникальные браузеры с согласием. Переход означает нажатие на ссылку калькулятора.</p>
-<div class="table-wrap"><table><thead><tr><th>Инструмент</th><th>Язык</th><th>Открыли</th><th>Из Google</th><th>Перешли в калькулятор</th></tr></thead><tbody id="skyRows"></tbody></table></div></details>
+<div class="table-wrap"><table><thead><tr><th>Инструмент</th><th>Язык</th><th>Открыли</th><th>Из Google</th><th>Рассчитали без примера</th><th>Перешли в калькулятор</th></tr></thead><tbody id="skyRows"></tbody></table></div></details>
 <h3>Откуда приходят в калькулятор</h3>
 <label for="calcDim">Группировать по</label>
 <select id="calcDim"><option value="sources">Источникам</option><option value="articles">Статьям</option><option value="languages">Языкам калькулятора</option><option value="paths">Путям из Google</option></select>

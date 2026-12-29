@@ -16,7 +16,7 @@ async function api(path,options={}){const r=await fetch(path,{...options,headers
 function view(id){document.dispatchEvent(new Event('horaryview'));for(const v of ['landing','result','archive'])$(v).hidden=v!==id;window.scrollTo({top:0,behavior:'smooth'})}
 function error(message){$('formError').textContent=message;$('formError').hidden=false}
 let questionStarted=false;
-$('question').addEventListener('input',()=>{if(!questionStarted&&$('question').value.trim()){questionStarted=true;track('question_started');}$('counter').textContent=`${$('question').value.length} / 500`;$('question').setCustomValidity($('question').value.length>500?t('Сократите вопрос до 500 символов.'):'')});
+$('question').addEventListener('input',()=>{if(!$('question').value.trim()&&$('question').dataset)delete $('question').dataset.dictated;if(!questionStarted&&$('question').value.trim()){questionStarted=true;track('question_started');}$('counter').textContent=`${$('question').value.length} / 500`;$('question').setCustomValidity($('question').value.length>500?t('Сократите вопрос до 500 символов.'):'')});
 $('city').addEventListener('input',()=>{city=null;clearTimeout(timer);const version=++searchVersion;$('cityList').hidden=true;$('city').setAttribute('aria-expanded','false');timer=setTimeout(async()=>{try{const rows=await api('/api/cities?q='+encodeURIComponent($('city').value));if(version!==searchVersion)return;$('cityList').replaceChildren();for(const c of rows){const b=text('button',`${c.name} · ${c.country}`);b.type='button';b.setAttribute('role','option');b.onclick=()=>{track('city_selected');city=c;window.HoraryCalculator?.cityChanged();$('city').value=`${c.name} · ${c.country}`;$('cityList').hidden=true;$('city').setAttribute('aria-expanded','false')};$('cityList').append(b)}if(!rows.length)$('cityList').append(text('p',t('Город не найден. Попробуйте название латиницей.'),'hint'));$('cityList').hidden=false;$('city').setAttribute('aria-expanded','true')}catch{error(t('Не удалось загрузить города. Попробуйте ещё раз.'))}},250)});
 document.addEventListener('click',e=>{if(!e.target.closest('.city-wrap')){$('cityList').hidden=true;$('city').setAttribute('aria-expanded','false')}});
 function showTurns(target,turns){target.replaceChildren();for(const turn of turns){target.append(text('p',turn.prompt,'hint'),text('p',turn.answer));}target.hidden=!turns.length;}
@@ -26,10 +26,11 @@ $('questionForm').onsubmit=async e=>{
  if(!city&&current?.id!=='chart'){error(t('Выберите город из выпадающего списка.'));return}
  const body={question:$('question').value,city_id:current?.id==='chart'?current.cityId:city.id,consent:$('consent').checked,language};
  if(current?.id==='chart')body.chart_time=current.data.time;
+ if($('question').dataset?.dictated){track('voice_submitted');delete $('question').dataset.dictated;}
  track('reading_submitted');const readingStart=performance.now();readingBusy=true;updateButtons();$('question').readOnly=true;$('loading').hidden=false;
  try{const r=await api('/api/readings',{method:'POST',headers:body.chart_time&&current?.chart_id?calculatorHeaders(current.chart_id):{},body:JSON.stringify(body)});
  render(r,false);track('reading_completed',{duration_ms:performance.now()-readingStart});
- }catch(e){track('reading_failed',{reason:e.reason||({422:'validation',429:'limit',503:'service'}[e.status])||(e instanceof TypeError?'network':'other'),error_type:({422:'validation',429:'rate_limit',503:'server'}[e.status])||'unknown'});error(e.message)}finally{readingBusy=false;updateButtons();$('question').readOnly=false;$('loading').hidden=true;}
+ }catch(e){track('reading_failed',{reason:e.reason||({422:'validation',429:'limit',503:'service'}[e.status])||(e instanceof TypeError?'network':'other'),error_type:({422:'validation',429:'rate_limit',503:'server'}[e.status])||'unknown'});error(e.reason==='format'?($('questionForm').dataset?.retry||e.message):e.message);$('formError').scrollIntoView?.({block:'nearest'})}finally{readingBusy=false;updateButtons();$('question').readOnly=false;$('loading').hidden=true;}
 };
 function render(r,isShared){window.HoraryCalculator?.reset();current=r;shared=isShared;if(isShared)track('shared_reading_viewed');view('result');$('result').focus();$('resultLabel').textContent=r.id==='demo'?t('ПРИМЕР · НЕ ПЕРСОНАЛЬНЫЙ РАЗБОР'):isShared?t('ОПУБЛИКОВАННЫЙ РАЗБОР'):t('ВАШ РАЗБОР');$('resultQuestion').textContent=r.question;showTurns($('resultClarifications'),r.data.clarifications||[]);$('resultMeta').textContent=`${r.city} · ${new Date(r.data.time).toLocaleString(locale)} (${t('время вашего браузера')})`;$('readingLanguageNote').hidden=(r.data.language||'ru')===language;$('readingLanguageNote').textContent=t('Язык исходного разбора: {language}. Текст сохранён без перевода.',{language:r.data.language||'ru'});$('summary').textContent=r.data.answer.summary;$('reflection').textContent=r.data.answer.reflection;$('factors').replaceChildren();for(const [i,f] of r.data.answer.factors.entries()){const box=text('article','','factor');box.append(text('span',`0${i+1}`,'step'),text('p',f.text),text('small',t('Основание: {fact} · правило {rule}',{fact:f.fact_id,rule:f.rule_id})));$('factors').append(box)}
 renderChart(r);
@@ -54,6 +55,35 @@ $('deleteBtn').onclick=()=>action(async()=>{if(!confirm(t('Удалить раз
 function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),10000)}
 $('exportBtn').onclick=()=>download(new Blob([JSON.stringify(current,null,2)],{type:'application/json'}),'horary-'+current.id+'.json');
 $('pngBtn').onclick=()=>action(async()=>{const source=current,img=new Image(),url=URL.createObjectURL(new Blob([current.export_svg||current.svg],{type:'image/svg+xml'}));try{await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=url});const c=document.createElement('canvas');const ratio=img.naturalHeight/img.naturalWidth;c.width=Math.min(2000,Math.floor(Math.sqrt(14000000/ratio)));c.height=Math.round(c.width*ratio);c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(b=>{if(b){download(b,'horary-chart.png');recordDownload(source,'png')}},'image/png')}finally{URL.revokeObjectURL(url)}});
+const safeCard=document.getElementById('safeCard');
+if(safeCard)safeCard.onclick=()=>action(async()=>{
+  const source=current;
+  // Only use the wheel. Omit the identifying header and all dated event sheets.
+  const svg=new DOMParser().parseFromString(source.svg,'image/svg+xml').documentElement;
+  if(svg.getAttribute('viewBox')!=='0 0 1000 1200')throw Error();
+  svg.querySelectorAll('text').forEach(node=>{
+    if(Number(node.getAttribute('y'))<=75)node.remove();
+  });
+  const uri=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml'}));
+  try{
+    const img=new Image();
+    img.src=uri;
+    await img.decode();
+    const canvas=document.createElement('canvas');
+    canvas.width=1600;canvas.height=1920;
+    const ctx=canvas.getContext('2d');
+    ctx.drawImage(img,0,0,1600,1920);
+    ctx.fillStyle='#184737';ctx.font='32px Georgia';ctx.fillText('✳  Ask Horary',64,70);
+    const png=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+    if(!png)throw Error();
+    const file=new File([png],'askhorary.png',{type:'image/png'});
+    if(navigator.canShare?.({files:[file]})&&navigator.userActivation?.isActive){
+      try{await navigator.share({title:safeCard.dataset.share,files:[file]});return}
+      catch(e){if(e.name==='AbortError')return}
+    }
+    download(png,file.name);recordDownload(source,'png');
+  }finally{URL.revokeObjectURL(uri)}
+});
 if(location.hash.startsWith('#share=')){const token=location.hash.slice(7);api('/api/shared',{method:'POST',body:JSON.stringify({token})}).then(r=>render(r,true)).catch(e=>{view('archive');$('archiveList').replaceChildren(text('p',e.message,'error'))})}
 api('/api/status').then(s=>{$('dailyLimitNote').textContent=t('♧ Вопрос приватный · до {limit} попыток за 24 часа',{limit:s.daily_limit});servicePaused=!s.ready;updateButtons();window.HoraryCalculator?.availability();if(s.paused){error(t('Новые ИИ-разборы временно на паузе. Пока можно посмотреть пример и открыть архив.'));$('submitBtn').disabled=true;$('submitBtn').textContent=t('ИИ-разборы скоро вернутся')}}).catch(()=>{});
 

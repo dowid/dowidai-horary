@@ -97,5 +97,55 @@
       "note": "Ein Fragehoroskop bietet eine symbolische Lesart. Was jemand fühlt oder möchte, kann dir nur die Person selbst sagen. Respektiere den Wunsch nach Abstand.",
       "cta": "Eine Frage zum Kontakt stellen"
     }
+  },
+  "it": {
+    "why-house-cusps-differ": {
+      "title": "Carta oraria: perché le case cambiano da un calcolatore all’altro?",
+      "description": "Confronta Regiomontano e Placido con una carta di Roma. Scopri quali dati controllare quando le cuspidi delle case non coincidono.",
+      "lead": "La Luna è nello stesso punto, ma la seconda casa comincia a un grado diverso. Prima di correggere l’orologio, controlla come ciascun programma divide le case.",
+      "sections": [
+        [
+          "Un esperimento a Roma",
+          "Scegli Roma e imposta il 21 dicembre 2026 alle 11:00 UTC. Seleziona esplicitamente UTC. Cerca il segno e il grado accanto al numero 2. Quella linea segna l’inizio della seconda casa, chiamato anche cuspide."
+        ],
+        [
+          "Due metodi, un solo istante",
+          "Con Swiss Ephemeris, a 41,9028° N e 12,4964° E, otteniamo un Ascendente a 25°36′ dei Pesci e la Luna a 22°57′ del Toro. La seconda casa inizia a 12°30′ del Toro con Regiomontano e a 8°49′ con Placido. I valori sono arrotondati al minuto d’arco.",
+          "Immagina un punto a 10° del Toro. Nel primo grafico precede la cuspide, nel secondo la supera. La Luna dell’esempio supera entrambe le cuspidi."
+        ],
+        [
+          "Cosa controllare",
+          "Se cambia anche l’Ascendente, confronta prima l’ora in UTC e le coordinate. Se coincidono, controlla il sistema di case. Ask Horary usa Regiomontano. Per ripetere il confronto serve un secondo calcolatore con Placido.",
+          "Le case seguono una convenzione geometrica. Il significato astrologico attribuito a queste divisioni non dimostra che un evento futuro si verificherà."
+        ]
+      ],
+      "note": "Salva la carta e annota il metodo usato per confrontarla.",
+      "cta": "Calcola la carta gratuita"
+    }
+  },
+  "fr": {
+    "why-house-cusps-differ": {
+      "title": "Carte horaire : pourquoi les maisons diffèrent-elles selon le calculateur ?",
+      "description": "Comparez les maisons de Régiomontanus et de Placidus à Rome. Un exemple chiffré pour vérifier les heures, les coordonnées et les cuspides.",
+      "lead": "Vous avez saisi la même ville et la même heure. La Lune occupe la même position, mais la deuxième maison commence ailleurs. Comment expliquer ce décalage ?",
+      "sections": [
+        [
+          "Reproduire le calcul à Rome",
+          "Choisissez Rome et le 21 décembre 2026 à 11 h 00. Sélectionnez bien UTC. Sur la carte, repérez la ligne à côté du chiffre 2. Elle marque le début de la deuxième maison, appelé cuspide."
+        ],
+        [
+          "Deux découpages du ciel",
+          "Avec Swiss Ephemeris, à 41,9028° N et 12,4964° E, l’Ascendant se situe à 25°36′ des Poissons et la Lune à 22°57′ du Taureau. La deuxième maison commence à 12°30′ du Taureau selon Régiomontanus et à 8°49′ selon Placidus. Les valeurs sont arrondies à la minute d’arc.",
+          "Un point à 10° du Taureau précède donc la cuspide dans le premier cas et la dépasse dans le second. Dans cet exemple, la Lune dépasse les deux limites."
+        ],
+        [
+          "Vérifier sa propre carte",
+          "Si l’Ascendant change aussi, vérifiez l’heure UTC et les coordonnées de la ville. Si ces données concordent, comparez les systèmes de maisons. Ask Horary utilise Régiomontanus. Pour refaire la comparaison, choisissez Placidus dans un second calculateur.",
+          "Le découpage des maisons repose sur une convention géométrique. Le sens que lui attribue la tradition astrologique ne prouve pas qu’un événement va se produire."
+        ]
+      ],
+      "note": "Enregistrez la carte avec le nom du système de maisons pour pouvoir refaire le calcul.",
+      "cta": "Calculer ma carte gratuitement"
+    }
   }
 }

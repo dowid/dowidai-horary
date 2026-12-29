@@ -58,13 +58,13 @@
       const partial=p.first_day && p.first_day<=calc.started;
       dates.textContent=date(!p.first_day||partial?calc.started:p.first_day)+' – '+date(p.last_day)+(partial?' · неполный период':'')+' · '+count(p.charts)+' карт';
       breakdown(p);
-      const labels={'planetary-positions':'Положение планет','void-of-course-moon':'Луна без курса','retrograde-planets-2027':'Ретроградность 2027','moon-calendar-2027':'Лунный календарь','mercury-retrograde-today':'Меркурий сегодня'};
+      const labels={'planetary-hours':'Планетарные часы','rising-sign-calculator':'Асцендент','moon-sign-calculator':'Знак Луны','sky-today':'Небо дня','birth-chart':'Натальная карта','synastry':'Синастрия','planetary-positions':'Положение планет','void-of-course-moon':'Луна без курса','retrograde-planets-2027':'Ретроградность 2027','moon-calendar-2027':'Лунный календарь','mercury-retrograde-today':'Меркурий сегодня'};
       for(const item of p.sky||[]){
         const tr=node('tr','');
-        tr.append(...[labels[item.tool],item.language.toUpperCase(),item.opens,item.google,item.clicks].map(v=>node('td',v)));
+        tr.append(...[labels[item.tool],item.language.toUpperCase(),item.opens,item.google,item.calculated??0,item.clicks].map(v=>node('td',v)));
         $('skyRows').append(tr);
       }
-      if(!p.sky?.length){const tr=node('tr',''),td=node('td','За период пока нет данных');td.colSpan=5;tr.append(td);$('skyRows').append(tr);}
+      if(!p.sky?.length){const tr=node('tr',''),td=node('td','За период пока нет данных');td.colSpan=6;tr.append(td);$('skyRows').append(tr);}
       const values=[['Открыли калькулятор',p.arrivals],['Построили карту',p.visitors],['Начали скачивание',p.downloads],['Запросили разбор ИИ',p.requests],['Из них после скачивания той же карты',p.after_download],['Получили готовый разбор',p.answers]];
       for(const [label,value] of values){
         const card=node('article','');card.className='admin-metric';
@@ -98,12 +98,24 @@
     };
     select.onchange();
     const reasons={limit:'Лимит',validation:'Ввод',quota:'Квота ИИ',network:'Сеть',provider:'Провайдер',service:'Сервис',format:'Сбой или формат ответа',other:'Другие'};
+    const voiceLabels={started:'Начали запись',completed:'Распознано',submitted:'Отправили после диктовки',cancelled:'Отменили',failed:'Ошибки'};
+    $('voiceStats').replaceChildren(...Object.entries(voiceLabels).map(([key,label])=>{
+      const row=data.journey.voice?.find(r=>r.step==='voice_'+key);
+      const card=document.createElement('div'), value=document.createElement('strong');
+      value.textContent=available && data.journey.voice ? (row?.events||0)+' / '+(row?.browsers||0) : '—';
+      card.append(label,document.createElement('br'),value);
+      return card;
+    }));
     $('journeyErrors').textContent=(groups.error||[]).map(r=>reasons[r.label]+' · '+r.errors).join(' / ')||'Нет зарегистрированных ошибок';
     $('journeyRetention').textContent=retention.map(r=>'День '+r.n+' · '+(r.eligible?r.returned+' из '+r.eligible+' ('+rate(r.returned,r.eligible)+')':'–')).join(' / ');
   }
   if($('sampleJourney')){
     const sample=(label,opens,starts,submits,answers)=>({label,opens,starts,submits,answers});
-    renderJourney({journey:{available:true,retention:[{n:1,eligible:20,returned:3},{n:7,eligible:15,returned:2},{n:30,eligible:0,returned:0}],
+    renderJourney({journey:{available:true,
+      voice:[{step:'voice_started',events:8,browsers:6},{step:'voice_completed',events:6,browsers:5},
+             {step:'voice_submitted',events:4,browsers:4},{step:'voice_cancelled',events:1,browsers:1},
+             {step:'voice_failed',events:1,browsers:1}],
+      retention:[{n:1,eligible:20,returned:3},{n:7,eligible:15,returned:2},{n:30,eligible:0,returned:0}],
       groups:{total:[{...sample('all',80,43,34,31),seconds_to_submit:52,seconds_read:94}],
         article:[sample('/tr/articles/will-my-ex-return',13,9,7,6),sample('/de/articles/methods',10,5,3,3)],
         page:[sample('/tr/does-he-love-me',30,18,15,14),sample('/de/will-he-text-me',25,15,11,10),sample('/ja/horary-calculator',25,10,8,7)],

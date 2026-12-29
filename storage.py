@@ -77,7 +77,7 @@ def reserve(owner, ip_hash, question_hash, purpose='reading', receipt=False, con
     return None
 
 
-def release_clarification(receipt):
+def release_clarification(receipt, *, issue_token=True):
     """Release only this request's daily slot and cooldown, never its spent AI budget."""
     with connect() as db:
         db.execute('SELECT pg_advisory_xact_lock(8246517)')
@@ -87,6 +87,8 @@ def release_clarification(receipt):
             return None
         db.execute('DELETE FROM throttle WHERE key=%s AND touched=%s',
                    (receipt['ip_key'], receipt['touched']))
+        if not issue_token:
+            return None
         token = secrets.token_urlsafe(24)
         db.execute('INSERT INTO throttle(key) VALUES (%s)', (f"c:{receipt['owner']}:{token}",))
         return token

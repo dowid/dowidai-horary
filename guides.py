@@ -42,12 +42,14 @@ def time_guide(lang, data):
 
 
 SEARCH_COPY = json.loads((ROOT/'content/search_copy.json').read_text(encoding='utf8'))
+MORE = {row.split('|')[0]: row.split('|')[1:] for row in
+        (ROOT/'content/more-questions.txt').read_text(encoding='utf8').splitlines()}
 PRACTICE_COPY = json.loads((ROOT/'content/practice.json').read_text(encoding='utf8'))
 
 
 def practice_guide(lang, slug, data):
     copy = PRACTICE_COPY[lang][slug]
-    destination = 'horary-calculator#chartForm' if slug == PRACTICE[0] else 'will-he-text-me#questionForm'
+    destination = 'horary-calculator#chartForm' if slug != PRACTICE[1] else 'will-he-text-me#questionForm'
     sections = []
     for heading, *paragraphs in copy['sections']:
         sections.append(f'<h2>{e(heading)}</h2>')
@@ -174,8 +176,12 @@ def apply(html, lang, path):
         choices = ''.join(f'<button type="button" class="guide-pick">{e(q)}</button>' for q in picks)
         html = html.replace('<details class="question-examples">', '<div class="guide-picks">'+choices+'</div><details class="question-examples">', 1)
         if i is None:
+            heading, *more = MORE[lang]
+            buttons = ''.join(f'<button type="button" class="extra-pick">{e(q)}</button>' for q in more)
+            block = f'<details class="more-examples"><summary>{e(heading)}</summary><div>{buttons}</div></details>'
+            html = html.replace('<details class="question-examples">',block+'<details class="question-examples">',1)
             html = html.replace('</main>', '<template id="sample-list">'+''.join(f'<span>{e(q)}</span>' for q in data['questions'])+'</template></main>', 1)
-        html = html.replace('</head>', '<script src="/static/guides.js" defer></script></head>')
+        html = html.replace('</head>', '<script src="/static/guides.js?v=2" defer></script></head>')
         faq = data.get('faq', {}).get(slug or 'home')
         help_section = ''
         if faq:

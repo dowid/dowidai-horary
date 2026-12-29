@@ -7,7 +7,8 @@ import re
 import calculator_ui
 from events import NAMES,SIGNS,position
 from sky import julian,lunar_day,utc,phases,mercury_turns
-from editorial import SKY
+from editorial import SKY, OBSERVATORY
+import observatory
 
 ROOT=Path(__file__).parent/'content'
 CYCLES=json.loads((ROOT/'retrogrades-2027.json').read_text())
@@ -15,6 +16,10 @@ LABELS={line.split('|')[0]:line.split('|')[1:] for line in (ROOT/'sky.txt').read
 EXTRA={line.split('|')[0]:line.split('|')[1:] for line in (ROOT/'celestial.txt').read_text(encoding='utf8').splitlines()}
 
 def meta(lang,i):
+    if SKY[i] in OBSERVATORY:
+        return observatory.meta(lang,SKY[i])
+    if i==0:
+        return observatory.TEXT[lang][20],LABELS[lang][4]+' '+LABELS[lang][7]+'.'
     if i<3:
         return LABELS[lang][i+1],LABELS[lang][i+4]
     return EXTRA[lang][0:2] if i==3 else EXTRA[lang][6:8]
@@ -47,6 +52,7 @@ def render(lang,slug='',day=None):
         items=[f'<li>{planet(1)} · {angle}° · {planet(p)} {stamp(t)}</li>' for t,p,angle in hits if t>=(periods[0][0] if day else jd)]
         return f'<h3>{c[7]}</h3><ul>{"".join(items[:3])}</ul>'
     clock=f'<div class="sky-clock">{stamp(now)} <button type="button" id="skyZone" data-local="{e(c[12])}">UTC</button></div>'
+    tools = '<div class="astro-deck" id="freeTools"><h3>'+e(observatory.TEXT[lang][0])+'</h3><div>'+''.join(link(SKY.index(name)) for name in OBSERVATORY if name!=slug)+'</div></div>'
     if not slug:
         rx=', '.join(planets[i] for i in range(2,10) if position(jd,i)[3]<0) or '0'
         form=f'<form id="hourForm"><label for="hourCity">{c[8]}</label><input id="hourCity" placeholder="{e(calculator_ui.COPY[lang]["city"])}" autocomplete="off" required minlength="2"><button aria-label="{e(c[8])}">→</button><div id="hourChoices"></div><output id="hourResult"></output></form>'
@@ -56,10 +62,12 @@ def render(lang,slug='',day=None):
         <div><b>{c[2]}{" · "+c[11] if jd>=start else ""}</b><p>{stamp(start)}<br>→ {stamp(end)}</p>{link(1)}</div>
         <div><b>℞ · {c[11]}</b><p>{e(rx)}</p>{link(2)}</div></div>
         <div class="sky-links new-tools">{link(3)}{link(4)}</div>
-        <div class="sky-lower"><div>{aspects()}</div>{form}</div></section>"""
+        <div class="sky-lower"><div>{aspects()}</div>{form}</div>{tools}</section>"""
     i=SKY.index(slug)
     body=''
-    if i==0:
+    if slug in OBSERVATORY:
+        body=observatory.form(lang,slug)
+    elif i==0:
         body=head('☉ – ♇','0° – 30°',c[18])
         for p in range(10):
             lon,_,_,speed,*_=position(jd,p)
@@ -97,13 +105,13 @@ def render(lang,slug='',day=None):
         for b,d,p in CYCLES:
             body+=row(planet(p),stamp(b),stamp(d),b<=jd<d)
         body+=f'<p>{planet(3)} · 2027 · 0 ℞</p>'
-    links=''.join(link(j) for j in range(len(SKY)) if j!=i)
+    links=''.join(link(j) for j in range(len(SKY)) if j!=i and SKY[j] not in OBSERVATORY)
     calc=calculator_ui.COPY[lang]['title']
     return f"""<main class="sky sky-page" data-error="{c[14]}">
     <div class="sky-top"><a href="/{lang}">← {c[0]}</a>{clock}</div>
     <h1>{e(meta(lang,i)[0])}</h1><p>{e(meta(lang,i)[1])}</p><section id="skyData">{body}</section>
     <p class="sky-method"><a href="https://www.astro.com/swisseph/swephinfo_e.htm">Swiss Ephemeris</a> · Moshier · <a href="/{lang}/technical">Ask Horary ↗</a></p>
-    <a class="sky-cta" href="/{lang}/horary-calculator">{e(calc)} →</a><div class="sky-links">{links}</div></main>"""
+    <a class="sky-cta" href="/{lang}/horary-calculator">{e(calc)} →</a>{tools}<div class="sky-links">{links}</div></main>"""
 
 def apply(html,lang,path):
     slug=path.strip('/')
@@ -117,4 +125,4 @@ def apply(html,lang,path):
         html=html.replace('<div class="guide-wrap">',render(lang)+'<div class="guide-wrap">',1)
     else:
         return html
-    return html.replace('</head>','<link rel="stylesheet" href="/static/sky.css"><script src="/static/sky.js?v=2" defer></script></head>',1)
+    return html.replace('</head>','<link rel="stylesheet" href="/static/sky.css"><script src="/static/sky.js?v=4" defer></script></head>',1)

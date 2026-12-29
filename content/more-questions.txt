@@ -1,0 +1,13 @@
+ru|Ещё примеры вопросов|Предложат ли мне повышение в этом квартале?|Вернут ли мне залог до пятницы?|Подпишем ли мы договор аренды этой квартиры в июне?|Остался ли мой кошелёк дома?
+en|More sample questions|Will I get a promotion this quarter?|Will I get my deposit back by Friday?|Will we sign the lease for this apartment in June?|Did I leave my wallet at home?
+fr|Autres exemples de questions|Vais-je obtenir une promotion ce trimestre ?|Vais-je récupérer ma caution d’ici vendredi ?|Signerons-nous le bail de cet appartement en juin ?|Ai-je laissé mon portefeuille chez moi ?
+it|Altre domande di esempio|Riceverò una promozione questo trimestre?|Mi restituiranno la caparra entro venerdì?|Firmeremo il contratto di affitto di questo appartamento a giugno?|Ho lasciato il portafoglio a casa?
+de|Weitere Beispielfragen|Werde ich in diesem Quartal befördert?|Bekomme ich meine Kaution bis Freitag zurück?|Unterschreiben wir im Juni den Mietvertrag für diese Wohnung?|Habe ich meine Geldbörse zu Hause gelassen?
+es|Más ejemplos de preguntas|¿Me ascenderán este trimestre?|¿Me devolverán la fianza antes del viernes?|¿Firmaremos en junio el contrato de alquiler de este piso?|¿Dejé mi cartera en casa?
+pt|Mais exemplos de perguntas|Vou receber uma promoção neste trimestre?|Vou receber a caução de volta até sexta-feira?|Vamos assinar o contrato de aluguel deste apartamento em junho?|Deixei a carteira em casa?
+tr|Diğer örnek sorular|Bu çeyrekte terfi alacak mıyım?|Depozitomu cuma gününe kadar geri alacak mıyım?|Bu evin kira sözleşmesini haziranda imzalayacak mıyız?|Cüzdanımı evde mi bıraktım?
+pl|Więcej przykładowych pytań|Czy dostanę awans w tym kwartale?|Czy odzyskam kaucję do piątku?|Czy w czerwcu podpiszemy umowę najmu tego mieszkania?|Czy mój portfel został w domu?
+uk|Ще приклади запитань|Чи запропонують мені підвищення цього кварталу?|Чи повернуть мені заставу до п’ятниці?|Чи підпишемо ми договір оренди цієї квартири в червні?|Чи залишився мій гаманець удома?
+nl|Meer voorbeeldvragen|Krijg ik dit kwartaal promotie?|Krijg ik mijn borg voor vrijdag terug?|Tekenen we in juni het huurcontract voor dit appartement?|Heb ik mijn portemonnee thuis laten liggen?
+cs|Další příklady otázek|Povýší mě v tomto čtvrtletí?|Vrátí mi kauci do pátku?|Podepíšeme v červnu nájemní smlouvu na tento byt?|Zůstala moje peněženka doma?
+ja|ほかの質問例|今四半期に昇進できますか？|金曜日までに敷金は戻ってきますか？|6月にこの部屋の賃貸契約を結べますか？|財布を家に置いてきましたか？

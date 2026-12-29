@@ -85,6 +85,7 @@ class Page(HTMLParser):
 from editorial import extra_articles, translations
 
 def page(filename, lang, path=''):
+    from observatory import TEXT
     codes = translations(path, LANGUAGES)
     default = 'en' if 'en' in codes else codes[0]
     if path.strip('/') in SKY or path.removeprefix('/articles/') in extra_articles(lang) or path.split('/')[-1] in guides.LESSONS:
@@ -99,6 +100,12 @@ def page(filename, lang, path=''):
     parser.feed(source.read_text(encoding='utf-8'))
     html = ''.join(parser.parts)
     html = sky_ui.apply(guides.apply(html, lang, path),lang,path)
+    labels = TEXT[lang]
+    html = html.replace('</head>',f'<link rel="manifest" href="/manifest/{lang}.webmanifest"><meta name="theme-color" content="#184737"></head>',1)
+    html = html.replace('<button id="pngBtn"',f'<button type="button" id="safeCard" data-share="{escape(labels[22])}">{escape(labels[23])} ↓</button><button id="pngBtn"',1)
+    html = html.replace('<button id="demoBtn"', f'<a class="tools-jump" href="/{lang}#freeTools">{escape(labels[0])} ↓</a><button id="demoBtn"',1)
+    html = html.replace('id="questionForm"',f'id="questionForm" data-retry="{escape(labels[21])}"',1)
+    html = html.replace('/static/app.js?v=journey1','/static/app.js?v=tools1').replace('/static/voice.js?v=analytics1','/static/voice.js?v=tools1')
     options = ''.join(f'<option value="{code}"'+(' selected' if code == lang else '')+f'>{info["name"]}</option>' for code, info in LANGUAGES.items() if code in codes)
     picker_label = {'ru':'Язык','en':'Language','de':'Sprache','fr':'Langue','es':'Idioma','pt':'Idioma','tr':'Dil','it':'Lingua','pl':'Język','uk':'Мова','nl':'Taal','cs':'Jazyk','ja':'言語'}[lang]
     switch = '<label class="language-picker"><span class="sr-only">'+picker_label+'</span><select id="languageSelect" aria-label="'+picker_label+'">'+options+'</select></label>'
@@ -111,10 +118,10 @@ def page(filename, lang, path=''):
     version = escape(os.getenv('VERCEL_GIT_COMMIT_SHA', 'local')[:12], quote=True)
     articles = escape(json.dumps(seo.ARTICLE_SLUGS + extra_articles(lang)), quote=True)
     languages = escape(json.dumps(list(LANGUAGES)), quote=True)
-    scripts += f'<script src="/static/analytics.js?v=journey1" data-environment="{environment}" data-version="{version}" data-tools="{escape(json.dumps(guides.TOOLS+SKY+RELATIONS), quote=True)}" data-articles="{articles}" data-languages="{languages}" defer></script>'
+    scripts += f'<script src="/static/analytics.js?v=tools1" data-environment="{environment}" data-version="{version}" data-tools="{escape(json.dumps(guides.TOOLS+SKY+RELATIONS), quote=True)}" data-articles="{articles}" data-languages="{languages}" defer></script>'
     # i18n must execute before app and voice scripts.
     html = html.replace('<head>', '<head>'+scripts, 1)
-    html=html.replace('</head>','<link rel="stylesheet" href="/static/discovery.css"></head>',1)
+    html=html.replace('</head>','<link rel="stylesheet" href="/static/discovery.css"><link rel="stylesheet" href="/static/tools.css"><script src="/static/tools.js" defer></script></head>',1)
     base = seo.BASE
     links = ''.join(f'<link rel="alternate" hreflang="{code}" href="{base}/{code}{path}">' for code in codes)
     links += f'<link rel="alternate" hreflang="x-default" href="{base}/{default}{path}">'

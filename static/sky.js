@@ -35,10 +35,12 @@
     fetch('/api/sky/events/'+lang+'/'+tool+'/'+action,{method:'POST',headers,keepalive:true}).catch(()=>{});
     api.track('sky_'+action);
   }
+  root.addEventListener('astroCalculated',()=>event('calculated'));
   event('open');
   document.addEventListener('skyConsent',()=>event('open'));
   root.querySelector('.sky-cta')?.addEventListener('click',()=>event('calculator'));
   root.addEventListener('submit',async ev=>{
+    if(ev.target.id==='astroForm')return;
     ev.preventDefault();
     const form=ev.target,btn=form.querySelector('button');
     btn.disabled=true;

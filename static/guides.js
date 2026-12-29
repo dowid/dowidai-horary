@@ -13,7 +13,7 @@
     field.scrollIntoView({block:'center'});
   }
   field?.addEventListener('input', () => delete field.dataset.preset);
-  document.querySelectorAll('.guide-pick').forEach(button =>
+  document.querySelectorAll('.guide-pick,.extra-pick').forEach(button =>
     button.addEventListener('click', () => choose(button.textContent)));
   const match = location.hash.match(/^#sample-(\d+)$/);
   if (match) {

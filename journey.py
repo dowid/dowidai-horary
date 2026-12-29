@@ -22,7 +22,7 @@ def migrate(db):
 
 class Event(BaseModel):
     page:str=Field(max_length=96)
-    step:Literal['open','start','submit','answer','fail','read']
+    step:Literal['open','start','submit','answer','fail','read','voice_started','voice_completed','voice_failed','voice_submitted','voice_cancelled']
     duration:int|None=Field(default=None,ge=0,le=3600000)
     reason:Literal['','validation','limit','network','service','quota','provider','format','other']=''
 
@@ -81,6 +81,10 @@ def summary(db,scope,condition):
     if not db.execute("SELECT to_regclass('journey_events') AS tbl").fetchone()['tbl']:
         return result
     where={'live':'NOT is_test','test':'is_test','all':'TRUE'}[scope]
+    result['voice']=db.execute(f"""
+      SELECT step, count(*) AS events, count(distinct visitor) AS browsers
+      FROM journey_events WHERE {where} AND created>=now()-interval '28 days'
+      AND step LIKE 'voice_%' GROUP BY step ORDER BY step""").fetchall()
     rows=db.execute(f"""
       WITH events AS (SELECT * FROM journey_events WHERE {where}
             AND created>=now()-interval '28 days'),

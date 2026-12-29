@@ -1,6 +1,7 @@
 from typing import Literal
 import hashlib
 import calculator
+import observatory
 from editorial import RELATIONS, SKY, ARTICLE_SLUGS, TOOLS, extra_articles
 import hmac
 import json
@@ -175,7 +176,7 @@ def sky_hour(lang:str,city_id:str):
     return {'planet':i18n.technical_text(NAMES[planet],lang),'start':start,'end':end,'zone':city['timezone']}
 
 @app.post('/api/sky/events/{lang}/{tool}/{action}')
-def sky_event(request:Request,lang:str,tool:str,action:Literal['open','calculator']):
+def sky_event(request:Request,lang:str,tool:str,action:Literal['open','calculator','calculated']):
     if lang not in i18n.LANGUAGES or tool not in SKY:
         raise HTTPException(404,'tool')
     calculator_stats.record(request,'sky',lang,tool=tool,action=action)
@@ -259,6 +260,11 @@ async def transcribe(request:Request):
         return {'text':transcript.strip()}
     except (httpx.HTTPError, ValueError, KeyError, TypeError):
         raise HTTPException(503, 'Не удалось распознать речь. Вопрос можно написать или повторить запись через минуту.')
+
+@app.post('/api/tools/{tool}')
+def free_tool(tool:str,body:observatory.Inputs):
+    return observatory.calculate(tool,body,cities())
+
 
 @app.post('/api/chart')
 def calculate_chart(body: calculator.ChartInput, request: Request):
@@ -346,19 +352,23 @@ def reading(body:Question,request:Request):
         if raw['choices'][0]['finish_reason']!='stop':raise ValueError('Incomplete output')
         answer=json.loads(raw['choices'][0]['message']['content'])
         valid_ids={p['id'] for p in data['planets']}|{a['id'] for a in data['aspects']}
-        if answer.get('status')!='ok' or not isinstance(answer.get('summary'),str) or not isinstance(answer.get('reflection'),str):raise ValueError('Invalid output')
+        if not isinstance(answer,dict) or answer.get('status')!='ok' or not isinstance(answer.get('summary'),str) or not isinstance(answer.get('reflection'),str) or not answer['summary'].strip() or not answer['reflection'].strip():raise ValueError('Invalid output')
         factors=answer.get('factors')
         if not isinstance(factors,list) or not 1<=len(factors)<=3:raise ValueError('Invalid factors')
         for f in factors:
-            if f.get('fact_id') not in valid_ids or f.get('rule_id') not in allowed_rules(topic) or not isinstance(f.get('text'),str):raise ValueError('Unsupported fact')
+            if not isinstance(f,dict) or f.get('fact_id') not in valid_ids or f.get('rule_id') not in allowed_rules(topic) or not isinstance(f.get('text'),str):raise ValueError('Unsupported fact')
         data.update(answer=answer,usage=combined_usage(classification_usage,raw.get('usage',{})),classification_usage=classification_usage,model=model,clarifications=turns,prompt_version='0.6',rules_version='0.3',topic_house=TOPICS[topic][0],language=body.language)
-    except HTTPException:raise
+    except HTTPException:
+        storage.release_clarification(reservation, issue_token=False)
+        raise
     except httpx.HTTPStatusError as exc:
+        storage.release_clarification(reservation, issue_token=False)
         if exc.response.status_code==429:
             raise HTTPException(503,'ИИ-сервис временно недоступен из-за квоты провайдера. Пример и архив доступны.',headers={'X-Reading-Failure':'quota'})
         raise HTTPException(503,'ИИ-сервис временно недоступен. Пример и архив доступны.',headers={'X-Reading-Failure':'provider'})
-    except (httpx.HTTPError,ValueError,KeyError,IndexError,TypeError):
-        raise HTTPException(503,'Не удалось получить проверяемый разбор. Расход зарезервирован; автоматического повтора нет. Попробуйте завтра.',headers={'X-Reading-Failure':'format'})
+    except (httpx.HTTPError,ValueError,KeyError,IndexError,TypeError,AttributeError):
+        storage.release_clarification(reservation, issue_token=False)
+        raise HTTPException(503,'Сервис временно недоступен. Попробуйте позже.',headers={'X-Reading-Failure':'format'})
     rid=secrets.token_urlsafe(18)
     with storage.connect() as db:
         db.execute('INSERT INTO reports(id,owner,question,topic,city,data) VALUES (%s,%s,%s,%s,%s,%s)',(rid,own,question,topic,city['name'],Jsonb(data)))
@@ -504,6 +514,16 @@ def preview_engagement():
     return HTMLResponse(header+'<main class="admin-page" id="sampleJourney">'
         '<h1>Демо · вымышленные данные</h1><section class="admin-panel" id="journey">'+block+
         '</section></main></body></html>',headers={'Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow'})
+
+@app.get('/manifest/{lang}.webmanifest')
+def web_manifest(lang: str):
+    if lang not in i18n.LANGUAGES:
+        raise HTTPException(404)
+    return JSONResponse(dict(name='Ask Horary', short_name='Ask Horary', lang=lang,
+        start_url='/'+lang, scope='/', display='standalone', background_color='#f7f5ed',
+        theme_color='#184737', icons=[dict(src='/static/icon.svg',sizes='any',type='image/svg+xml')]),
+        media_type='application/manifest+json')
+
 
 @app.get('/{lang}')
 @app.get('/{lang}/')

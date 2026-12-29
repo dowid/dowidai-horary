@@ -1,7 +1,8 @@
 """Registry for public editorial pages. Keep routes, sitemap and metadata in sync."""
 RELATIONS = ('does-he-love-me','will-he-text-me','when-will-we-meet','will-we-be-together',
              'should-i-reconcile','will-i-get-married','does-he-miss-me','relationship-future')
-SKY = ('planetary-positions','void-of-course-moon','retrograde-planets-2027','moon-calendar-2027','mercury-retrograde-today')
+OBSERVATORY = ('planetary-hours','rising-sign-calculator','moon-sign-calculator','sky-today','birth-chart','synastry')
+SKY = ('planetary-positions','void-of-course-moon','retrograde-planets-2027','moon-calendar-2027','mercury-retrograde-today') + OBSERVATORY
 LEGACY_SLUGS = ('what-is-horary', 'history', 'methods', 'evidence')
 NEW_SLUGS = ('horary-question-examples', 'mercury-retrograde-explained', 'zodiac-signs-and-constellations', 'horary-vs-natal', 'how-to-read-horary-chart')
 TOOLS = ('horary-calculator','ai-interpretation','relationship-horary','career-horary','lost-items','yes-or-no')
@@ -22,6 +23,12 @@ ARTICLE_UPDATES.update({('ru', slug): '2026-12-21' for slug in ('interpret-a-cha
 PRACTICE = ('free-horary-chart-guide', 'will-they-text-question')
 LIMITED = {TIME_GUIDE: TIME_LANGS, **dict.fromkeys(PRACTICE, ('tr', 'de'))}
 ARTICLE_DATES.update(dict.fromkeys(PRACTICE, '2026-12-25'))
+
+
+HOUSE_GUIDE = 'why-house-cusps-differ'
+PRACTICE += (HOUSE_GUIDE,)
+LIMITED[HOUSE_GUIDE] = ('fr','it')
+ARTICLE_DATES[HOUSE_GUIDE] = '2026-12-28'
 
 
 def extra_articles(lang):

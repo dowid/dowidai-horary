@@ -136,6 +136,7 @@ def summary(db, scope='live', today=None):
             SELECT label,tool,language,
                 count(DISTINCT visitor) FILTER (WHERE action='open') AS opens,
                 count(DISTINCT visitor) FILTER (WHERE action='open' AND source='google') AS google,
+                count(DISTINCT visitor) FILTER (WHERE action='calculated') AS calculated,
                 count(DISTINCT visitor) FILTER (WHERE action='calculator') AS clicks
             FROM periods JOIN sky_events ON
                 (first_day IS NULL OR built>=first_day::timestamp AT TIME ZONE 'UTC')
