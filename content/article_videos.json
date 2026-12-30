@@ -1,0 +1,50 @@
+{
+  "/articles/lost-keys-horary": [
+    {
+      "url": "https://www.youtube.com/watch?v=YK4R-7kWGJY",
+      "duration": "2:56",
+      "titles": {
+        "ru": "Где мои ключи? Как читать хорарную карту на простом примере",
+        "en": "Where Are My Keys? How to Read a Horary Chart with a Simple Example",
+        "de": "Wo sind meine Schlüssel? Ein einfaches Beispiel für Stundenastrologie",
+        "fr": "Où sont mes clés ? Comment lire une carte horaire avec un exemple simple",
+        "es": "¿Dónde están mis llaves? Cómo leer una carta horaria con un ejemplo sencillo",
+        "pt": "Onde estão minhas chaves? Como ler um mapa horário com exemplo simples",
+        "tr": "Anahtarlarım nerede? Basit bir örnekle soru astrolojisi haritası nasıl okunur?",
+        "it": "Dove sono le mie chiavi? Come leggere una carta oraria con un esempio semplice",
+        "pl": "Gdzie są moje klucze? Jak czytać horarną kartę na prostym przykładzie",
+        "uk": "Де мої ключі? Як читати хорарну карту на простому прикладі",
+        "nl": "Waar zijn mijn sleutels? Hoe een horaire kaart te lezen aan een eenvoudig voorbeeld",
+        "cs": "Kde jsou moje klíče? Jak číst horární kartu na jednoduchém příkladu",
+        "az": "Açarlarım haradadır? Sadə nümunə ilə hora astrologiyasını necə oxumaq olar",
+        "el": "Πού είναι τα κλειδιά μου; Πώς να διαβάσετε χάρτη ωριαίας αστρολογίας με απλό παράδειγμα",
+        "ro": "Unde-s cheile mele? Cum se citește o hartă horațională simplu",
+        "ja": "鍵はどこ？簡単な例でホラリー占星術チャートの読み方"
+      }
+    }
+  ],
+  "/articles/horary-houses": [
+    {
+      "url": "https://www.youtube.com/shorts/JonN8obZMjM",
+      "duration": "0:59",
+      "titles": {
+        "ru": "Премию за мой проект получил бывший. Что делать? 😳",
+        "en": "My Ex Got the Bonus for My Project. What Should I Do? 😳",
+        "de": "Mein Ex erhielt die Prämie für mein Projekt. Was tun? 😳",
+        "fr": "Mon ex a touché la prime pour mon projet. Que faire ? 😳",
+        "es": "El premio de mi proyecto se lo llevó mi ex. ¿Qué hacer? 😳",
+        "pt": "O prêmio do meu projeto foi para meu ex. E agora? 😳",
+        "tr": "Projemin primini eski sevgilim aldı. Ne yapmalıyım? 😳",
+        "it": "Il premio per il mio progetto è andato al mio ex. Cosa fare? 😳",
+        "pl": "Były dostał premię za mój projekt. Co robić? 😳",
+        "uk": "Премію за мій проєкт отримав колишній. Що робити? 😳",
+        "nl": "Mijn ex kreeg de bonus voor mijn project. Wat nu? 😳",
+        "cs": "Bonus za můj projekt získal bývalý. Co dělat? 😳",
+        "az": "Layihəmə görə mükafatı keçmişim aldı. Nə etməli? 😳",
+        "el": "Έλαβε ο πρώην μου το βραβείο για το έργο μου. Τι να κάνω; 😳",
+        "ro": "Fostul meu a primit prima pentru proiectul meu. Ce fac? 😳",
+        "ja": "私のプロジェクトのボーナスを元彼がもらった。どうすべき？😳"
+      }
+    }
+  ]
+}
