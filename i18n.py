@@ -132,10 +132,10 @@ def page(filename, lang, path=''):
     links = ''.join(f'<link rel="alternate" hreflang="{code}" href="{base}/{code}{path}">' for code in codes)
     links += f'<link rel="alternate" hreflang="x-default" href="{base}/{default}{path}">'
     html = html.replace('</head>', f'<link rel="canonical" href="{base}/{lang}{path}">'+links+'</head>')
-    if path in ('/articles/lost-keys-horary', '/articles/horary-houses'):
+    if path.startswith('/articles/'):
         videos = article_videos()
         for video in videos.get(path, []):
-            label = escape(video['titles'][lang])
+            label = escape(video['titles'].get(lang) or video['titles']['en'])
             url = escape(video['url'], quote=True)
             link = (f'<a class="reading-next" href="{url}" target="_blank" '
                     f'rel="noopener noreferrer" hreflang="ru"><span>▶ YouTube · RU · {video["duration"]}</span>'
