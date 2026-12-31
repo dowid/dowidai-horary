@@ -18,6 +18,7 @@ def migrate(db):
         visitor text not null, is_test boolean not null, page text not null,
         article text not null, language text not null, country text not null,
         step text not null, duration integer, reason text not null)""")
+    db.execute("ALTER TABLE journey_events ADD COLUMN IF NOT EXISTS ai_service text")
     db.execute("CREATE INDEX IF NOT EXISTS journey_time ON journey_events(created)")
 
 class Event(BaseModel):
@@ -48,7 +49,8 @@ def collect(request:Request, body:Event):
     path=body.page[len(lang)+1:]
     if path not in PATHS and path not in ('/articles/'+s for s in extra_articles(lang)):
         return response
-    _,article=calculator_stats.attribution(request.headers)
+    source,article=calculator_stats.attribution(request.headers)
+    service=source if source in calculator_stats.AI_SERVICES else None
     country=request.headers.get('x-vercel-ip-country','')
     if not re.fullmatch('[A-Z]{2}',country):country='?'
     token=request.cookies.get('ah_stats','')
@@ -59,10 +61,10 @@ def collect(request:Request, body:Event):
     try:
         with storage.connect() as db:
             db.execute("""INSERT INTO journey_events
-                (visitor,is_test,page,article,language,country,step,duration,reason)
-                VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s)""",
+                (visitor,is_test,page,article,language,country,step,duration,reason,ai_service)
+                VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)""",
                 (calculator_stats.digest('journey',token),test,body.page,article or '',lang,country,
-                body.step,body.duration,body.reason))
+                body.step,body.duration,body.reason,service))
     except (psycopg.Error,RuntimeError):
         return Response(status_code=503)
     return response
@@ -96,7 +98,7 @@ def summary(db,scope,condition):
           count(*) FILTER(WHERE step='fail') AS errors
         FROM events CROSS JOIN LATERAL (VALUES
           ('total','all'),('language',language),('article',nullif(article,'')),('country',country),
-          ('page',page),('error',CASE WHEN step='fail' THEN coalesce(nullif(reason,''),'other') END)
+          ('ai_service',ai_service),('page',page),('error',CASE WHEN step='fail' THEN coalesce(nullif(reason,''),'other') END)
         ) AS labels(dimension,label)
         WHERE label IS NOT NULL GROUP BY visitor,dimension,label)
       SELECT dimension,label,count(*) FILTER(WHERE opened) AS opens,

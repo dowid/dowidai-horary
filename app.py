@@ -113,6 +113,11 @@ def localized_home(request, lang, path=''):
         response.set_cookie('horary_owner',secrets.token_hex(32),httponly=True,secure=bool(os.environ.get('VERCEL')),samesite='strict',max_age=31536000)
     return response
 
+@app.get(f'/{seo.INDEXNOW_KEY}.txt',include_in_schema=False)
+def indexnow_key():
+    return Response(seo.INDEXNOW_KEY,media_type='text/plain')
+
+
 @app.get('/robots.txt')
 def robots():
     return Response('User-agent: *\nDisallow: /api/\nDisallow: /admin\nSitemap: '+seo.BASE+'/sitemap.xml\n',media_type='text/plain')

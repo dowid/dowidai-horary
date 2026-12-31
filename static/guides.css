@@ -63,3 +63,15 @@ html[lang=ja] .lesson h1,html[lang=ja] .guide-links a,html[lang=ja] .walkthrough
 .london-video iframe{display:block;width:100%;aspect-ratio:9/16;border:0;border-radius:18px;background:#12251f}
 .london-video .reading-next{margin:12px 0;display:grid;gap:6px}
 @media(max-width:800px){.london-layout{display:block}.london-video{margin:24px auto}.london h1{overflow-wrap:anywhere}}
+
+.fieldbook .lesson-grid{grid-template-columns:minmax(0,1.55fr) minmax(310px,1fr);gap:clamp(22px,4vw,60px)}
+.fieldbook .lesson-grid section{margin-bottom:2em}
+.fieldbook .lesson-grid p,.fieldbook li{line-height:1.7;font-size:18px}
+.fieldbook aside{background:#e8eddf;border-radius:18px;padding:clamp(14px,2vw,26px)}
+.fieldbook figure{margin:0 0 18px}
+.fieldbook figcaption{line-height:1.6;margin-bottom:18px}
+.fieldbook table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;font-size:clamp(12px,1vw,15px)}
+.fieldbook td,.fieldbook th{text-align:right;padding:10px 2px;border-bottom:1px solid #b3c3b3}
+.fieldbook th:first-child{text-align:left}
+.fieldbook .reading-next{display:block;margin-top:16px}
+@media(max-width:850px){.fieldbook .lesson-grid{grid-template-columns:minmax(0,1fr)}}

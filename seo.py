@@ -4,6 +4,8 @@ import re
 from html import escape, unescape
 from editorial import REVISED, LOCALE_LAUNCH, RELATIONS, SKY, extra_articles, PRACTICE, TIME_GUIDE, translations, TOOLS, ARTICLE_SLUGS, NEW_SLUGS, ARTICLE_DATES, ARTICLE_UPDATES
 
+# Public proof of host control for IndexNow.
+INDEXNOW_KEY = '95cbcc9891ef22192f7484fc63ff7cdc'
 BASE = 'https://www.askhorary.app'
 PATHS = ('', '/about', '/technical', '/articles') + tuple('/articles/'+s for s in ARTICLE_SLUGS) + tuple('/' + slug for slug in TOOLS+SKY+RELATIONS)
 
@@ -57,6 +59,8 @@ def sitemap(languages):
                 date = '2026-12-29'
             if path in ('','/articles','/relationship-horary') or path.strip('/') in SKY+RELATIONS or path.removeprefix('/articles/') in REVISED:
                 date = '2026-12-29'
+            if path in ('','/articles'):
+                date = '2026-12-30'
             if lang in LOCALE_LAUNCH:
                 date = max(date or '', LOCALE_LAUNCH[lang])
             modified = f'<lastmod>{date}</lastmod>' if date else ''

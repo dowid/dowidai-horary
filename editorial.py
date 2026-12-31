@@ -14,10 +14,15 @@ FEATURES = ('horary-vs-tarot','void-of-course-moon-meaning','will-they-contact-m
 REVISED = ('how-to-read-horary-chart','lost-keys-horary','mercury-retrograde-explained','evidence')
 LONDON = 'william-lilly-great-fire-of-london'
 NEW_SLUGS += LESSONS + FEATURES + (LONDON,)
+FIELD = ('free-horary-calculators','ask-horary-vs-astro-seek','horary-accuracy',
+         'horary-for-beginners','regiomontanus-vs-placidus','50-horary-questions',
+         'can-chatgpt-read-horary','how-to-use-ai-for-horary','horary-glossary','horary-calculation-method')
+NEW_SLUGS += FIELD
 ARTICLE_SLUGS = LEGACY_SLUGS + NEW_SLUGS
 PUBLICATION_DATE = '2026-11-26'
 ARTICLE_DATES = {slug: ('2026-12-08' if slug in ('horary-vs-natal', 'how-to-read-horary-chart') else PUBLICATION_DATE) for slug in NEW_SLUGS}
 ARTICLE_DATES.update(dict.fromkeys(FEATURES, '2026-12-29'))
+ARTICLE_DATES.update(dict.fromkeys(FIELD, '2026-12-30'))
 ARTICLE_DATES[LONDON] = '2026-12-30'
 ARTICLE_DATES.update(dict.fromkeys(LESSONS, '2026-12-16'))
 ARTICLE_UPDATES = {('ru', slug): '2026-12-09' for slug in ('methods', 'what-is-horary')}

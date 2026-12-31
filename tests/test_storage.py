@@ -412,3 +412,22 @@ def test_journey_private_aggregates(db_schema,monkeypatch):
             assert 'PRIVATE' not in str(stats)
         assert c.delete('/api/journey').status_code==204
         assert 'ah_stats' not in c.cookies
+
+
+def test_ai_referrals_preview(db_schema,monkeypatch):
+    import journey,app,calculator_stats
+    from fastapi.testclient import TestClient
+    monkeypatch.setenv('SESSION_SECRET','test-session')
+    monkeypatch.delenv('VERCEL',raising=False)
+    monkeypatch.setenv('VERCEL_ENV','preview')
+    with TestClient(app.app) as c:
+        for source in (*calculator_stats.AI_SERVICES,'PRIVATE'):
+            for step in ('open','start','submit','answer'):
+                r=c.post('/api/journey',headers={'x-calculator-analytics':'test','x-calculator-source':source},
+                        json={'page':'/en/articles/can-chatgpt-read-horary','step':step})
+                assert r.status_code==204
+        with db_schema() as db:
+            rows=journey.summary(db,'test','TRUE')['groups']['ai_service']
+            assert {r['label'] for r in rows}==set(calculator_stats.AI_SERVICES)
+            assert all(r['answers']==r['opens']==1 for r in rows)
+            assert not journey.summary(db,'live','TRUE')['groups']
