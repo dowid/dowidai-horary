@@ -3,7 +3,7 @@
   const live=config.environment==='production' && ['www.askhorary.app','askhorary.app'].includes(location.hostname);
   const languages=JSON.parse(config.languages||'["ru","en"]');
   const language=languages.includes(document.documentElement.lang)?document.documentElement.lang:'ru';
-  const eventNames=new Set(['sky_open','sky_calculated','sky_calculator','chart_built','chart_ai_opened','article_viewed','article_question_clicked','landing_view','question_started','city_selected','reading_submitted','reading_completed','reading_failed','demo_viewed','archive_opened','share_created','shared_reading_viewed','feedback_sent','chart_downloaded','voice_started','voice_completed','voice_failed','voice_submitted','voice_cancelled']);
+  const eventNames=new Set(['pinterest_landing','pinterest_save_click','sky_open','sky_calculated','sky_calculator','chart_built','chart_ai_opened','article_viewed','article_question_clicked','landing_view','question_started','city_selected','reading_submitted','reading_completed','reading_failed','demo_viewed','archive_opened','share_created','shared_reading_viewed','feedback_sent','chart_downloaded','voice_started','voice_completed','voice_failed','voice_submitted','voice_cancelled']);
   const cleanURL=value=>{try{const u=new URL(value,location.origin);return u.origin+u.pathname;}catch{return '';}};
   const referrer=(()=>{try{return new URL(document.referrer).origin+'/';}catch{return '';}})();
   let allowed=false,started=false;
@@ -84,7 +84,7 @@
     }
     if(name==='reading_failed')journey('fail',null,details.reason||'other');
     if(name==='reading_completed'){journey('answer');timings.reading=document.hidden?0:Date.now();}
-    const data={language,site_language:language,app_version:config.version,environment:'production',page_location:cleanURL(location.href),page_referrer:referrer,page_title:document.title,article_path:attribution(),traffic_mode:testMode?'test':'live'};
+    const data={...entry?.campaign,language,site_language:language,app_version:config.version,environment:'production',page_location:cleanURL(location.href),page_referrer:referrer,page_title:document.title,article_path:attribution(),traffic_mode:testMode?'test':'live'};
     if(testMode)data.debug_mode=true;
     if(Number.isFinite(details.duration_ms))data.duration_ms=Math.max(0,Math.round(details.duration_ms));
     if(['network','validation','rate_limit','server','unknown'].includes(details.error_type))data.error_type=details.error_type;
@@ -93,6 +93,15 @@
   }
   const sourceKey='askhorary.calc-source';
   let entry=null;
+  const monthPins=new Set('lilly keys calculator ex moon contact read job time houses questions birth'.split(' ').map(k=>k+'_en'));
+  function pinCampaign(name,content){
+    // Accept only known pin IDs or public article names, even from session storage.
+    const savedArticle=name==='horary_save' && typeof content==='string' &&
+      languages.some(code=>content.endsWith('_'+code)&&articles.has(content.slice(0,-code.length-1)));
+    const valid=savedArticle||(name==='horary_month01'&&monthPins.has(content));
+    return {campaign_source:'pinterest',campaign_medium:'social',
+      campaign_name:valid?name:'pinterest_referral',...(valid?{campaign_content:content}:{})};
+  }
   function rememberEntry(){
     const now=Date.now(),url=new URL(location.href);
     const host=referrer?new URL(referrer).hostname:'';
@@ -102,13 +111,14 @@
     let saved;
     try{saved=JSON.parse(sessionStorage.getItem(sourceKey));}catch{}
     const fresh=saved&&Number.isFinite(saved.seen)&&now>=saved.seen&&now-saved.seen<timeout;
-    const channels=['google','google_ads','bing','yandex','duckduckgo','social','ai','other','direct'];
+    const channels=['google','google_ads','bing','yandex','duckduckgo','pinterest','social','ai','other','direct'];
     let source='direct';
     if(external||tag||paid){
       context=null;
       try{sessionStorage.removeItem(contextKey);}catch{}
       const name=tag||host;
       if(paid)source='google_ads';
+      else if(name==='pinterest'||/(^|\.)(pin\.it|pinterest\.(com|[a-z]{2}|co\.uk|com\.[a-z]{2}))$/.test(name))source='pinterest';
       else if(name==='google'||/^(www\.|search\.)?google\.(com|[a-z]{2}|co\.[a-z]{2}|com\.[a-z]{2})$/.test(name))source='google';
       else if(/^(www\.)?(bing|duckduckgo)(\.com)?$/.test(name))source=name.includes('bing')?'bing':'duckduckgo';
       else if(/^(www\.)?yandex(\.(ru|com|by|kz))?$/.test(name))source='yandex';
@@ -116,8 +126,12 @@
       else if(/(^|\.)(reddit|facebook|instagram|linkedin|twitter|x|youtube|telegram|t\.me|t\.co)(\.com)?$/.test(name))source='social';
       else source='other';
     }else if(fresh&&channels.includes(saved.source))source=saved.source;
-    entry={source,article:attribution(),seen:now};
-    try{sessionStorage.setItem(sourceKey,JSON.stringify({source,seen:now}));}catch{}
+    const landing=source==='pinterest'&&Boolean(external||tag);
+    const campaign=source!=='pinterest'?{}:landing?
+      pinCampaign(url.searchParams.get('utm_campaign'),url.searchParams.get('utm_content')):
+      pinCampaign(saved?.campaign?.campaign_name,saved?.campaign?.campaign_content);
+    entry={source,article:attribution(),seen:now,campaign,landing};
+    try{sessionStorage.setItem(sourceKey,JSON.stringify({source,seen:now,campaign}));}catch{}
     if(path==='/'+language+'/horary-calculator'&&!location.hash.startsWith('#share=')){
       const headers=calculatorHeaders();
       if(headers['X-Calculator-Source'])fetch('/api/chart/open/'+language,{method:'POST',headers,keepalive:true}).catch(()=>{});
@@ -146,14 +160,16 @@
     window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments);};
     window.gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
     window.gtag('js',new Date());
-    window.gtag('config','G-ZH7Z2S8T3L',{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,page_location:cleanURL(location.href),page_referrer:referrer,page_title:document.title,traffic_mode:testMode?'test':'live',...(testMode?{debug_mode:true}:{})});
+    window.gtag('config','G-ZH7Z2S8T3L',{...entry.campaign,send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,page_location:cleanURL(location.href),page_referrer:referrer,page_title:document.title,traffic_mode:testMode?'test':'live',...(testMode?{debug_mode:true}:{})});
     load('https://www.googletagmanager.com/gtag/js?id=G-ZH7Z2S8T3L',null,true);
-    window.gtag('event','page_view',{page_location:cleanURL(location.href),page_referrer:referrer,page_title:document.title,language,site_language:language,app_version:config.version,environment:'production',article_path:attribution(),traffic_mode:testMode?'test':'live',...(testMode?{debug_mode:true}:{})});
+    window.gtag('event','page_view',{...entry.campaign,page_location:cleanURL(location.href),page_referrer:referrer,page_title:document.title,language,site_language:language,app_version:config.version,environment:'production',article_path:attribution(),traffic_mode:testMode?'test':'live',...(testMode?{debug_mode:true}:{})});
+    if(entry.landing)track('pinterest_landing');
     if(currentArticle)track('article_viewed');
     if(document.getElementById('questionForm')&&!location.hash.startsWith('#share='))track('landing_view');
   }
   document.addEventListener('click',e=>{
     const link=e.target.closest('a[href]');if(!currentArticle||!link)return;
+    if(link.classList?.contains('pinterest-save')){track('pinterest_save_click');return;}
     try{const u=new URL(link.href,location.origin);if(u.origin===location.origin&&languages.some(code=>u.pathname==='/'+code||u.pathname==='/'+code+'/'||tools.some(slug=>u.pathname==='/'+code+'/'+slug)))track('article_question_clicked');}catch{}
   });
   const panel=document.createElement('section');panel.className='analytics-consent';panel.setAttribute('aria-label',local?local[0]:(english?'Analytics preferences':'Настройки аналитики'));

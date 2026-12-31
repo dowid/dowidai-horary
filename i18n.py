@@ -7,7 +7,9 @@ from editorial import RELATIONS, SKY
 import guides
 import json
 from functools import lru_cache
-from html import escape
+from html import escape, unescape
+import re
+from urllib.parse import urlencode
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -87,6 +89,33 @@ class Page(HTMLParser):
 
 from editorial import extra_articles, translations
 
+PIN_LABEL = {
+    'en':'Save on Pinterest', 'ru':'Сохранить в Pinterest', 'fr':'Enregistrer sur Pinterest',
+    'de':'Auf Pinterest merken', 'es':'Guardar en Pinterest', 'pt':'Salvar no Pinterest',
+    'tr':"Pinterest’te kaydet", 'it':'Salva su Pinterest', 'pl':'Zapisz na Pintereście',
+    'uk':'Зберегти в Pinterest', 'nl':'Bewaren op Pinterest', 'cs':'Uložit na Pinterest',
+    'ja':'Pinterest に保存', 'az':'Pinterest-də saxla', 'el':'Αποθήκευση στο Pinterest',
+    'ro':'Salvează pe Pinterest',
+}
+
+
+def add_pin(html, lang, path):
+    heading = re.search(r'<h1\b[^>]*>(.*?)</h1>', html, re.S)
+    if not heading:
+        return html
+    title = ' '.join(unescape(re.sub('<[^>]+>', ' ', heading[1])).split())
+    slug = path.split('/')[-1]
+    media = f'static/pins/{slug}.jpg'
+    if lang != 'en' or not (ROOT / media).is_file():
+        media = 'static/og-card.png'
+    tags = urlencode(dict(utm_source='pinterest', utm_medium='social',
+                          utm_campaign='horary_save', utm_content=f'{slug}_{lang}'))
+    params = urlencode(dict(url=f'{seo.BASE}/{lang}{path}?{tags}',
+                            media=f'{seo.BASE}/{media}', description=title))
+    button = (f'<a class="pinterest-save" href="https://www.pinterest.com/pin/create/button/?{escape(params)}" '
+              f'target="_blank" rel="noopener noreferrer nofollow">{PIN_LABEL[lang]}</a>')
+    return html[:heading.end()] + button + html[heading.end():]
+
 def page(filename, lang, path=''):
     from observatory import TEXT
     codes = translations(path, LANGUAGES)
@@ -124,7 +153,7 @@ def page(filename, lang, path=''):
     version = escape(os.getenv('VERCEL_GIT_COMMIT_SHA', 'local')[:12], quote=True)
     articles = escape(json.dumps(seo.ARTICLE_SLUGS + extra_articles(lang)), quote=True)
     languages = escape(json.dumps(list(LANGUAGES)), quote=True)
-    scripts += f'<script src="/static/analytics.js?v=tools1" data-environment="{environment}" data-version="{version}" data-tools="{escape(json.dumps(guides.TOOLS+SKY+RELATIONS), quote=True)}" data-articles="{articles}" data-languages="{languages}" defer></script>'
+    scripts += f'<script src="/static/analytics.js?v=pins1" data-environment="{environment}" data-version="{version}" data-tools="{escape(json.dumps(guides.TOOLS+SKY+RELATIONS), quote=True)}" data-articles="{articles}" data-languages="{languages}" defer></script>'
     # i18n must execute before app and voice scripts.
     html = html.replace('<head>', '<head>'+scripts, 1)
     html=html.replace('</head>','<link rel="stylesheet" href="/static/discovery.css"><link rel="stylesheet" href="/static/tools.css"><script src="/static/tools.js" defer></script></head>',1)
@@ -148,7 +177,8 @@ def page(filename, lang, path=''):
                 html = html.replace('<!-- story-video -->', player + link, 1)
             else:
                 html = html.replace('</article>', link + '</article>', 1)
-    return seo.enhance(html, lang, path, LANGUAGES)
+    html = seo.enhance(html, lang, path, LANGUAGES)
+    return add_pin(html, lang, path) if path.startswith('/articles/') else html
 
 
 @lru_cache(maxsize=1)

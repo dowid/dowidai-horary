@@ -33,3 +33,6 @@
 .sky .orbit-row{grid-template-columns:repeat(3,minmax(0,1fr))}
 .sky .orbit-row time{font-size:13px}
 }
+
+a.pinterest-save{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;max-width:100%;min-height:44px;padding:8px 17px;margin:0 0 18px;border:1px solid #b52134;border-radius:25px;background:#fff;color:#a31326;font:600 15px/1.4 system-ui,sans-serif;text-decoration:none;text-align:center}
+a.pinterest-save:hover,a.pinterest-save:focus-visible{background:#a31326;color:white}

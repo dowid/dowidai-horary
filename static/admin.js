@@ -22,7 +22,7 @@
     const date=s=>s.split('-').reverse().join('.');
     const percent=(n,total)=>total?(100*n/total).toLocaleString('ru-RU',{maximumFractionDigits:1})+'%':'нет данных';
     const dim=$('calcDim'), rows=$('calcRows');
-    const names={google:'Google',google_ads:'Google Ads',bing:'Bing',yandex:'Яндекс',duckduckgo:'DuckDuckGo',ai:'ИИ-сервисы',social:'Соцсети',other:'Другие сайты',direct:'Прямой или неизвестный'};
+    const names={google:'Google',google_ads:'Google Ads',pinterest:'Pinterest',bing:'Bing',yandex:'Яндекс',duckduckgo:'DuckDuckGo',ai:'ИИ-сервисы',social:'Соцсети',other:'Другие сайты',direct:'Прямой или неизвестный'};
     const display=Intl.DisplayNames?new Intl.DisplayNames(['ru'],{type:'language'}):null;
     function breakdown(p){
       const key=dim.value;

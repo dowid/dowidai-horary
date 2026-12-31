@@ -42,7 +42,7 @@ def attribution(headers):
     from editorial import ARTICLE_SLUGS, extra_articles
     from i18n import LANGUAGES
     source = headers.get('x-calculator-source')
-    if source not in ('google','google_ads','bing','yandex','duckduckgo','social','ai','other','direct'):
+    if source not in ('google','google_ads','bing','yandex','duckduckgo','pinterest','social','ai','other','direct'):
         return None, None
     path = headers.get('x-calculator-article','')
     parts = path.split('/')

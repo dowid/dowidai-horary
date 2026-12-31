@@ -141,3 +141,26 @@ test('journey sends only allowed fields and no preview, private or declined acti
    assert.deepEqual(calls.map(x=>JSON.parse(x.body).step),env==='production'&&choice==='yes'?['open','start','submit','answer','read']:[]);
  }
 });
+
+test('Pinterest pin to calculator and answer, separate save click, no private parameters',()=>{
+ const store=new Map(),base='https://www.askhorary.app/en';
+ const a=run('production','yes',base+'/articles/how-to-read-horary-chart?utm_source=pinterest&utm_campaign=horary_month01&utm_content=read_en&question=PRIVATE',store);
+ assert.equal(events(a.ctx).filter(e=>e.name==='pinterest_landing').length,1);
+ a.listeners.click({target:{closest:()=>({classList:{contains:c=>c==='pinterest-save'}})}});
+ assert.equal(events(a.ctx).at(-1).name,'pinterest_save_click');
+ const b=run('production','yes',base+'/horary-calculator',store);
+ assert.equal(b.ctx.HoraryAnalytics.calculatorHeaders()['X-Calculator-Source'],'pinterest');
+ b.ctx.HoraryAnalytics.track('reading_completed');
+ assert.equal(events(b.ctx).at(-1).campaign_content,'read_en');
+ assert(!events(b.ctx).some(e=>e.name==='pinterest_landing'));
+ assert(!JSON.stringify(a.ctx.dataLayer).includes('PRIVATE'));
+ assert(!events(run('production','yes',base+'?utm_source=google',store).ctx)[0].campaign_source);
+});
+test('Pinterest referrals, saved article and untrusted tags',()=>{
+ for(const [content,expected] of [['methods_en','methods_en'],['PRIVATE_en',undefined]]){
+  const a=run('production','yes','https://www.askhorary.app/en/articles/methods?utm_campaign=horary_save&utm_content='+content,new Map(),false,'https://pin.it/abc');
+  assert.equal(events(a.ctx)[0].campaign_source,'pinterest');
+  assert.equal(events(a.ctx)[0].campaign_content,expected);
+  assert(!JSON.stringify(a.ctx.dataLayer).includes('PRIVATE'));
+ }
+});
