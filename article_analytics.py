@@ -41,9 +41,10 @@ def catalog():
     for slug, names in legacy.items():
         for lang, title in zip(('ru', 'en'), names):
             titles[f'/{lang}/articles/{slug}'] = title
-    from guides import copy_for, LESSONS, FEATURES, growth
+    from guides import copy_for, LESSONS, FEATURES, growth, LONDON, LONDON_COPY
     for lang in i18n.LANGUAGES:
         copy = copy_for(lang)
+        titles[f'/{lang}/articles/{LONDON}'] = LONDON_COPY[lang][0]
         for slug in FEATURES:
             titles[f'/{lang}/articles/{slug}'] = growth(lang)['articles'][slug][0]
         for i, slug in enumerate(LESSONS):

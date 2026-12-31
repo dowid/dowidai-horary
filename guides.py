@@ -5,7 +5,7 @@ import re
 from functools import lru_cache
 from html import escape as e
 from pathlib import Path
-from editorial import FEATURES, REVISED, RELATIONS, TOOLS, LESSONS, TIME_PATH, TIME_LANGS, PRACTICE, extra_articles
+from editorial import FEATURES, REVISED, RELATIONS, TOOLS, LESSONS, TIME_PATH, TIME_LANGS, PRACTICE, extra_articles, LONDON
 
 ROOT = Path(__file__).parent
 # Lesson -> related interactive form. Five example groups use a common form.
@@ -71,6 +71,25 @@ def growth(lang):
 
 
 GROWTH = {p.stem: json.loads(p.read_text(encoding='utf8')) for p in (ROOT/'content/growth').glob('*.json')}
+LONDON_COPY = json.loads((ROOT / 'content/london.json').read_text(encoding='utf8'))
+
+
+def london_article(lang, data):
+    (title, lead, city, book, twins, hearing, inquiry, reply,
+     horary, explanation, question, sources) = map(e, LONDON_COPY[lang])
+    return f'''<main class="lesson london"><article>
+    <a href="/{lang}/articles">← {e(data['guides'])}</a>
+    <h1>{title}</h1><p class="lesson-lead">{lead}</p>
+    <div class="london-layout">
+    <section><h2>{city}</h2><p>{book}</p><p>{twins}</p></section>
+    <div class="london-video"><!-- story-video --></div>
+    <section><h2>{hearing}</h2><p>{inquiry}</p><p>{reply}</p>
+    <h2>{horary}</h2><p>{explanation}</p><aside><p>{question}</p></aside>
+    <a class="guide-action" href="/{lang}/articles/how-to-read-horary-chart">{e(data['read'])} →</a>
+    <h2>{sources}</h2><ul>
+    <li><a hreflang="en" href="https://www.londonmuseum.org.uk/collections/v/object-501732/monarchy-or-no-monarchy-in-england/">London Museum · Monarchy or No Monarchy (1651) ↗</a></li>
+    <li><a hreflang="en" href="https://www.gutenberg.org/files/15835/15835-h/15835-h.htm">William Lilly’s History of His Life and Times, pp. 218–220 ↗</a></li>
+    </ul></section></div></article></main>'''
 
 
 def feature(lang, slug, data):
@@ -101,6 +120,8 @@ def links(lang, data, tools=False, exclude=None):
         for number, slug in enumerate(FEATURES, 6+len(extra_articles(lang))):
             title = e(growth(lang)['articles'][slug][0])
             cards += f'<a href="/{lang}/articles/{slug}"><span>{number:02}</span>{title}<b aria-hidden="true">↗</b></a>'
+        number = 6 + len(extra_articles(lang)) + len(FEATURES)
+        cards += f'<a href="{prefix}{LONDON}"><span>{number:02}</span>{e(LONDON_COPY[lang][0])}<b aria-hidden="true">↗</b></a>'
     if tools:
         cards = cards.replace(e(items[0][0]),e(calculator_ui.COPY[lang]['title']),1)
     title = data['topics' if tools else 'guides']
@@ -166,7 +187,13 @@ def apply(html, lang, path):
     data = copy_for(lang)
     slug = path.split('/')[-1]
     title = description = None
-    if slug in FEATURES:
+    if slug == LONDON:
+        title, description = LONDON_COPY[lang][:2]
+        html = re.sub(r'<main\b.*?</main>', lambda _: london_article(lang, data), html, count=1, flags=re.S)
+    elif slug == 'history':
+        link = f'<a class="reading-next" href="/{lang}/articles/{LONDON}">{e(LONDON_COPY[lang][0])} ↗</a>'
+        return html.replace('</article>', link + '</article>', 1)
+    elif slug in FEATURES:
         title, description = growth(lang)['articles'][slug][:2]
         html = re.sub(r'<main\b.*?</main>', lambda _: feature(lang,slug,data), html, count=1, flags=re.S)
     elif slug in PRACTICE:

@@ -91,7 +91,7 @@ def page(filename, lang, path=''):
     from observatory import TEXT
     codes = translations(path, LANGUAGES)
     default = 'en' if 'en' in codes else codes[0]
-    if path.strip('/') in SKY or path.removeprefix('/articles/') in extra_articles(lang) or path.split('/')[-1] in guides.LESSONS + guides.FEATURES:
+    if path.strip('/') in SKY or path.removeprefix('/articles/') in extra_articles(lang) or path.split('/')[-1] in guides.LESSONS + guides.FEATURES + (guides.LONDON,):
         filename = 'articles/methods.html'
     source = ROOT / 'static' / filename
     localized = ROOT / 'static' / lang / filename
@@ -140,7 +140,14 @@ def page(filename, lang, path=''):
             link = (f'<a class="reading-next" href="{url}" target="_blank" '
                     f'rel="noopener noreferrer" hreflang="ru"><span>▶ YouTube · RU · {video["duration"]}</span>'
                     f'<strong>{label} ↗</strong></a>')
-            html = html.replace('</article>', link + '</article>', 1)
+            if '<!-- story-video -->' in html and video.get('embed_id'):
+                player = (f'<iframe loading="lazy" title="{label}" allowfullscreen '
+                          f'referrerpolicy="strict-origin-when-cross-origin" '
+                          f'src="https://www.youtube-nocookie.com/embed/{escape(video["embed_id"])}'
+                          f'?hl={lang}&amp;cc_lang_pref={lang}&amp;cc_load_policy=1"></iframe>')
+                html = html.replace('<!-- story-video -->', player + link, 1)
+            else:
+                html = html.replace('</article>', link + '</article>', 1)
     return seo.enhance(html, lang, path, LANGUAGES)
 
 

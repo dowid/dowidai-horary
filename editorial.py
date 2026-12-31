@@ -12,11 +12,13 @@ TOOLS = ('horary-calculator','ai-interpretation','relationship-horary','career-h
 LESSONS = ('will-my-ex-return','will-i-get-the-job','lost-keys-horary','25-horary-questions','interpret-a-chart-yourself')
 FEATURES = ('horary-vs-tarot','void-of-course-moon-meaning','will-they-contact-me','horary-houses')
 REVISED = ('how-to-read-horary-chart','lost-keys-horary','mercury-retrograde-explained','evidence')
-NEW_SLUGS += LESSONS + FEATURES
+LONDON = 'william-lilly-great-fire-of-london'
+NEW_SLUGS += LESSONS + FEATURES + (LONDON,)
 ARTICLE_SLUGS = LEGACY_SLUGS + NEW_SLUGS
 PUBLICATION_DATE = '2026-11-26'
 ARTICLE_DATES = {slug: ('2026-12-08' if slug in ('horary-vs-natal', 'how-to-read-horary-chart') else PUBLICATION_DATE) for slug in NEW_SLUGS}
 ARTICLE_DATES.update(dict.fromkeys(FEATURES, '2026-12-29'))
+ARTICLE_DATES[LONDON] = '2026-12-30'
 ARTICLE_DATES.update(dict.fromkeys(LESSONS, '2026-12-16'))
 ARTICLE_UPDATES = {('ru', slug): '2026-12-09' for slug in ('methods', 'what-is-horary')}
 

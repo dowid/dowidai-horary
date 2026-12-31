@@ -210,5 +210,30 @@
         "ja": "一年付き合って彼は私を妹と紹介した"
       }
     }
+  ],
+  "/articles/william-lilly-great-fire-of-london": [
+    {
+      "url": "https://www.youtube.com/shorts/DBKHm38NzS8",
+      "embed_id": "DBKHm38NzS8",
+      "duration": "0:45",
+      "titles": {
+        "ru": "Он предсказал пожар в Лондоне? За что допрашивали астролога",
+        "en": "Did he predict the Great Fire of London? Why Parliament questioned an astrologer",
+        "de": "Sah er den Großen Brand von London voraus? Ein Astrologe im Verhör",
+        "fr": "Avait-il prédit le grand incendie de Londres ? Un astrologue interrogé par le Parlement",
+        "es": "¿Predijo el Gran Incendio de Londres? El astrólogo al que interrogó el Parlamento",
+        "pt": "Ele previu o Grande Incêndio de Londres? Por que o Parlamento interrogou um astrólogo",
+        "it": "Aveva previsto il grande incendio di Londra? Un astrologo sotto interrogatorio",
+        "tr": "Büyük Londra Yangını’nı önceden bildi mi? Parlamento bir astroloğu neden sorguladı?",
+        "pl": "Czy przewidział wielki pożar Londynu? Dlaczego parlament przesłuchał astrologa?",
+        "nl": "Voorspelde hij de grote brand van Londen? Waarom het parlement een astroloog ondervroeg",
+        "uk": "Він передбачив Велику лондонську пожежу? Чому астролога допитували в парламенті",
+        "az": "Böyük London yanğınını əvvəlcədən bilirdimi? Parlament astroloqu niyə sorğuya çəkdi?",
+        "el": "Προέβλεψε τη Μεγάλη Πυρκαγιά του Λονδίνου; Γιατί ανακρίθηκε ένας αστρολόγος",
+        "cs": "Předpověděl velký požár Londýna? Proč parlament vyslýchal astrologa",
+        "ro": "A prezis Marele Incendiu din Londra? De ce a fost interogat un astrolog",
+        "ja": "ロンドン大火を予言した？ 占星術師が議会で尋問された理由"
+      }
+    }
   ]
 }
