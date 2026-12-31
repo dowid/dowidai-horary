@@ -132,6 +132,8 @@ def page(filename, lang, path=''):
     parser.feed(source.read_text(encoding='utf-8'))
     html = ''.join(parser.parts)
     html = sky_ui.apply(guides.apply(html, lang, path),lang,path)
+    if not path and os.getenv('VERCEL_ENV') == 'production':
+        html = html.replace('</head>', '<meta name="msvalidate.01" content="88A343F4AFD64FC53DDA58EE0EA339E7"></head>', 1)
     if lang == 'en' and not path and os.getenv('VERCEL_ENV') == 'production':
         # Page ownership for the Ask Horary listing in Astrology Apps Directory.
         html = html.replace('</head>', '<meta name="mystic-verification" content="mystic-5185946d49dce03b33fcae3d03e51a4be163"></head>', 1)
