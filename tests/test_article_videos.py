@@ -24,3 +24,13 @@ def test_london_video_and_sources():
         assert f'cc_lang_pref={lang}&amp;cc_load_policy=1' in html
         assert 'object-501732' in html and '15835-h.htm' in html
         assert f'/{lang}{path}' in i18n.page('articles/history.html', lang, '/articles/history')
+
+
+def test_only_london_page_allows_the_specific_video():
+    from fastapi.testclient import TestClient
+    from app import app
+    with TestClient(app) as client:
+        policy = client.get('/ru/articles/william-lilly-great-fire-of-london').headers['content-security-policy']
+        assert 'frame-src https://www.youtube-nocookie.com/embed/DBKHm38NzS8' in policy
+        assert "frame-ancestors 'none'" in policy
+        assert 'youtube' not in client.get('/ru/articles/history').headers['content-security-policy']

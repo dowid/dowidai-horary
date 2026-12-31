@@ -2,7 +2,7 @@ from typing import Literal
 import hashlib
 import calculator
 import observatory
-from editorial import RELATIONS, SKY, ARTICLE_SLUGS, TOOLS, extra_articles
+from editorial import RELATIONS, SKY, ARTICLE_SLUGS, TOOLS, extra_articles, LONDON
 import hmac
 import json
 import os
@@ -80,6 +80,11 @@ async def protection(request:Request, call_next):
     response.headers['Referrer-Policy']='no-referrer'
     response.headers['X-Frame-Options']='DENY'
     response.headers['Content-Security-Policy']="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+    if request.url.path.endswith('/articles/' + LONDON) and response.status_code == 200:
+        video = i18n.article_videos()['/articles/' + LONDON][0]
+        response.headers['Content-Security-Policy'] += (
+            "; frame-src https://www.youtube-nocookie.com/embed/" + video['embed_id']
+        )
     if request.url.path.startswith('/api/'):
         response.headers['Cache-Control']='no-store'
         response.headers['X-Robots-Tag']='noindex, nofollow'
