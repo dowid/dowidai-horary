@@ -1,4 +1,5 @@
 (() => {
+  const aiNames={chatgpt:'ChatGPT',perplexity:'Perplexity',claude:'Claude',gemini:'Gemini',copilot:'Microsoft Copilot',grok:'Grok',deepseek:'DeepSeek'};
   const $ = id => document.getElementById(id);
   const scope = () => $('reportScope').value;
   const count = n => Number(n).toLocaleString('ru-RU');
@@ -22,7 +23,7 @@
     const date=s=>s.split('-').reverse().join('.');
     const percent=(n,total)=>total?(100*n/total).toLocaleString('ru-RU',{maximumFractionDigits:1})+'%':'нет данных';
     const dim=$('calcDim'), rows=$('calcRows');
-    const names={google:'Google',google_ads:'Google Ads',pinterest:'Pinterest',bing:'Bing',yandex:'Яндекс',duckduckgo:'DuckDuckGo',ai:'ИИ-сервисы',social:'Соцсети',other:'Другие сайты',direct:'Прямой или неизвестный'};
+    const names={...aiNames,google:'Google',google_ads:'Google Ads',pinterest:'Pinterest',bing:'Bing',yandex:'Яндекс',duckduckgo:'DuckDuckGo',ai:'ИИ без детализации',social:'Соцсети',other:'Другие сайты',direct:'Прямой или неизвестный'};
     const display=Intl.DisplayNames?new Intl.DisplayNames(['ru'],{type:'language'}):null;
     function breakdown(p){
       const key=dim.value;
@@ -87,6 +88,7 @@
       card.append(node('span',k),node('strong',v??'–'));return card;
     }));
     const select=$('journeyBy');
+    if(!$('sampleJourney')&&!groups.ai_service?.length)select.value='article';
     select.onchange=()=>{
       const rows=$('journeyRows');rows.replaceChildren();
       const display=Intl.DisplayNames?new Intl.DisplayNames(['ru'],{type:select.value==='country'?'region':'language'}):null;
@@ -94,7 +96,8 @@
         const tr=node('tr',''),td=node('td','');
         if(item.label.startsWith('/')){
           const a=node('a',item.label);a.href=item.label;a.target='_blank';a.rel='noopener noreferrer';td.append(a);
-        }else td.textContent=item.label==='?'?'Неизвестно':display?.of(item.label)||item.label;
+        }else if(select.value==='ai_service')td.textContent=aiNames[item.label]||item.label;
+        else td.textContent=item.label==='?'?'Неизвестно':display?.of(item.label)||item.label;
         tr.append(td,...[item.opens,item.starts,item.submits,item.answers,rate(item.answers,item.opens)].map(v=>node('td',v)));rows.append(tr);
       }
       if(!rows.children.length){const tr=node('tr',''),td=node('td',available?'Пока нет данных':'Статистика пока недоступна');td.colSpan=6;tr.append(td);rows.append(tr);}
@@ -119,7 +122,7 @@
              {step:'voice_submitted',events:4,browsers:4},{step:'voice_cancelled',events:1,browsers:1},
              {step:'voice_failed',events:1,browsers:1}],
       retention:[{n:1,eligible:20,returned:3},{n:7,eligible:15,returned:2},{n:30,eligible:0,returned:0}],
-      groups:{total:[{...sample('all',80,43,34,31),seconds_to_submit:52,seconds_read:94}],
+      groups:{ai_service:[sample('chatgpt',16,11,8,7),sample('perplexity',9,6,5,4),sample('claude',7,5,4,4),sample('gemini',5,3,2,1),sample('copilot',4,2,1,1),sample('deepseek',3,2,1,1),sample('grok',2,1,1,1)],total:[{...sample('all',80,43,34,31),seconds_to_submit:52,seconds_read:94}],
         article:[sample('/tr/articles/will-my-ex-return',13,9,7,6),sample('/de/articles/methods',10,5,3,3)],
         page:[sample('/tr/does-he-love-me',30,18,15,14),sample('/de/will-he-text-me',25,15,11,10),sample('/ja/horary-calculator',25,10,8,7)],
         country:[sample('TR',30,18,15,14),sample('DE',25,15,11,10),sample('JP',25,10,8,7)],

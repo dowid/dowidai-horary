@@ -164,3 +164,22 @@ test('Pinterest referrals, saved article and untrusted tags',()=>{
   assert(!JSON.stringify(a.ctx.dataLayer).includes('PRIVATE'));
  }
 });
+
+test('AI referrals survive internal navigation and stay separate from conventional search',()=>{
+ const base='https://www.askhorary.app/en';
+ for(const [host,expected] of Object.entries({'chatgpt.com':'chatgpt','chat.openai.com':'chatgpt','www.perplexity.ai':'perplexity','gemini.google.com':'gemini','claude.ai':'claude','copilot.microsoft.com':'copilot','grok.com':'grok','chat.deepseek.com':'deepseek'})){
+  const store=new Map();
+  const a=run('production','yes',base+'/articles/methods',store,false,'https://'+host+'/PRIVATE');
+  assert.equal(a.ctx.HoraryAnalytics.calculatorHeaders()['X-Calculator-Source'],expected);
+  const b=run('production','yes',base+'/horary-calculator',store);
+  b.ctx.HoraryAnalytics.track('reading_completed');
+  assert.equal(events(b.ctx).at(-1).ai_service,expected);
+  assert(!JSON.stringify(a.ctx.dataLayer).includes('PRIVATE'));
+  assert.equal(events(run('production','yes',base,store,false,'https://www.bing.com/').ctx)[0].ai_service,undefined);
+ }
+ for(const source of ['chatgpt.com.evil.test','fakeclaude.ai','PRIVATE']){
+  const a=run('production','yes',base+'?utm_source='+source);
+  assert.equal(events(a.ctx)[0].ai_service,undefined);
+ }
+ assert.equal(events(run('production','yes',base+'?utm_source=chatgpt.com').ctx)[0].ai_service,'chatgpt');
+});

@@ -102,6 +102,14 @@
     return {campaign_source:'pinterest',campaign_medium:'social',
       campaign_name:valid?name:'pinterest_referral',...(valid?{campaign_content:content}:{})};
   }
+  const aiHosts={
+    chatgpt:['chatgpt.com','chat.openai.com'],perplexity:['perplexity.ai','pplx.ai'],
+    claude:['claude.ai'],gemini:['gemini.google.com'],copilot:['copilot.microsoft.com','copilot.cloud.microsoft'],
+    grok:['grok.com'],deepseek:['chat.deepseek.com']
+  };
+  function aiSource(name){
+    return Object.keys(aiHosts).find(id=>name===id||aiHosts[id].some(h=>name===h||name.endsWith('.'+h)));
+  }
   function rememberEntry(){
     const now=Date.now(),url=new URL(location.href);
     const host=referrer?new URL(referrer).hostname:'';
@@ -111,7 +119,7 @@
     let saved;
     try{saved=JSON.parse(sessionStorage.getItem(sourceKey));}catch{}
     const fresh=saved&&Number.isFinite(saved.seen)&&now>=saved.seen&&now-saved.seen<timeout;
-    const channels=['google','google_ads','bing','yandex','duckduckgo','pinterest','social','ai','other','direct'];
+    const channels=[...Object.keys(aiHosts),'google','google_ads','bing','yandex','duckduckgo','pinterest','social','ai','other','direct'];
     let source='direct';
     if(external||tag||paid){
       context=null;
@@ -122,12 +130,14 @@
       else if(name==='google'||/^(www\.|search\.)?google\.(com|[a-z]{2}|co\.[a-z]{2}|com\.[a-z]{2})$/.test(name))source='google';
       else if(/^(www\.)?(bing|duckduckgo)(\.com)?$/.test(name))source=name.includes('bing')?'bing':'duckduckgo';
       else if(/^(www\.)?yandex(\.(ru|com|by|kz))?$/.test(name))source='yandex';
-      else if(/(^|\.)(chatgpt|perplexity|claude|gemini\.google)(\.(com|ai))?$/.test(name))source='ai';
+      else if(aiSource(name))source=aiSource(name);
       else if(/(^|\.)(reddit|facebook|instagram|linkedin|twitter|x|youtube|telegram|t\.me|t\.co)(\.com)?$/.test(name))source='social';
       else source='other';
     }else if(fresh&&channels.includes(saved.source))source=saved.source;
     const landing=source==='pinterest'&&Boolean(external||tag);
-    const campaign=source!=='pinterest'?{}:landing?
+    const campaign=Object.hasOwn(aiHosts,source)?
+      {campaign_source:source,campaign_medium:'referral',campaign_name:'ai_referral',ai_service:source}:
+      source!=='pinterest'?{}:landing?
       pinCampaign(url.searchParams.get('utm_campaign'),url.searchParams.get('utm_content')):
       pinCampaign(saved?.campaign?.campaign_name,saved?.campaign?.campaign_content);
     entry={source,article:attribution(),seen:now,campaign,landing};

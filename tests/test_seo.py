@@ -1,4 +1,5 @@
 import json
+from html import unescape
 import re
 from xml.etree import ElementTree as ET
 from fastapi.testclient import TestClient
@@ -51,7 +52,7 @@ def test_sitemap_and_all_public_metadata():
             url=entry.find('{*}loc').text
             assert url.startswith(seo.BASE)
             if url.endswith('/horary-calculator') or url.removeprefix(seo.BASE+'/') in i18n.LANGUAGES:
-                expected_date = '2026-12-25' if url.endswith('/horary-calculator') else '2026-12-29'
+                expected_date = '2026-12-25' if url.endswith('/horary-calculator') else '2026-12-30'
                 if url.endswith(('/en/horary-calculator','/it/horary-calculator')):
                     expected_date = '2026-12-29'
                 assert entry.find('{*}lastmod').text == max(expected_date, LOCALE_LAUNCH.get(url.split('/')[3], ''))
@@ -87,7 +88,7 @@ def test_new_articles_are_linked_localized_and_structured():
                 article = next(s for s in schemas if s['@type']=='Article')
                 assert article['inLanguage']==lang
                 assert article['mainEntityOfPage']==seo.BASE+path
-                assert article['headline'] in text
+                assert article['headline'] in unescape(text)
                 assert max(ARTICLE_DATES[slug], LOCALE_LAUNCH.get(lang,'')) == article['datePublished']
                 assert text.count('<h1>')==1
                 assert 'https://' in text

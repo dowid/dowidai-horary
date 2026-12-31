@@ -43,6 +43,9 @@ def catalog():
             titles[f'/{lang}/articles/{slug}'] = title
     from guides import copy_for, LESSONS, FEATURES, growth, LONDON, LONDON_COPY
     for lang in i18n.LANGUAGES:
+        from guides import field_copy
+        for slug,row in field_copy(lang).items():
+            titles[f'/{lang}/articles/{slug}'] = row[0]
         copy = copy_for(lang)
         titles[f'/{lang}/articles/{LONDON}'] = LONDON_COPY[lang][0]
         for slug in FEATURES:

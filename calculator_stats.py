@@ -38,11 +38,14 @@ def digest(key, value):
     return hmac.new(os.environ['SESSION_SECRET'].encode(), (key+':'+value).encode(), hashlib.sha256).hexdigest()
 
 
+AI_SERVICES = ('chatgpt','perplexity','claude','gemini','copilot','grok','deepseek')
+
+
 def attribution(headers):
     from editorial import ARTICLE_SLUGS, extra_articles
     from i18n import LANGUAGES
     source = headers.get('x-calculator-source')
-    if source not in ('google','google_ads','bing','yandex','duckduckgo','pinterest','social','ai','other','direct'):
+    if source not in AI_SERVICES + ('google','google_ads','bing','yandex','duckduckgo','pinterest','social','ai','other','direct'):
         return None, None
     path = headers.get('x-calculator-article','')
     parts = path.split('/')

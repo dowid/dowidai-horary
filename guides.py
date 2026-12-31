@@ -5,7 +5,7 @@ import re
 from functools import lru_cache
 from html import escape as e
 from pathlib import Path
-from editorial import FEATURES, REVISED, RELATIONS, TOOLS, LESSONS, TIME_PATH, TIME_LANGS, PRACTICE, extra_articles, LONDON
+from editorial import FIELD, FEATURES, REVISED, RELATIONS, TOOLS, LESSONS, TIME_PATH, TIME_LANGS, PRACTICE, extra_articles, LONDON
 
 ROOT = Path(__file__).parent
 # Lesson -> related interactive form. Five example groups use a common form.
@@ -122,6 +122,9 @@ def links(lang, data, tools=False, exclude=None):
             cards += f'<a href="/{lang}/articles/{slug}"><span>{number:02}</span>{title}<b aria-hidden="true">↗</b></a>'
         number = 6 + len(extra_articles(lang)) + len(FEATURES)
         cards += f'<a href="{prefix}{LONDON}"><span>{number:02}</span>{e(LONDON_COPY[lang][0])}<b aria-hidden="true">↗</b></a>'
+        for n, key in enumerate(FIELD, number + 1):
+            if key != exclude:
+                cards += f'<a href="{prefix}{key}"><span>{n:02}</span>{e(field_copy(lang)[key][0])}<b aria-hidden="true">↗</b></a>'
     if tools:
         cards = cards.replace(e(items[0][0]),e(calculator_ui.COPY[lang]['title']),1)
     title = data['topics' if tools else 'guides']
@@ -187,7 +190,11 @@ def apply(html, lang, path):
     data = copy_for(lang)
     slug = path.split('/')[-1]
     title = description = None
-    if slug == LONDON:
+    if slug in FIELD:
+        title, description, *parts = field_copy(lang)[slug]
+        main = field_page(lang, data, slug, title, description, parts)
+        html = re.sub(r'<main\b.*?</main>', lambda _: main, html, count=1, flags=re.S)
+    elif slug == LONDON:
         title, description = LONDON_COPY[lang][:2]
         html = re.sub(r'<main\b.*?</main>', lambda _: london_article(lang, data), html, count=1, flags=re.S)
     elif slug == 'history':
@@ -290,3 +297,42 @@ def apply(html, lang, path):
     if description:
         html = re.sub('<meta name="description" content="[^"]*">',lambda _: '<meta name="description" content="'+e(description)+'">',html,count=1)
     return html.replace('</head>','<link rel="stylesheet" href="/static/guides.css"></head>')
+
+
+@lru_cache(maxsize=16)
+def field_copy(lang):
+    rows = (ROOT / 'content' / 'fieldbook' / f'{lang}.txt').read_text(encoding='utf-8-sig').splitlines()
+    return dict(zip(FIELD, (row.split('|') for row in rows), strict=True))
+
+
+def field_page(lang, data, slug, title, description, parts):
+    n = FIELD.index(slug)
+    if slug == '50-horary-questions':
+        sections = []
+        for i in range(0, len(parts), 6):
+            questions = ''.join(f'<li>{e(q)}</li>' for q in parts[i+1:i+6])
+            sections.append(f'<section><h2>{e(parts[i])}</h2><ol start="{1+5*(i//6)}">{questions}</ol></section>')
+        body = '<div class="field-list">' + ''.join(sections) + '</div>'
+    else:
+        body = ''.join(f'<section><h2>{e(h)}</h2><p>{e(p)}</p></section>'
+                       for h, p in zip(parts[::2], parts[1::2], strict=True))
+    notes = ''
+    if n in (0, 1, 4, 9):
+        # Swiss Ephemeris sample at 12:00 UTC. Values are absolute ecliptic longitudes.
+        notes = """<figure><figcaption>London · 2027-01-15 · 12:00 UTC<br>51.5074° N · 0.1278° W</figcaption>
+        <table><thead><tr><th>°</th><th>Regiomontanus</th><th>Placidus</th></tr></thead>
+        <tbody><tr><th>☽</th><td>20.746°</td><td>20.746°</td></tr>
+        <tr><th>ASC</th><td>51.237°</td><td>51.237°</td></tr>
+        <tr><th>II</th><td>83.111°</td><td>76.990°</td></tr></tbody></table></figure>"""
+    if n in (0, 1):
+        notes += '<a href="https://horoscopes.astro-seek.com/horary-astrology-chart-calculator">Astro-Seek ↗</a>'
+    if n == 2:
+        notes += '<a href="https://www.nature.com/articles/318419a0">S. Carlson · Nature (1985) ↗</a>'
+    if n in (4, 9):
+        notes += '<a href="https://www.astro.com/swisseph/swisseph3.pdf">Swiss Ephemeris ↗</a>'
+    related = ''.join(f'<a class="reading-next" href="/{lang}/articles/{FIELD[k]}">{e(field_copy(lang)[FIELD[k]][0])} →</a>'
+                      for k in [(1,4),(0,9),(5,6),(8,5),(9,1),(3,7),(7,9),(6,2),(3,4),(4,0)][n])
+    return f"""<main class="lesson fieldbook"><article><a href="/{lang}/articles">← {e(data['guides'])}</a>
+      <h1>{e(title)}</h1><p class="lesson-lead">{e(description)}</p>
+      <div class="lesson-grid"><div>{body}<a class="guide-action" href="/{lang}/horary-calculator">{e(calculator_ui.COPY[lang]['title'])} →</a></div>
+      <aside>{notes}{related}</aside></div></article></main>"""

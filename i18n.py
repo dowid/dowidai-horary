@@ -120,7 +120,7 @@ def page(filename, lang, path=''):
     from observatory import TEXT
     codes = translations(path, LANGUAGES)
     default = 'en' if 'en' in codes else codes[0]
-    if path.strip('/') in SKY or path.removeprefix('/articles/') in extra_articles(lang) or path.split('/')[-1] in guides.LESSONS + guides.FEATURES + (guides.LONDON,):
+    if path.strip('/') in SKY or path.removeprefix('/articles/') in extra_articles(lang) or path.split('/')[-1] in guides.FIELD + guides.LESSONS + guides.FEATURES + (guides.LONDON,):
         filename = 'articles/methods.html'
     source = ROOT / 'static' / filename
     localized = ROOT / 'static' / lang / filename
@@ -155,7 +155,7 @@ def page(filename, lang, path=''):
     version = escape(os.getenv('VERCEL_GIT_COMMIT_SHA', 'local')[:12], quote=True)
     articles = escape(json.dumps(seo.ARTICLE_SLUGS + extra_articles(lang)), quote=True)
     languages = escape(json.dumps(list(LANGUAGES)), quote=True)
-    scripts += f'<script src="/static/analytics.js?v=pins1" data-environment="{environment}" data-version="{version}" data-tools="{escape(json.dumps(guides.TOOLS+SKY+RELATIONS), quote=True)}" data-articles="{articles}" data-languages="{languages}" defer></script>'
+    scripts += f'<script src="/static/analytics.js?v=ai2" data-environment="{environment}" data-version="{version}" data-tools="{escape(json.dumps(guides.TOOLS+SKY+RELATIONS), quote=True)}" data-articles="{articles}" data-languages="{languages}" defer></script>'
     # i18n must execute before app and voice scripts.
     html = html.replace('<head>', '<head>'+scripts, 1)
     html=html.replace('</head>','<link rel="stylesheet" href="/static/discovery.css"><link rel="stylesheet" href="/static/tools.css"><script src="/static/tools.js" defer></script></head>',1)
